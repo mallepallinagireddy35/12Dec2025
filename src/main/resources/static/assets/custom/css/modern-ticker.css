@@ -1,4 +1,4 @@
-.modern-ticker, .modern-ticker * { font-family: 'Noto Sans', sans-serif !important; }
+.modern-ticker, .modern-ticker * { font-family: 'Noto Sans' !important; }
 @charset "utf-8";
 .modern-ticker {
 	width: 100%;
@@ -151,7 +151,7 @@
 .modern-ticker .mt-news > a:hover,
 .modern-ticker .mt-external-link:hover {
 	color: #214aab;
-	background-color: #d2dfff;
+	background-color: #a3bbf3;
 }
 
 .modern-ticker .mt-news > a i,

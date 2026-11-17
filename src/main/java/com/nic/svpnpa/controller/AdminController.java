@@ -672,17 +672,19 @@ public class AdminController {
 		try {
 
 			int k = AdminDaoImpl.editMenu("", cf, request);
-			// int h = AdminDaoImpl.createMenu_Service("", cf, request);
+			if (k > 0) {
+				modelAndView.addObject("msg", "Menu Updated Successfully");
+				m.addAttribute("msg", "Menu Updated Successfully");
+			} else {
+				modelAndView.addObject("msg1", "Menu Update Failed");
+				m.addAttribute("msg1", "Menu Update Failed");
+			}
 			List<WebMenuBean> reportList = AdminDaoImpl.getEditMenu("", request);
 			List<WebMenuBean> statusList = AdminDaoImpl.getStatusList();
 			 modelAndView.addObject("reportList", reportList);
 			 modelAndView.addObject("statusList", statusList);
 			 m.addAttribute(reportList);
 			 m.addAttribute(statusList);
-			/*
-			 * session.setAttribute("reportList", reportList);
-			 * session.setAttribute("statusList", statusList);
-			 */
 			return modelAndView;
 		}catch(Exception e) {
 			logger.error("Exception in AdminController::editMenu::" + e.getMessage());
@@ -701,6 +703,13 @@ public class AdminController {
 		modelAndView.addObject("title", "AddMenu");
 		try {
 			int k = AdminDaoImpl.deleteMenu("", cf, request);		
+			if (k > 0) {
+				modelAndView.addObject("msg", "Menu Deleted Successfully");
+				m.addAttribute("msg", "Menu Deleted Successfully");
+			} else {
+				modelAndView.addObject("msg1", "Menu Delete Failed");
+				m.addAttribute("msg1", "Menu Delete Failed");
+			}
 			List<WebMenuBean> reportList = AdminDaoImpl.getEditMenu("", request);
 			List<WebMenuBean> statusList = AdminDaoImpl.getStatusList();
 			 modelAndView.addObject("reportList", reportList);

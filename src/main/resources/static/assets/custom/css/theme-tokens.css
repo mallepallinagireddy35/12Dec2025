@@ -9,6 +9,7 @@
  * ==============================================================================
  */
 
+@import url('../../fonts/noto/noto-sans.css');
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600;1,700&display=swap');
 
 :root {
@@ -19,7 +20,7 @@
 	--dbim-blue-shade-2: #214aab;
 	--dbim-blue-shade-3: #5279d7;
 	--dbim-blue-shade-4: #a3bbf3;
-	--dbim-blue-shade-5: #d2dfff; /* Lightest Tint */
+	--dbim-blue-shade-5: #a3bbf3; /* Lightest Tint / Shade 4 */
 
 	/* Canonical Deep Blue Brand Identifiers */
 	--brand-key: #162f6a;
@@ -27,8 +28,8 @@
 	--brand-primary: #162f6a;
 	--brand-accent: #214aab;
 	--brand-secondary: #5279d7;
-	--brand-light: #d2dfff;
-	--brand-lighter: #d2dfff;
+	--brand-light: #a3bbf3;
+	--brand-lighter: #a3bbf3;
 
 	/* --------------------------------------------------------------------------
 	 * 2. DBIM 3.0 FUNCTIONAL PALETTE (DBIM Table 1)
@@ -41,7 +42,7 @@
 	--dbim-liberty-green: #198754;      /* Status Success */
 	--dbim-mustard-yellow: #ffc107;     /* Status Warning */
 	--dbim-coral-red: #dc3545;          /* Status Error */
-	--dbim-status-blue: #0d6efd;        /* Status Information & Hyperlinks */
+	--dbim-status-blue: #5279d7;        /* Status Information & Hyperlinks */
 	--dbim-grey-01: #c6c6c6;            /* Functional Grey 1 / borders */
 	--dbim-grey-02: #8e8e8e;            /* Functional Grey 2 / secondary muted */
 	--dbim-grey-03: #606060;            /* Functional Grey 3 / body muted */
@@ -49,8 +50,8 @@
 	/* Bootstrap 5 / Application Harmonization */
 	--bs-primary: #162f6a;
 	--bs-primary-rgb: 22, 47, 106;
-	--bs-font-sans-serif: 'Noto Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-	--bs-body-font-family: 'Noto Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+	--bs-font-sans-serif: 'Noto Sans' !important;
+	--bs-body-font-family: 'Noto Sans' !important;
 	--bs-body-color: #150202;
 	--bs-body-bg: #ffffff;
 
@@ -74,7 +75,7 @@
 	--sttl-theme-224aaa: #214aab;
 	--sttl-theme-5279d7: #5279d7;
 	--sttl-theme-a3bbf3: #a3bbf3;
-	--sttl-theme-lblue: #d2dfff;
+	--sttl-theme-lblue: #a3bbf3;
 	--sttl-theme-white: #ffffff;
 	--sttl-theme-black: #000000;
 	--sttl-theme-150202: #150202;
@@ -175,7 +176,7 @@ optgroup,
 p, h1, h2, h3, h4, h5, h6,
 span, a, div, table, th, td, li, ul, ol,
 form, label, legend, caption {
-	font-family: 'Noto Sans', sans-serif !important;
+	font-family: 'Noto Sans' !important;
 }
 
 /* Strictly preserve Icon Fonts */
@@ -237,7 +238,7 @@ form, label, legend, caption {
  * 7. DBIM 3.0 TYPOGRAPHY HIERARCHY (Section 4.1, 4.3, 4.4)
  * -------------------------------------------------------------------------- */
 body {
-	font-family: 'Noto Sans', sans-serif !important;
+	font-family: 'Noto Sans' !important;
 	color: var(--dbim-deep-earthy-brown, #150202);
 	background-color: var(--dbim-inclusive-white, #ffffff);
 	font-size: var(--dbim-type-p1, 16px);
@@ -329,7 +330,7 @@ a:hover, a:focus {
 
 /* High Contrast Link Option */
 .content-area a, .maincontent a {
-	color: var(--dbim-status-blue, #0d6efd);
+	color: var(--dbim-status-blue, #5279d7);
 	text-decoration: underline;
 }
 
@@ -381,7 +382,7 @@ table tbody tr:nth-child(even), .table-striped tbody tr:nth-child(even) {
 }
 
 table tbody tr:hover, .table-hover tbody tr:hover {
-	background-color: var(--dbim-blue-shade-5, #d2dfff) !important;
+	background-color: var(--dbim-blue-shade-4, #a3bbf3) !important;
 }
 
 /* --------------------------------------------------------------------------
@@ -389,7 +390,7 @@ table tbody tr:hover, .table-hover tbody tr:hover {
  * Uniform padding, consistent sizing, max 3 words, distinct button states
  * -------------------------------------------------------------------------- */
 .btn, button.button, input[type="submit"], input[type="button"], .button--primary {
-	font-family: 'Noto Sans', sans-serif !important;
+	font-family: 'Noto Sans' !important;
 	font-weight: 600;
 	font-size: var(--dbim-type-p2, 14px);
 	padding: 10px 22px;
@@ -464,7 +465,7 @@ table tbody tr:hover, .table-hover tbody tr:hover {
 }
 
 .form-control, .form-select {
-	font-family: 'Noto Sans', sans-serif !important;
+	font-family: 'Noto Sans' !important;
 	font-size: var(--dbim-type-p2, 14px);
 	color: var(--dbim-deep-earthy-brown, #150202);
 	background-color: var(--dbim-inclusive-white, #ffffff);
@@ -516,13 +517,465 @@ table tbody tr:hover, .table-hover tbody tr:hover {
 .d-block.logo-academy-name,
 strong.logo-academy-name {
 	color: var(--brand-key, #162f6a) !important;
-	font-family: 'Noto Sans', sans-serif !important;
+	font-family: 'Noto Sans' !important;
 }
 
 #header .logo-ministry,
 .logo-ministry,
 .d-block.logo-ministry {
 	color: var(--brand-accent, #214aab) !important;
-	font-family: 'Noto Sans', sans-serif !important;
+	font-family: 'Noto Sans' !important;
 }
+
+/* --------------------------------------------------------------------------
+ * 13. DYNAMIC CONTENT & CKEDITOR OBJECT COLOR & FONT ENFORCEMENT
+ * Enforces DBIM Blue Palette (#162f6a, #214aab, #5279d7, #a3bbf3) & Noto Sans
+ * -------------------------------------------------------------------------- */
+.templateBox,
+.templateBox *,
+.templateBox [style],
+.content-area,
+.content-area *,
+.content-area [style],
+.maincontent,
+.maincontent *,
+.maincontent [style],
+.ck-content,
+.ck-content *,
+.ck-content [style] {
+	font-family: 'Noto Sans' !important;
+}
+
+/* Enforce DBIM link and heading colors across dynamic content */
+.templateBox h1, .templateBox h2, .templateBox h3,
+.content-area h1, .content-area h2, .content-area h3,
+.ck-content h1, .ck-content h2, .ck-content h3 {
+	color: var(--brand-key, #162f6a) !important;
+}
+
+.templateBox h4, .templateBox h5, .templateBox h6,
+.content-area h4, .content-area h5, .content-area h6,
+.ck-content h4, .ck-content h5, .ck-content h6 {
+	color: var(--brand-accent, #214aab) !important;
+}
+
+.templateBox a, .content-area a, .ck-content a {
+	color: var(--brand-secondary, #5279d7);
+}
+.templateBox a:hover, .content-area a:hover, .ck-content a:hover {
+	color: var(--brand-key, #162f6a);
+}
+
+.templateBox table th, .content-area table th, .ck-content table th {
+	background-color: var(--brand-key, #162f6a) !important;
+	color: #ffffff !important;
+	border-color: var(--brand-accent, #214aab) !important;
+}
+
+/* --------------------------------------------------------------------------
+ * 14. EXPLICIT ENFORCEMENT FOR ALL 12 CMS OBJECT CATEGORIES (DB-DRIVEN)
+ * 1: Table, 2: Images, 3: Orderd Lists, 4: Un - Ordered Lists, 5: Image-Carousel,
+ * 6: Paragraph, 7: Videos, 8: Audios, 9: Documents, 10: Custom HTML, 11: Cards, 12: NavTabs
+ * -------------------------------------------------------------------------- */
+
+/* Category 1: Table */
+.customTable,
+table.customTable,
+.table,
+figure.table table {
+	font-family: 'Noto Sans' !important;
+	border-color: var(--brand-accent, #214aab) !important;
+}
+.customTable th,
+table.customTable th,
+.table th,
+figure.table th {
+	font-family: 'Noto Sans' !important;
+	background-color: var(--brand-key, #162f6a) !important;
+	color: #ffffff !important;
+	border-color: var(--brand-accent, #214aab) !important;
+}
+.customTable td,
+table.customTable td,
+.table td,
+figure.table td {
+	font-family: 'Noto Sans' !important;
+	color: #150202 !important;
+	border-color: #cbd5e1 !important;
+}
+.customTable tbody tr:hover,
+table.customTable tbody tr:hover,
+.table tbody tr:hover,
+figure.table tbody tr:hover {
+	background-color: rgba(163, 187, 243, 0.15) !important;
+}
+
+/* Category 2: Images (ViewerJS Gallery & Photo Grids) */
+.docs-galley {
+	width: 100% !important;
+	margin-bottom: 1.5rem !important;
+	box-sizing: border-box !important;
+}
+
+.docs-pictures {
+	list-style: none !important;
+	margin: 0 0 20px 0 !important;
+	padding: 0 !important;
+	display: grid !important;
+	grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)) !important;
+	gap: 16px !important;
+}
+
+@media (min-width: 1200px) {
+	.docs-pictures {
+		grid-template-columns: repeat(5, 1fr) !important;
+	}
+}
+
+@media (min-width: 992px) and (max-width: 1199.98px) {
+	.docs-pictures {
+		grid-template-columns: repeat(4, 1fr) !important;
+	}
+}
+
+@media (min-width: 768px) and (max-width: 991.98px) {
+	.docs-pictures {
+		grid-template-columns: repeat(3, 1fr) !important;
+	}
+}
+
+@media (max-width: 767.98px) {
+	.docs-pictures {
+		grid-template-columns: repeat(2, 1fr) !important;
+	}
+}
+
+@media (max-width: 480px) {
+	.docs-pictures {
+		grid-template-columns: 1fr !important;
+	}
+}
+
+.docs-pictures>li,
+.ImgGallery {
+	border: 1px solid #162f6a !important;
+	border-radius: 6px !important;
+	background: #ffffff !important;
+	display: flex !important;
+	flex-direction: column !important;
+	justify-content: space-between !important;
+	align-items: center !important;
+	height: auto !important;
+	min-height: 290px !important;
+	max-height: none !important;
+	overflow: visible !important;
+	margin: 0 !important;
+	padding: 10px 8px 12px 8px !important;
+	box-sizing: border-box !important;
+	width: auto !important;
+	float: none !important;
+	box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08) !important;
+	transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+.docs-pictures>li:hover,
+.ImgGallery:hover {
+	transform: translateY(-3px) !important;
+	box-shadow: 0 6px 18px rgba(22, 47, 106, 0.2) !important;
+	border-color: #214aab !important;
+}
+
+.docs-pictures>li>img,
+.ImgGallery img,
+.docs-galley img {
+	cursor: -webkit-zoom-in !important;
+	cursor: zoom-in !important;
+	width: 100% !important;
+	max-width: 100% !important;
+	height: 210px !important;
+	max-height: 210px !important;
+	min-height: 180px !important;
+	object-fit: contain !important;
+	flex: 0 0 210px !important;
+	padding: 4px !important;
+	margin: 0 auto !important;
+	display: block !important;
+	border-radius: 4px !important;
+}
+
+.docs-pictures>li>p,
+.ImgGallery p {
+	flex: 1 1 auto !important;
+	margin: 8px 0 0 0 !important;
+	padding: 4px 6px 0 6px !important;
+	font-family: 'Noto Sans' !important;
+	font-size: 14px !important;
+	font-weight: 700 !important;
+	color: #162f6a !important;
+	text-align: center !important;
+	line-height: 1.35 !important;
+	word-break: break-word !important;
+	display: flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	width: 100% !important;
+	box-sizing: border-box !important;
+	min-height: 40px !important;
+	letter-spacing: 0.3px !important;
+}
+
+[data-theme="dark"] .ImgGallery,
+.wob .ImgGallery {
+	background: #181e2b !important;
+	border-color: #5279d7 !important;
+}
+
+[data-theme="dark"] .ImgGallery p,
+.wob .ImgGallery p {
+	color: #e6e9f0 !important;
+}
+
+/* Categories 3 & 4: Ordered Lists & Un - Ordered Lists */
+.modern-list-card,
+.modern-list-card-wrapper,
+.modern-list-card-header,
+.modern-list-card-header .header-title,
+.modern-list-items,
+.modern-list-item,
+.modern-list-item-link,
+.modern-list-item-text,
+.modern-list-badge-new,
+.btn-list-view-more,
+.modern-ticker,
+.modern-ticker .latest-update {
+	font-family: 'Noto Sans' !important;
+}
+
+.modern-list-card.list-card-navy {
+	background-color: var(--brand-key, #162f6a) !important;
+}
+
+.modern-list-card.list-card-light .modern-list-card-header .header-title,
+.modern-list-card.list-card-light .modern-list-card-header .header-icon {
+	color: var(--brand-key, #162f6a) !important;
+}
+
+.modern-list-card.list-card-light .modern-list-item-link:hover {
+	color: var(--brand-key, #162f6a) !important;
+}
+
+.btn-list-view-more {
+	color: var(--brand-key, #162f6a) !important;
+	border-color: var(--brand-key, #162f6a) !important;
+}
+
+.btn-list-view-more:hover {
+	background-color: var(--brand-key, #162f6a) !important;
+	color: #ffffff !important;
+}
+
+.modern-ticker .latest-update {
+	background-color: var(--brand-key, #162f6a) !important;
+	color: #ffffff !important;
+}
+
+/* Category 5: Image-Carousel */
+.homebanner .carousel-indicators button.active {
+	background-color: var(--brand-key, #162f6a) !important;
+}
+.homebanner .carousel-indicators button {
+	background-color: var(--brand-tint, #a3bbf3) !important;
+}
+.homebanner .carousel-control-prev-icon,
+.homebanner .carousel-control-next-icon {
+	filter: drop-shadow(0 2px 4px rgba(22, 47, 106, 0.6));
+}
+
+/* Category 6: Paragraph */
+.templateBox p,
+.content-area p,
+.ck-content p {
+	font-family: 'Noto Sans' !important;
+	color: #150202;
+	line-height: 1.65;
+}
+.templateBox blockquote,
+.content-area blockquote,
+.ck-content blockquote {
+	font-family: 'Noto Sans' !important;
+	border-left: 4px solid var(--brand-accent, #214aab) !important;
+	background-color: #f7f9fd !important;
+	color: var(--brand-key, #162f6a) !important;
+	padding: 10px 18px !important;
+}
+
+body.wob .templateBox blockquote,
+body.wob .content-area blockquote,
+body.wob .ck-content blockquote,
+body.theme-high-contrast .templateBox blockquote,
+body.theme-high-contrast .content-area blockquote,
+body.theme-high-contrast .ck-content blockquote {
+	background-color: transparent !important;
+	background: transparent !important;
+	border-left: 4px solid #ffff00 !important;
+	color: #ffffff !important;
+}
+
+/* Category 6: Paragraph Images & Alignment (Center, Left, Right) */
+.templateBox [style*="text-align: center"],
+.templateBox [style*="text-align:center"],
+.templateBox .text-center,
+.ck-content [style*="text-align: center"],
+.ck-content [style*="text-align:center"],
+.ck-content .text-center {
+	text-align: center !important;
+}
+
+.templateBox [style*="text-align: center"] img,
+.templateBox [style*="text-align:center"] img,
+.templateBox .text-center img,
+.ck-content [style*="text-align: center"] img,
+.ck-content [style*="text-align:center"] img,
+.ck-content .text-center img {
+	display: inline-block !important;
+	margin-left: auto !important;
+	margin-right: auto !important;
+	float: none !important;
+}
+
+.templateBox [style*="text-align: center"] figure,
+.templateBox [style*="text-align:center"] figure,
+.templateBox .text-center figure,
+.ck-content [style*="text-align: center"] figure,
+.ck-content [style*="text-align:center"] figure,
+.ck-content .text-center figure {
+	margin-left: auto !important;
+	margin-right: auto !important;
+	float: none !important;
+	text-align: center !important;
+	display: table !important;
+}
+
+.templateBox figure.image:not(.image-style-align-left):not(.image-style-align-right):not(.image-style-side),
+.ck-content figure.image:not(.image-style-align-left):not(.image-style-align-right):not(.image-style-side) {
+	margin-left: auto !important;
+	margin-right: auto !important;
+	text-align: center !important;
+}
+
+.templateBox figure.image.image-style-align-center,
+.templateBox figure.image.image-style-block-align-center,
+.templateBox .image-style-align-center,
+.templateBox .image-style-block-align-center,
+.ck-content figure.image.image-style-align-center,
+.ck-content figure.image.image-style-block-align-center,
+.ck-content .image-style-align-center,
+.ck-content .image-style-block-align-center {
+	margin-left: auto !important;
+	margin-right: auto !important;
+	float: none !important;
+	text-align: center !important;
+	display: table !important;
+}
+
+/* Categories 7 & 8: Videos & Audios */
+video.embed-responsive-item,
+audio.embed-responsive-item {
+	border: 1px solid var(--brand-accent, #214aab);
+	border-radius: 8px;
+}
+
+/* Category 9: Documents */
+embed[src*="docs"] {
+	border: 1px solid var(--brand-accent, #214aab);
+	border-radius: 6px;
+}
+
+/* Category 10: Custom HTML */
+.templateBox .custom-html-container,
+.content-area .custom-html-container {
+	font-family: 'Noto Sans' !important;
+}
+
+/* Category 11: Cards */
+.cards-container-section,
+.cards-container-section *,
+.cards-container-section [style],
+.preview-card,
+.preview-card * {
+	font-family: 'Noto Sans' !important;
+}
+.cards-main-heading {
+	color: var(--brand-key, #162f6a) !important;
+	font-family: 'Noto Sans' !important;
+}
+.card-item-view {
+	border-color: var(--brand-accent, #214aab) !important;
+	font-family: 'Noto Sans' !important;
+}
+.card-item-view .card-title,
+.card-item-view .card-title a,
+.card-item-view .preview-card-title {
+	color: var(--brand-key, #162f6a) !important;
+	font-family: 'Noto Sans' !important;
+}
+.card-item-view a {
+	color: var(--brand-accent, #214aab) !important;
+	font-family: 'Noto Sans' !important;
+}
+.card-item-view a:hover {
+	color: var(--brand-secondary, #5279d7) !important;
+}
+.cards-carousel-nav {
+	background-color: var(--brand-key, #162f6a) !important;
+	color: #ffffff !important;
+}
+.cards-carousel-nav:hover {
+	background-color: var(--brand-accent, #214aab) !important;
+	color: #ffffff !important;
+}
+
+/* Category 12: NavTabs */
+.navtabs-wrapper,
+.navtabs-wrapper *,
+.navtabs-wrapper [style] {
+	font-family: 'Noto Sans' !important;
+}
+.navtabs-main-heading {
+	color: var(--brand-key, #162f6a) !important;
+	font-family: 'Noto Sans' !important;
+}
+.custom-nav-tabs {
+	border-bottom: 2px solid var(--brand-key, #162f6a) !important;
+}
+.custom-nav-tabs .nav-link {
+	font-family: 'Noto Sans' !important;
+	color: #334155 !important;
+	background-color: #f8fafc !important;
+	border-color: #cbd5e1 !important;
+}
+.custom-nav-tabs .nav-link:hover {
+	color: var(--brand-key, #162f6a) !important;
+	background-color: #edf2f7 !important;
+}
+.custom-nav-tabs .nav-link.active {
+	color: #ffffff !important;
+	background-color: var(--brand-key, #162f6a) !important;
+	border-color: var(--brand-key, #162f6a) var(--brand-key, #162f6a) transparent !important;
+}
+.custom-tab-content {
+	font-family: 'Noto Sans' !important;
+	border-color: #dee2e6 !important;
+}
+.navtabs-wrapper .btn-outline-primary {
+	border-color: var(--brand-accent, #214aab) !important;
+	color: var(--brand-accent, #214aab) !important;
+	font-family: 'Noto Sans' !important;
+}
+.navtabs-wrapper .btn-outline-primary:hover {
+	background-color: var(--brand-accent, #214aab) !important;
+	color: #ffffff !important;
+}
+
+
 

@@ -5,21 +5,24 @@
 <meta charset="ISO-8859-1">
 <title>Pages</title>
 <!-- Import CSS -->
-<link href="static/assets/bootstrap_5.3/css/bootstrap.css" rel="stylesheet">
-<link href="static/assets/custom/css/style.css" rel="stylesheet">
-<link rel="icon" href="static/assets/img/academy_logo_lg.png">
+<link href="/static/assets/bootstrap_5.3/css/bootstrap.css" rel="stylesheet">
+<link href="/static/assets/fonts/noto/noto-sans.css" rel="stylesheet">
+<link href="/static/assets/custom/css/theme-tokens.css?v=20261017_4" rel="stylesheet">
+<link href="/static/assets/custom/css/style.css?v=20261017_4" rel="stylesheet">
+<link href="/static/assets/custom/css/portal.css?v=20261017_7" rel="stylesheet">
+<link rel="icon" href="/static/assets/img/academy_logo_lg.png">
 
 <!-- Import JS -->
-<script src="static/assets/jQuery_3.6/jquery.min.js"></script>
-<script src="static/assets/jQuery-1.11.3/jquery-ui.min.js"></script>
-<script src="static/assets/bootstrap_5.3/js/bootstrap.bundle.min.js"></script>
-<script src="static/assets/fontawesome_6.4/js/all.min.js"></script>
+<script src="/static/assets/jQuery_3.6/jquery.min.js"></script>
+<script src="/static/assets/jQuery-1.11.3/jquery-ui.min.js"></script>
+<script src="/static/assets/bootstrap_5.3/js/bootstrap.bundle.min.js"></script>
+<script src="/static/assets/fontawesome_6.4/js/all.min.js"></script>
 
 <!-- Import ViewerJS Plugin-->
-<link rel="stylesheet" href="static/assets/Viewerjs_1.11/css/viewer.css">
-<link rel="stylesheet" href="static/assets/Viewerjs_1.11/css/main.css">
-<script src="static/assets/Viewerjs_1.11/js/viewer.js"></script>
-<script src="static/assets/Viewerjs_1.11/js/main.js"></script>
+<link rel="stylesheet" href="/static/assets/Viewerjs_1.11/css/viewer.css">
+<link rel="stylesheet" href="/static/assets/Viewerjs_1.11/css/main.css">
+<script src="/static/assets/Viewerjs_1.11/js/viewer.js"></script>
+<script src="/static/assets/Viewerjs_1.11/js/main.js"></script>
 </head>
 <script>
 	$(function () {
@@ -33,7 +36,7 @@
 <style>
 body {
 	color: var(--dbim-deep-earthy-brown, #150202);
-	font-family: 'Noto Sans', sans-serif !important;
+	font-family: 'Noto Sans' !important;
 }
 
 /* Header Logo & Emblem Protection */
@@ -786,7 +789,7 @@ input:checked+.slider:before {
 					</div>
 					<div class="row">
 						<!--				<input type="text" placeholder="Search" id="searchBarInput" class="form-control w-25 float-end"-->
-						<!--					onkeyup="searchBar()"> <a href="#" target="_self"><img src="static/assets/img/magnifier.png"-->
+						<!--					onkeyup="searchBar()"> <a href="#" target="_self"><img src="/static/assets/img/magnifier.png"-->
 						<!--						alt="Magnifier"></a>-->
 						<div class="col-6" th:each="template : ${optionsNew}">
 							<div class="viewPage">

@@ -9,7 +9,7 @@ html {
   padding-bottom:160px;
 }
 body {
-	font-family: 'Noto Sans', sans-serif !important;
+	font-family: 'Noto Sans' !important;
 	color: #150202;
 	background-color: #ffffff;
 	font-size: 16px;
@@ -71,7 +71,7 @@ p {
 }
 
 h1, h2, h3, h4, h5, h6 {
-	font-family: 'Noto Sans', sans-serif !important;
+	font-family: 'Noto Sans' !important;
 	font-weight: 700;
 	color: #162f6a;
 }
@@ -90,7 +90,7 @@ h6 { font-size: 14px; line-height: 1.45; }
 }
 
 label {
-	font-family: 'Noto Sans', sans-serif !important;
+	font-family: 'Noto Sans' !important;
 	font-weight: bold;
 	color: #162f6a;
 }
@@ -251,9 +251,9 @@ div.fontlistdiv ul li button.greencolor {
 }
 
 div.fontlistdiv ul li button.bluecolor {
-	background: #2097dd;
+	background: #5279d7;
 	color: #fff;
-	border: 1px solid #2097dd;
+	border: 1px solid #5279d7;
 	padding: 0px 5px 1px;
 }
 
@@ -328,7 +328,7 @@ select.goog-te-combo {
 	margin: 0;
 	padding: 0;
 	font-weight: 600;
-	font-family: "Poppins", sans-serif;
+	font-family: 'Noto Sans';
 }
 
 #header .logo a {
@@ -345,7 +345,7 @@ select.goog-te-combo {
 
 #header h1 {
 	font-size: 34px;
-	color: #0c3c97;
+	color: #162f6a;
 	margin: 26px 0;
 }
 
@@ -428,7 +428,7 @@ select.goog-te-combo {
 	align-items: center;
 	justify-content: space-between;
 	padding: 6px 20px;
-	font-family: "Raleway", sans-serif;
+	font-family: 'Noto Sans';
 	font-size: 15px;
 	font-weight: 500;
 	color: #fff;
@@ -654,7 +654,7 @@ select.goog-te-combo {
 }
 
 #hero .btn-get-started {
-	font-family: "Raleway", sans-serif;
+	font-family: 'Noto Sans';
 	font-weight: 500;
 	font-size: 16px;
 	letter-spacing: 1px;
@@ -856,7 +856,7 @@ section {
 	margin-bottom: 30px;
 	border: 1px solid #dcdede;
 	padding: 10px;
-	background: #2d49d1;
+	background: #214aab;
 }
 
 .about .container {
@@ -1004,7 +1004,7 @@ section {
 .counts .count-box p {
 	padding: 0;
 	margin: 0;
-	font-family: "Raleway", sans-serif;
+	font-family: 'Noto Sans';
 	font-size: 14px;
 }
 
@@ -1435,7 +1435,7 @@ section {
 .pricing .box h4 {
 	font-size: 42px;
 	font-weight: 500;
-	font-family: "Open Sans", sans-serif;
+	font-family: 'Noto Sans';
 	margin-bottom: 20px;
 }
 
@@ -1486,7 +1486,7 @@ section {
 	transition: none;
 	font-size: 14px;
 	font-weight: 400;
-	font-family: "Raleway", sans-serif;
+	font-family: 'Noto Sans';
 	font-weight: 600;
 	transition: 0.3s;
 	border: 2px solid rgba(255, 255, 255, 0.3);
@@ -1517,7 +1517,7 @@ section {
 .faq .faq-list a {
 	display: block;
 	position: relative;
-	font-family: #f26522;
+	font-family: 'Noto Sans';
 	font-size: 18px;
 	line-height: 24px;
 	font-weight: 400;
@@ -1650,7 +1650,7 @@ footer {
 }
 /*.links div div div h4 { background: #353535; color: #fff; padding: 5px 15px; }*/
 .links h4 {
-	color: #002366 !important;
+	color: #162f6a !important;
 }
 
 .links ul {
@@ -1710,8 +1710,8 @@ table tbody tr td {
 table thead tr th {
 	text-align: center;
 	vertical-align: middle;
-	background: #d1cefd !important;
-	color: #353535 !important;
+	background: #a3bbf3 !important;
+	color: #162f6a !important;
 	font-weight: 700;
 	text-transform: uppercase;
 }
@@ -1727,12 +1727,12 @@ table tbody tr td {
 }
 
 .help_links div a:hover {
-	color: #f26522;
+	color: #214aab;
 	transition: 0.3s;
 }
 
 .notifications {
-	background: #d5d7ff;
+	background: #a3bbf3;
 }
 
 .notifications div div div h4 {
@@ -1750,7 +1750,7 @@ table tbody tr td {
 }
 
 .notifications div div div:first-child h4 {
-	color: #4c41d5;
+	color: #214aab;
 	position: relative;
 }
 
@@ -1807,7 +1807,7 @@ table tbody tr td {
 
 .upcoming_events div div div h4 {
 	position: relative;
-	color: #116aa9;
+	color: #162f6a;
 	margin-bottom: 25px;
 }
 
@@ -2002,11 +2002,11 @@ table tbody tr td {
 }
 
 .contact {
-	background: #31439b;
+	background: #162f6a;
 	box-shadow: 0 0 30px 0 rgba(0, 0, 0, .15);
 	padding: 36px;
 	margin-bottom: 20px;
-	color: #9ea7d1;
+	color: #a3bbf3;
 }
 
 .contact h4, .contact h6 {
@@ -2273,7 +2273,7 @@ section.social#media,
 .social-header-link:hover {
 	opacity: 1;
 	transform: scale(1.15);
-	color: #224aaa;
+	color: #214aab;
 }
 
 /* Fallback for bare text inside .social-card before .social-box */
@@ -2303,7 +2303,7 @@ section.social#media,
 	font-weight: 400;
 	color: #333333;
 	scrollbar-width: thin;
-	scrollbar-color: #224aaa #f1f1f1;
+	scrollbar-color: #214aab #f1f1f1;
 }
 
 /* Custom Branded Blue Scrollbar */
@@ -2316,13 +2316,13 @@ section.social#media,
 .media_filed::-webkit-scrollbar-track,
 .social#media .social-box::-webkit-scrollbar-track {
 	background: #f1f1f1;
-	border: 1px solid #224aaa;
+	border: 1px solid #214aab;
 	border-radius: 30px;
 }
 
 .media_filed::-webkit-scrollbar-thumb,
 .social#media .social-box::-webkit-scrollbar-thumb {
-	background: #224aaa;
+	background: #214aab;
 	border-radius: 30px;
 }
 

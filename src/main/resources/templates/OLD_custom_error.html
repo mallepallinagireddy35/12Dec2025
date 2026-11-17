@@ -4,6 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Error Page</title>
+	<link href="/static/assets/fonts/noto/noto-sans.css" rel="stylesheet">
+	<link href="/static/assets/custom/css/theme-tokens.css?v=20261017_4" rel="stylesheet">
+	<link href="/static/assets/custom/css/portal.css?v=20261017_7" rel="stylesheet">
 </head>
 <body>
     <h1>Error</h1>
@@ -12,7 +15,7 @@
     <p>Request Path: <span th:text="${requestPath}"></span></p>
     
     <div class="central-body">
-                <img class="image-404" src="static/Images/404.svg" width="400px">
+                <img class="image-404" src="/static/Images/404.svg" width="400px">
                 <a href="/getsignin" class="btn-go-home"> Login Page</a>
             </div>
 </body>

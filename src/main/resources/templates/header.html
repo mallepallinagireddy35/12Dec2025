@@ -20,14 +20,365 @@
 				document.documentElement.setAttribute('data-palette', pal);
 			})();
 		</script>
-		<link href="static/assets/custom/css/portal.css" rel="stylesheet" />
+		<link href="/static/assets/fonts/noto/noto-sans.css" rel="stylesheet" />
+		<link href="/static/assets/custom/css/theme-tokens.css?v=20261017_4" rel="stylesheet">
+	<link href="/static/assets/custom/css/portal.css?v=20261019_1" rel="stylesheet" />
 		<style>
-			/* Disable all animations and slide effects on header */
+			/* Header container is in normal flow; only menu row is fixed */
 			header, #header {
+				position: relative !important;
+				top: auto !important;
 				animation: none !important;
 				-webkit-animation: none !important;
 				transform: none !important;
 				-webkit-transform: none !important;
+				z-index: 1000 !important;
+			}
+			#header.menu-row-is-fixed {
+				z-index: 999999 !important;
+			}
+
+			/* ============================================================
+			   SELF-CONTAINED DESKTOP & MOBILE NAVIGATION BAR RULES
+			   ============================================================ */
+			.skip-link {
+				position: absolute !important;
+				top: -100px !important;
+				left: 10px !important;
+				background: #162f6a !important;
+				color: #ffffff !important;
+				padding: 8px 16px !important;
+				z-index: 99999 !important;
+				text-decoration: none !important;
+				border-radius: 4px !important;
+				font-family: 'Noto Sans' !important;
+				transition: top 0.2s ease !important;
+			}
+			.skip-link:focus {
+				top: 10px !important;
+			}
+
+			#header nav.main,
+			nav.main {
+				background: #162f6a !important;
+				position: relative !important;
+				top: auto !important;
+				z-index: 1000 !important;
+				width: 100% !important;
+				font-family: 'Noto Sans' !important;
+				transition: none !important;
+			}
+
+			/* Fixed Menu Row Only */
+			#header nav.main.fixed-menu-row,
+			nav.main.fixed-menu-row {
+				position: fixed !important;
+				top: 0 !important;
+				left: 0 !important;
+				right: 0 !important;
+				width: 100% !important;
+				z-index: 999999 !important;
+				box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22) !important;
+				animation: none !important;
+				margin: 0 !important;
+			}
+
+			#header nav.main .wrap,
+			nav.main .wrap {
+				display: flex !important;
+				align-items: center !important;
+				justify-content: space-between !important;
+				max-width: 1440px !important;
+				margin: 0 auto !important;
+				padding: 0 clamp(16px, 2.5vw, 40px) !important;
+				box-sizing: border-box !important;
+				width: 100% !important;
+			}
+
+			#header nav.main .burger,
+			nav.main .burger,
+			.burger {
+				display: none !important;
+			}
+
+			#header nav.main .nav-auth-item:empty,
+			nav.main .nav-auth-item:empty {
+				display: none !important;
+				margin: 0 !important;
+				padding: 0 !important;
+				width: 0 !important;
+			}
+
+			#header nav.main .nav-auth-item,
+			nav.main .nav-auth-item {
+				flex-shrink: 0 !important;
+				margin-left: 12px !important;
+			}
+
+			#header nav.main .menu,
+			nav.main .menu,
+			.menu {
+				list-style: none !important;
+				margin: 0 !important;
+				padding: 0 !important;
+				display: flex !important;
+				flex-wrap: nowrap !important;
+				align-items: stretch !important;
+				justify-content: space-between !important;
+				flex: 1 1 auto !important;
+				width: 100% !important;
+			}
+
+			#header nav.main .menu > li,
+			nav.main .menu > li,
+			.menu > li {
+				position: relative !important;
+				list-style: none !important;
+				margin: 0 !important;
+				padding: 0 !important;
+				flex: 1 1 auto !important;
+				display: flex !important;
+				align-items: stretch !important;
+				justify-content: center !important;
+				text-align: center !important;
+			}
+
+			#header nav.main .menu > li > a,
+			nav.main .menu > li > a,
+			.menu > li > a {
+				display: flex !important;
+				align-items: center !important;
+				justify-content: center !important;
+				text-align: center !important;
+				width: 100% !important;
+				padding: 13px 16px !important;
+				color: #ffffff !important;
+				font-weight: 500 !important;
+				font-size: 15px !important;
+				text-decoration: none !important;
+				font-family: 'Noto Sans' !important;
+				white-space: nowrap !important;
+				transition: background 0.15s ease !important;
+				box-sizing: border-box !important;
+			}
+
+			#header nav.main .menu > li:hover > a,
+			#header nav.main .menu > li > a.active,
+			#header nav.main .menu > li.active > a,
+			nav.main .menu > li:hover > a,
+			nav.main .menu > li > a.active,
+			nav.main .menu > li.active > a,
+			.menu > li:hover > a,
+			.menu > li > a.active,
+			.menu > li.active > a {
+				background: rgba(255, 255, 255, 0.16) !important;
+				color: #ffffff !important;
+			}
+
+			#header nav.main .dropdown li.active > a,
+			nav.main .dropdown li.active > a,
+			.dropdown li.active > a,
+			#header nav.main .dropdown a.active,
+			nav.main .dropdown a.active,
+			.dropdown a.active {
+				background: #e8eefc !important;
+				color: #162f6a !important;
+				font-weight: 600 !important;
+			}
+
+			#header nav.main .dropdown,
+			nav.main .dropdown,
+			.dropdown {
+				display: none;
+				position: absolute !important;
+				left: 0 !important;
+				top: 100% !important;
+				min-width: 220px !important;
+				background: #ffffff !important;
+				border: 1px solid #ced4da !important;
+				box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15) !important;
+				list-style: none !important;
+				margin: 0 !important;
+				padding: 6px 0 !important;
+				overflow: visible !important;
+				z-index: 1050 !important;
+			}
+
+			/* Only dropdowns without submenus can have vertical scroll */
+			#header nav.main .dropdown:not(:has(.has-sub)),
+			nav.main .dropdown:not(:has(.has-sub)),
+			.dropdown:not(:has(.has-sub)) {
+				max-height: min(70vh, 480px) !important;
+				overflow-y: auto !important;
+				overflow-x: hidden !important;
+			}
+
+			#header nav.main .menu > li:hover > .dropdown,
+			#header nav.main .menu > li:focus-within > .dropdown,
+			nav.main .menu > li:hover > .dropdown,
+			nav.main .menu > li:focus-within > .dropdown,
+			.menu > li:hover > .dropdown,
+			.menu > li:focus-within > .dropdown {
+				display: block !important;
+			}
+
+			#header nav.main .menu > li:nth-last-child(-n+2) > .dropdown,
+			nav.main .menu > li:nth-last-child(-n+2) > .dropdown,
+			.menu > li:nth-last-child(-n+2) > .dropdown {
+				left: auto !important;
+				right: 0 !important;
+			}
+
+			#header nav.main .dropdown li,
+			nav.main .dropdown li,
+			.dropdown li {
+				position: relative !important;
+				list-style: none !important;
+				margin: 0 !important;
+				padding: 0 !important;
+				width: 100% !important;
+				text-align: left !important;
+				flex: none !important;
+			}
+
+			#header nav.main .dropdown a,
+			nav.main .dropdown a,
+			.dropdown a {
+				display: block !important;
+				padding: 9px 18px !important;
+				color: #162f6a !important;
+				font-size: 14px !important;
+				text-decoration: none !important;
+				font-family: 'Noto Sans' !important;
+				white-space: nowrap !important;
+				text-align: left !important;
+				justify-content: flex-start !important;
+				width: 100% !important;
+				transition: background 0.15s ease, color 0.15s ease !important;
+			}
+
+			#header nav.main .dropdown a:hover,
+			nav.main .dropdown a:hover,
+			.dropdown a:hover {
+				background: #f1f5f9 !important;
+				color: #214aab !important;
+			}
+
+			#header nav.main .dropdown .has-sub > a::after,
+			nav.main .dropdown .has-sub > a::after,
+			.dropdown .has-sub > a::after {
+				content: "›" !important;
+				float: right !important;
+				margin-left: 14px !important;
+				font-weight: 700 !important;
+				font-size: 14px !important;
+			}
+
+			/* Submenu flyouts (Level 2 & Level 3) with scrollbar */
+			#header nav.main .dropdown .sub,
+			nav.main .dropdown .sub,
+			.dropdown .sub {
+				display: none !important;
+				position: absolute !important;
+				left: 100% !important;
+				top: -6px !important;
+				min-width: 240px !important;
+				max-width: 360px !important;
+				max-height: min(65vh, 420px) !important;
+				overflow-y: auto !important;
+				overflow-x: hidden !important;
+				overscroll-behavior: contain !important;
+				background: #ffffff !important;
+				border: 1px solid #ced4da !important;
+				box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18) !important;
+				z-index: 1060 !important;
+				margin: 0 !important;
+				padding: 6px 0 !important;
+				scrollbar-width: thin !important;
+				scrollbar-color: #162f6a #f1f5f9 !important;
+			}
+
+			/* Submenu custom sleek scrollbar */
+			#header nav.main .dropdown .sub::-webkit-scrollbar,
+			nav.main .dropdown .sub::-webkit-scrollbar,
+			.dropdown .sub::-webkit-scrollbar {
+				width: 6px !important;
+			}
+
+			#header nav.main .dropdown .sub::-webkit-scrollbar-track,
+			nav.main .dropdown .sub::-webkit-scrollbar-track,
+			.dropdown .sub::-webkit-scrollbar-track {
+				background: #f1f5f9 !important;
+				border-radius: 4px !important;
+			}
+
+			#header nav.main .dropdown .sub::-webkit-scrollbar-thumb,
+			nav.main .dropdown .sub::-webkit-scrollbar-thumb,
+			.dropdown .sub::-webkit-scrollbar-thumb {
+				background: #162f6a !important;
+				border-radius: 4px !important;
+			}
+
+			#header nav.main .dropdown .sub::-webkit-scrollbar-thumb:hover,
+			nav.main .dropdown .sub::-webkit-scrollbar-thumb:hover,
+			.dropdown .sub::-webkit-scrollbar-thumb:hover {
+				background: #0d1e44 !important;
+			}
+
+			/* Display submenus on hover or focus of parent li */
+			#header nav.main .dropdown li:hover > .sub,
+			#header nav.main .dropdown .has-sub:hover > .sub,
+			#header nav.main .dropdown li:focus-within > .sub,
+			#header nav.main .dropdown .has-sub:focus-within > .sub,
+			nav.main .dropdown li:hover > .sub,
+			nav.main .dropdown .has-sub:hover > .sub,
+			nav.main .dropdown li:focus-within > .sub,
+			nav.main .dropdown .has-sub:focus-within > .sub,
+			.dropdown li:hover > .sub,
+			.dropdown .has-sub:hover > .sub,
+			.dropdown li:focus-within > .sub,
+			.dropdown .has-sub:focus-within > .sub {
+				display: block !important;
+				visibility: visible !important;
+				opacity: 1 !important;
+			}
+
+			#header nav.main .dropdown .sub a,
+			nav.main .dropdown .sub a,
+			.dropdown .sub a {
+				white-space: normal !important;
+				line-height: 1.4 !important;
+			}
+
+			/* Flip flyout to the left if near right edge */
+			.menu > li:nth-last-child(-n+3) .dropdown .sub {
+				left: auto !important;
+				right: 100% !important;
+			}
+
+			#header nav.main .loginBtn,
+			nav.main .loginBtn,
+			.loginBtn {
+				margin-left: auto !important;
+				background: #ffffff !important;
+				color: #162f6a !important;
+				font-weight: 600 !important;
+				font-size: 14px !important;
+				line-height: 1.2 !important;
+				padding: 7px 18px !important;
+				border-radius: 6px !important;
+				white-space: nowrap !important;
+				text-decoration: none !important;
+				display: inline-block !important;
+				font-family: 'Noto Sans' !important;
+				transition: background 0.15s ease, color 0.15s ease !important;
+			}
+
+			#header nav.main .loginBtn:hover,
+			nav.main .loginBtn:hover,
+			.loginBtn:hover {
+				background: #a3bbf3 !important;
+				color: #162f6a !important;
 			}
 
 			/* ============================================================
@@ -103,13 +454,17 @@
 				font-size: 13px !important;
 				color: #214aab !important;
 				white-space: nowrap !important;
-				font-family: 'Noto Sans', sans-serif !important;
+				font-family: 'Noto Sans' !important;
 			}
 			#header .logo-academy-name {
 				font-size: clamp(13px, 1.3vw, 17px) !important;
 				color: #162f6a !important;
+				font-family: 'Noto Sans' !important;
+				line-height: 1.25 !important;
+			}
+			#header .logo-academy-name span {
+				display: block !important;
 				white-space: nowrap !important;
-				font-family: 'Noto Sans', sans-serif !important;
 			}
 			#header .header-actions-col {
 				display: flex !important;
@@ -293,9 +648,12 @@
 					font-size: 11px !important;
 				}
 				#header .logo-academy-name {
-					font-size: 13.5px !important;
+					font-size: 13px !important;
 					line-height: 1.2 !important;
-					white-space: normal !important;
+				}
+				#header .logo-academy-name span {
+					display: block !important;
+					white-space: nowrap !important;
 				}
 				#header .header-actions-col {
 					width: 100% !important;
@@ -343,36 +701,228 @@
 			}
 
 			/* ============================================================
-			   GLOBAL DARK CONTRAST / HIGH CONTRAST (WOB)
+			   BULLETPROOF RESPONSIVE MOBILE MENU (Immune to external CSS caching)
+			   ============================================================ */
+			@media (max-width: 991.98px) {
+				/* Completely reset and override any cached or conflicting #menu absolute rules */
+				#header nav.main #menu,
+				nav.main #menu,
+				#menu {
+					position: static !important;
+					display: none !important;
+					width: 100% !important;
+					max-width: 100% !important;
+					left: auto !important;
+					right: auto !important;
+					top: auto !important;
+					bottom: auto !important;
+					margin: 6px 0 0 0 !important;
+					padding: 6px 0 14px 0 !important;
+					background: #162f6a !important;
+					background-color: #162f6a !important;
+					box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25) !important;
+					transform: none !important;
+					-webkit-transform: none !important;
+					transition: none !important;
+					flex-direction: column !important;
+					max-height: calc(85vh - 60px) !important;
+					overflow-y: auto !important;
+					-webkit-overflow-scrolling: touch !important;
+					border-top: 1px solid rgba(255, 255, 255, 0.15) !important;
+					border-radius: 0 !important;
+					z-index: 9999 !important;
+				}
+
+				#header nav.main #menu.open,
+				nav.main #menu.open,
+				#menu.open {
+					display: flex !important;
+				}
+
+				#header nav.main #menu > li,
+				nav.main #menu > li,
+				#menu > li {
+					width: 100% !important;
+					display: block !important;
+					flex: none !important;
+					padding: 0 !important;
+					margin: 0 !important;
+					border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+					background: transparent !important;
+				}
+
+				#header nav.main #menu > li > a,
+				nav.main #menu > li > a,
+				#menu > li > a {
+					display: flex !important;
+					align-items: center !important;
+					justify-content: space-between !important;
+					padding: 12px 18px !important;
+					color: #ffffff !important;
+					font-size: 15px !important;
+					font-weight: 600 !important;
+					text-decoration: none !important;
+					min-height: 44px !important;
+					background: transparent !important;
+				}
+
+				#header nav.main #menu > li:hover > a,
+				nav.main #menu > li:hover > a,
+				#menu > li:hover > a {
+					background: rgba(255, 255, 255, 0.12) !important;
+					color: #ffffff !important;
+				}
+
+				#header nav.main #menu > li.has-sub > a::after,
+				nav.main #menu > li.has-sub > a::after,
+				#menu > li.has-sub > a::after {
+					content: "\f078" !important;
+					font-family: "Font Awesome 6 Free", "Font Awesome 5 Free", sans-serif !important;
+					font-weight: 900 !important;
+					font-size: 11px !important;
+					opacity: 0.8 !important;
+					margin-left: 10px !important;
+					transition: transform 0.2s ease !important;
+				}
+
+				#header nav.main #menu > li.has-sub.submenu-open > a::after,
+				nav.main #menu > li.has-sub.submenu-open > a::after,
+				#menu > li.has-sub.submenu-open > a::after {
+					transform: rotate(180deg) !important;
+				}
+
+				/* Mobile submenus: collapsed by default, block when .submenu-open */
+				#header nav.main #menu .dropdown,
+				nav.main #menu .dropdown,
+				#menu .dropdown,
+				#header nav.main #menu .dropdown .sub,
+				nav.main #menu .dropdown .sub,
+				#menu .dropdown .sub {
+					display: none !important;
+					position: static !important;
+					width: 100% !important;
+					max-height: none !important;
+					overflow: visible !important;
+					box-shadow: none !important;
+					border: none !important;
+					background: rgba(0, 0, 0, 0.22) !important;
+					padding: 4px 0 !important;
+					margin: 0 !important;
+					border-radius: 0 !important;
+					transform: none !important;
+				}
+
+				#header nav.main #menu .has-sub.submenu-open > .dropdown,
+				nav.main #menu .has-sub.submenu-open > .dropdown,
+				#menu .has-sub.submenu-open > .dropdown {
+					display: block !important;
+				}
+
+				#header nav.main #menu .dropdown > li,
+				nav.main #menu .dropdown > li,
+				#menu .dropdown > li {
+					width: 100% !important;
+					display: block !important;
+					padding: 0 !important;
+					margin: 0 !important;
+					border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
+				}
+
+				#header nav.main #menu .dropdown a,
+				nav.main #menu .dropdown a,
+				#menu .dropdown a {
+					display: flex !important;
+					align-items: center !important;
+					justify-content: space-between !important;
+					padding: 10px 18px 10px 32px !important;
+					color: rgba(255, 255, 255, 0.92) !important;
+					font-size: 14px !important;
+					min-height: 40px !important;
+					text-decoration: none !important;
+					background: transparent !important;
+				}
+
+				#header nav.main #menu .dropdown a:hover,
+				nav.main #menu .dropdown a:hover,
+				#menu .dropdown a:hover {
+					background: rgba(255, 255, 255, 0.1) !important;
+					color: #ffffff !important;
+				}
+
+				#header nav.main #menu .dropdown .sub,
+				nav.main #menu .dropdown .sub,
+				#menu .dropdown .sub {
+					display: none !important;
+					position: static !important;
+					width: 100% !important;
+					max-width: none !important;
+					background: rgba(0, 0, 0, 0.28) !important;
+					padding: 2px 0 !important;
+					border: 0 !important;
+					box-shadow: none !important;
+					transform: none !important;
+				}
+
+				#header nav.main #menu .has-sub.submenu-open > .dropdown .has-sub.submenu-open > .sub,
+				nav.main #menu .has-sub.submenu-open > .dropdown .has-sub.submenu-open > .sub,
+				#menu .has-sub.submenu-open > .dropdown .has-sub.submenu-open > .sub {
+					display: block !important;
+				}
+
+				#header nav.main #menu .dropdown .sub a,
+				nav.main #menu .dropdown .sub a,
+				#menu .dropdown .sub a {
+					padding-left: 46px !important;
+					font-size: 13.5px !important;
+					color: rgba(255, 255, 255, 0.85) !important;
+				}
+
+				#header nav.main .burger,
+				nav.main .burger,
+				.burger {
+					display: inline-flex !important;
+					align-items: center !important;
+					justify-content: center !important;
+					gap: 6px !important;
+					background: transparent !important;
+					border: 1px solid rgba(255, 255, 255, 0.35) !important;
+					border-radius: 6px !important;
+					color: #ffffff !important;
+					font-size: 15px !important;
+					padding: 6px 12px !important;
+					cursor: pointer !important;
+					min-width: 44px !important;
+					min-height: 38px !important;
+				}
+
+				#header nav.main .wrap,
+				nav.main .wrap {
+					flex-wrap: wrap !important;
+					padding: 6px 16px !important;
+					display: flex !important;
+					align-items: center !important;
+					justify-content: space-between !important;
+				}
+			}
+
+			/* ============================================================
+			   GLOBAL DARK CONTRAST / HIGH CONTRAST (WOB - WHITE ON BLACK)
+			   Standard: DBIM 3.0 / GIGW 3.0 Accessible High Contrast
 			   ============================================================ */
 			html.wob, html.theme-high-contrast,
 			body.wob, body.theme-high-contrast {
 				background-color: #0b0c0e !important;
 				background: #0b0c0e !important;
-				color: #ffff00 !important;
+				color: #ffffff !important;
 			}
 			body.wob *, body.theme-high-contrast * {
-				border-color: #444444 !important;
+				border-color: #333333 !important;
 			}
-			body.wob h1, body.wob h2, body.wob h3, body.wob h4, body.wob h5, body.wob h6,
-			body.theme-high-contrast h1, body.theme-high-contrast h2, body.theme-high-contrast h3,
-			body.theme-high-contrast h4, body.theme-high-contrast h5, body.theme-high-contrast h6,
-			body.wob p, body.wob span, body.wob li, body.wob label,
-			body.theme-high-contrast p, body.theme-high-contrast span, body.theme-high-contrast li,
-			body.theme-high-contrast label {
-				color: #ffff00 !important;
+			body.wob .preloader, body.theme-high-contrast .preloader {
+				display: none !important;
 			}
-			body.wob strong, body.theme-high-contrast strong,
-			body.wob b, body.theme-high-contrast b {
-				color: #ffffff !important;
-			}
-			body.wob a, body.theme-high-contrast a {
-				color: #00ffff !important;
-			}
-			body.wob a:hover, body.theme-high-contrast a:hover {
-				color: #ffffff !important;
-				text-decoration: underline !important;
-			}
+
+			/* --- 1. Universal Dark Backgrounds (Eliminate White / Light Containers) --- */
 			body.wob #header, body.theme-high-contrast #header,
 			body.wob header, body.theme-high-contrast header,
 			body.wob nav, body.theme-high-contrast nav,
@@ -380,19 +930,253 @@
 			body.wob .navigation-bg, body.theme-high-contrast .navigation-bg,
 			body.wob main, body.theme-high-contrast main,
 			body.wob section, body.theme-high-contrast section,
+			body.wob article, body.theme-high-contrast article,
+			body.wob .container, body.theme-high-contrast .container,
+			body.wob .container-fluid, body.theme-high-contrast .container-fluid,
+			body.wob .templateBox, body.theme-high-contrast .templateBox,
 			body.wob .card, body.theme-high-contrast .card,
 			body.wob .card-body, body.theme-high-contrast .card-body,
 			body.wob .card-header, body.theme-high-contrast .card-header,
 			body.wob .card-footer, body.theme-high-contrast .card-footer,
+			body.wob .card-item-view, body.theme-high-contrast .card-item-view,
+			body.wob .cards-container-section, body.theme-high-contrast .cards-container-section,
 			body.wob .modal-content, body.theme-high-contrast .modal-content,
+			body.wob .modal-header, body.theme-high-contrast .modal-header,
+			body.wob .modal-body, body.theme-high-contrast .modal-body,
+			body.wob .modal-footer, body.theme-high-contrast .modal-footer,
 			body.wob .dropdown-menu, body.theme-high-contrast .dropdown-menu,
 			body.wob footer, body.theme-high-contrast footer,
 			body.wob .site-footer, body.theme-high-contrast .site-footer,
-			body.wob .footer-main-container, body.theme-high-contrast .footer-main-container {
+			body.wob .footer-main-container, body.theme-high-contrast .footer-main-container,
+			body.wob .footerT, body.theme-high-contrast .footerT,
+			body.wob .modern-list-card, body.theme-high-contrast .modern-list-card,
+			body.wob .modern-list-card-wrapper, body.theme-high-contrast .modern-list-card-wrapper,
+			body.wob .list-card-light, body.theme-high-contrast .list-card-light,
+			body.wob .list-card-navy, body.theme-high-contrast .list-card-navy,
+			body.wob .modern-list-card-header, body.theme-high-contrast .modern-list-card-header,
+			body.wob .modern-list-card-body, body.theme-high-contrast .modern-list-card-body,
+			body.wob .modern-list-footer, body.theme-high-contrast .modern-list-footer,
+			body.wob .navtabs-wrapper, body.theme-high-contrast .navtabs-wrapper,
+			body.wob .tab-content, body.theme-high-contrast .tab-content,
+			body.wob .tab-pane, body.theme-high-contrast .tab-pane,
+			body.wob .custom-tab-content, body.theme-high-contrast .custom-tab-content,
+			body.wob figure.table, body.theme-high-contrast figure.table,
+			body.wob figure.table table, body.theme-high-contrast figure.table table,
+			body.wob table, body.theme-high-contrast table,
+			body.wob thead, body.theme-high-contrast thead,
+			body.wob tbody, body.theme-high-contrast tbody,
+			body.wob tr, body.theme-high-contrast tr,
+			body.wob th, body.theme-high-contrast th,
+			body.wob td, body.theme-high-contrast td,
+			body.wob .bg-body-tertiary, body.theme-high-contrast .bg-body-tertiary,
+			body.wob .bg-body-secondary, body.theme-high-contrast .bg-body-secondary,
+			body.wob .bg-white, body.theme-high-contrast .bg-white,
+			body.wob .bg-light, body.theme-high-contrast .bg-light,
+			body.wob .media-head, body.theme-high-contrast .media-head,
+			body.wob .media_filed, body.theme-high-contrast .media_filed,
+			body.wob .social-card, body.theme-high-contrast .social-card,
+			body.wob .social-box, body.theme-high-contrast .social-box,
+			body.wob .sm-profile-card, body.theme-high-contrast .sm-profile-card,
+			body.wob #media.social, body.theme-high-contrast #media.social,
+			body.wob .media-sec.social, body.theme-high-contrast .media-sec.social,
+			body.wob .paragraph-content-wrapper, body.theme-high-contrast .paragraph-content-wrapper,
+			body.wob [style*="background-color: #fff"], body.theme-high-contrast [style*="background-color: #fff"],
+			body.wob [style*="background-color:#fff"], body.theme-high-contrast [style*="background-color:#fff"],
+			body.wob [style*="background-color: #ffffff"], body.theme-high-contrast [style*="background-color: #ffffff"],
+			body.wob [style*="background-color:#ffffff"], body.theme-high-contrast [style*="background-color:#ffffff"],
+			body.wob [style*="background-color: #f8f9fa"], body.theme-high-contrast [style*="background-color: #f8f9fa"],
+			body.wob [style*="background-color:#f8f9fa"], body.theme-high-contrast [style*="background-color:#f8f9fa"],
+			body.wob [style*="background-color: rgb(255"], body.theme-high-contrast [style*="background-color: rgb(255"],
+			body.wob [style*="background-color: white"], body.theme-high-contrast [style*="background-color: white"],
+			body.wob [style*="background: #fff"], body.theme-high-contrast [style*="background: #fff"],
+			body.wob [style*="background:#fff"], body.theme-high-contrast [style*="background:#fff"],
+			body.wob [style*="background: #ffffff"], body.theme-high-contrast [style*="background: #ffffff"],
+			body.wob [style*="background:#ffffff"], body.theme-high-contrast [style*="background:#ffffff"],
+			body.wob [style*="background: #f8f9fa"], body.theme-high-contrast [style*="background: #f8f9fa"],
+			body.wob [style*="background:#f8f9fa"], body.theme-high-contrast [style*="background:#f8f9fa"],
+			body.wob [style*="background: white"], body.theme-high-contrast [style*="background: white"] {
 				background-color: #0b0c0e !important;
 				background: #0b0c0e !important;
+				box-shadow: none !important;
+			}
+
+			/* Individual Card / Panel Backgrounds: Slightly elevated dark (#14171c) */
+			body.wob .card-item-view, body.theme-high-contrast .card-item-view,
+			body.wob .modern-list-card, body.theme-high-contrast .modern-list-card,
+			body.wob .list-card-light, body.theme-high-contrast .list-card-light,
+			body.wob .list-card-navy, body.theme-high-contrast .list-card-navy,
+			body.wob .social-card, body.theme-high-contrast .social-card,
+			body.wob .row.bg-body-tertiary, body.theme-high-contrast .row.bg-body-tertiary,
+			body.wob .cards-container-section, body.theme-high-contrast .cards-container-section {
+				background-color: #14171c !important;
+				background: #14171c !important;
+				border: 1px solid #444444 !important;
+			}
+
+			/* Blockquotes inside cards / templates: Transparent background with yellow quote border */
+			body.wob blockquote, body.theme-high-contrast blockquote,
+			body.wob .templateBox blockquote, body.theme-high-contrast .templateBox blockquote,
+			body.wob .content-area blockquote, body.theme-high-contrast .content-area blockquote,
+			body.wob .ck-content blockquote, body.theme-high-contrast .ck-content blockquote {
+				background-color: transparent !important;
+				background: transparent !important;
+				border-left: 4px solid #ffff00 !important;
+				color: #ffffff !important;
+			}
+
+			/* --- 2. Headings & Titles: Yellow (#ffff00) --- */
+			body.wob h1, body.wob h2,
+			body.theme-high-contrast h1, body.theme-high-contrast h2,
+			body.wob .header-title, body.theme-high-contrast .header-title,
+			body.wob .cards-main-heading, body.theme-high-contrast .cards-main-heading,
+			body.wob .navtabs-main-heading, body.theme-high-contrast .navtabs-main-heading,
+			body.wob .card-title, body.theme-high-contrast .card-title,
+			body.wob .card-header, body.theme-high-contrast .card-header,
+			body.wob .bannerCaption h3, body.theme-high-contrast .bannerCaption h3,
+			body.wob .carousel-title-type-2, body.theme-high-contrast .carousel-title-type-2,
+			body.wob h1 *, body.wob h2 *,
+			body.theme-high-contrast h1 *, body.theme-high-contrast h2 *,
+			body.wob .header-title *, body.theme-high-contrast .header-title *,
+			body.wob .cards-main-heading *, body.theme-high-contrast .cards-main-heading *,
+			body.wob .navtabs-main-heading *, body.theme-high-contrast .navtabs-main-heading *,
+			body.wob .card-title *, body.theme-high-contrast .card-title * {
 				color: #ffff00 !important;
 			}
+
+			/* Standalone h3/h4/h5/h6 (not inside blockquotes or tables): Yellow */
+			body.wob h3:not(blockquote h3):not(td h3),
+			body.theme-high-contrast h3:not(blockquote h3):not(td h3),
+			body.wob h4:not(blockquote h4):not(td h4):not(.cards-main-heading):not(.navtabs-main-heading):not(.header-title),
+			body.theme-high-contrast h4:not(blockquote h4):not(td h4):not(.cards-main-heading):not(.navtabs-main-heading):not(.header-title),
+			body.wob h5:not(blockquote h5):not(td h5):not(.card-title),
+			body.theme-high-contrast h5:not(blockquote h5):not(td h5):not(.card-title),
+			body.wob h6:not(blockquote h6):not(td h6),
+			body.theme-high-contrast h6:not(blockquote h6):not(td h6) {
+				color: #ffff00 !important;
+			}
+
+			/* --- 3. Body Text & Narrative Content: Crisp White (#ffffff) --- */
+			body.wob p, body.theme-high-contrast p,
+			body.wob p *, body.theme-high-contrast p *,
+			body.wob blockquote, body.theme-high-contrast blockquote,
+			body.wob blockquote *, body.theme-high-contrast blockquote *,
+			body.wob blockquote h3, body.theme-high-contrast blockquote h3,
+			body.wob figure.table table td h3, body.theme-high-contrast figure.table table td h3,
+			body.wob figure.table table td h4, body.theme-high-contrast figure.table table td h4,
+			body.wob td, body.theme-high-contrast td,
+			body.wob td *:not(h1):not(h2):not(h1 *):not(h2 *):not(a):not(a *):not(strong):not(b),
+			body.theme-high-contrast td *:not(h1):not(h2):not(h1 *):not(h2 *):not(a):not(a *):not(strong):not(b),
+			body.wob th, body.theme-high-contrast th,
+			body.wob th *, body.theme-high-contrast th *,
+			body.wob li, body.theme-high-contrast li,
+			body.wob label, body.theme-high-contrast label,
+			body.wob label *, body.theme-high-contrast label *,
+			body.wob dd, body.theme-high-contrast dd,
+			body.wob dt, body.theme-high-contrast dt,
+			body.wob caption, body.theme-high-contrast caption,
+			body.wob .card-text, body.theme-high-contrast .card-text,
+			body.wob .card-text *, body.theme-high-contrast .card-text *,
+			body.wob .cards-container-section .card-text, body.theme-high-contrast .cards-container-section .card-text,
+			body.wob .cards-container-section .card-text *, body.theme-high-contrast .cards-container-section .card-text *,
+			body.wob .tab-pane, body.theme-high-contrast .tab-pane,
+			body.wob .social-box *, body.theme-high-contrast .social-box * {
+				color: #ffffff !important;
+			}
+
+			/* Strong / Bold highlights: Yellow */
+			body.wob strong, body.theme-high-contrast strong,
+			body.wob b, body.theme-high-contrast b,
+			body.wob td h2 strong, body.theme-high-contrast td h2 strong {
+				color: #ffff00 !important;
+			}
+
+			/* --- 4. Links & Action Elements: Yellow / Cyan Underlined --- */
+			body.wob a, body.theme-high-contrast a,
+			body.wob a *, body.theme-high-contrast a *,
+			body.wob .modern-list-item-link, body.theme-high-contrast .modern-list-item-link,
+			body.wob .modern-list-item-link *, body.theme-high-contrast .modern-list-item-link *,
+			body.wob .modern-list-item-text, body.theme-high-contrast .modern-list-item-text,
+			body.wob .btn-list-view-more, body.theme-high-contrast .btn-list-view-more,
+			body.wob .btn-list-view-more *, body.theme-high-contrast .btn-list-view-more * {
+				color: #ffff00 !important;
+				text-decoration: underline !important;
+			}
+			body.wob a:hover, body.theme-high-contrast a:hover,
+			body.wob a:hover *, body.theme-high-contrast a:hover *,
+			body.wob .modern-list-item-link:hover, body.theme-high-contrast .modern-list-item-link:hover,
+			body.wob .modern-list-item-link:hover *, body.theme-high-contrast .modern-list-item-link:hover *,
+			body.wob .btn-list-view-more:hover, body.theme-high-contrast .btn-list-view-more:hover,
+			body.wob .btn-list-view-more:hover *, body.theme-high-contrast .btn-list-view-more:hover * {
+				color: #00ffff !important;
+				text-decoration: underline !important;
+			}
+
+			/* --- 5. Nav Tabs & Tab Headers --- */
+			body.wob .nav-tabs, body.theme-high-contrast .nav-tabs {
+				border-bottom: 2px solid #ffff00 !important;
+			}
+			body.wob .nav-tabs .nav-link, body.theme-high-contrast .nav-tabs .nav-link {
+				background-color: #0b0c0e !important;
+				color: #ffffff !important;
+				border: 1px solid #444444 !important;
+				border-bottom: 2px solid #ffff00 !important;
+			}
+			body.wob .nav-tabs .nav-link.active, body.theme-high-contrast .nav-tabs .nav-link.active {
+				background-color: #1a1e24 !important;
+				color: #ffff00 !important;
+				border-color: #ffff00 #ffff00 transparent #ffff00 !important;
+				font-weight: bold !important;
+			}
+			body.wob .nav-tabs .nav-link:hover, body.theme-high-contrast .nav-tabs .nav-link:hover {
+				color: #00ffff !important;
+				border-color: #ffff00 !important;
+			}
+
+			/* --- 6. Form Controls, Buttons & Carousel Nav --- */
+			body.wob input, body.theme-high-contrast input,
+			body.wob select, body.theme-high-contrast select,
+			body.wob textarea, body.theme-high-contrast textarea,
+			body.wob .form-control, body.theme-high-contrast .form-control,
+			body.wob .form-select, body.theme-high-contrast .form-select {
+				background-color: #0b0c0e !important;
+				background: #0b0c0e !important;
+				color: #ffffff !important;
+				border: 1px solid #ffff00 !important;
+			}
+			body.wob .cards-carousel-nav, body.theme-high-contrast .cards-carousel-nav,
+			body.wob .btn-primary, body.theme-high-contrast .btn-primary,
+			body.wob .btn-secondary, body.theme-high-contrast .btn-secondary,
+			body.wob .btn-outline-primary, body.theme-high-contrast .btn-outline-primary,
+			body.wob .btn-outline-secondary, body.theme-high-contrast .btn-outline-secondary {
+				background-color: #1a1e24 !important;
+				color: #ffff00 !important;
+				border: 1px solid #ffff00 !important;
+			}
+			body.wob .cards-carousel-nav:hover, body.theme-high-contrast .cards-carousel-nav:hover,
+			body.wob .btn-primary:hover, body.theme-high-contrast .btn-primary:hover {
+				background-color: #ffff00 !important;
+				color: #000000 !important;
+			}
+			body.wob .cards-carousel-nav i, body.theme-high-contrast .cards-carousel-nav i {
+				color: inherit !important;
+			}
+
+			/* Badges & Icons */
+			body.wob .badge, body.theme-high-contrast .badge,
+			body.wob .modern-list-badge-new, body.theme-high-contrast .modern-list-badge-new {
+				background: #000000 !important;
+				color: #ffff00 !important;
+				border: 1px solid #ffff00 !important;
+			}
+			body.wob .header-icon, body.theme-high-contrast .header-icon,
+			body.wob .modern-list-item-chevron, body.theme-high-contrast .modern-list-item-chevron,
+			body.wob i.fas, body.theme-high-contrast i.fas,
+			body.wob i.fa-solid, body.theme-high-contrast i.fa-solid,
+			body.wob i.fa-regular, body.theme-high-contrast i.fa-regular {
+				color: #ffff00 !important;
+			}
+
+			/* --- 7. Header, Navigation & Search Controls --- */
 			body.wob .burger, body.theme-high-contrast .burger {
 				color: #ffff00 !important;
 				border-color: #ffff00 !important;
@@ -446,6 +1230,64 @@
 			body.theme-high-contrast .logo-text .logo-ministry, body.theme-high-contrast .logo-text .logo-academy-name {
 				color: #ffff00 !important;
 			}
+
+			/* ============================================================
+			   LAYOUT TABLE & PARAGRAPH CARD TEXT ALIGNMENT OVERRIDES
+			   ============================================================ */
+			.templateBox figure.table table td,
+			.templateBox figure.table table th,
+			.paragraph-content-wrapper figure.table table td {
+				vertical-align: middle !important;
+				text-align: left !important;
+				padding: 14px 24px !important;
+			}
+
+			.templateBox figure.table table td h1,
+			.templateBox figure.table table td h2,
+			.templateBox figure.table table td h3,
+			.templateBox figure.table table td h4,
+			.templateBox figure.table table td h5,
+			.templateBox figure.table table td h6,
+			.templateBox figure.table table td p,
+			.templateBox figure.table table td blockquote,
+			.paragraph-content-wrapper figure.table table td h1,
+			.paragraph-content-wrapper figure.table table td h2,
+			.paragraph-content-wrapper figure.table table td h3,
+			.paragraph-content-wrapper figure.table table td h4,
+			.paragraph-content-wrapper figure.table table td h5,
+			.paragraph-content-wrapper figure.table table td h6,
+			.paragraph-content-wrapper figure.table table td p,
+			.paragraph-content-wrapper figure.table table td blockquote {
+				text-align: left !important;
+			}
+
+			.templateBox figure.table table td figure.image,
+			.templateBox figure.table table td figure.image_resized,
+			.paragraph-content-wrapper figure.table table td figure.image,
+			.paragraph-content-wrapper figure.table table td figure.image_resized {
+				width: auto !important;
+				margin: 0 auto !important;
+				display: block !important;
+				text-align: center !important;
+			}
+
+			.templateBox figure.table table td img,
+			.paragraph-content-wrapper figure.table table td img {
+				max-width: 100% !important;
+				max-height: 220px !important;
+				width: auto !important;
+				height: auto !important;
+				aspect-ratio: auto !important;
+				object-fit: contain !important;
+				margin: 0 auto !important;
+				display: block !important;
+			}
+
+			.templateBox figure.table table tr > td:has(figure.image, img):not(:has(h1, h2, h3, h4, h5, h6, p, blockquote)),
+			.paragraph-content-wrapper figure.table table tr > td:has(figure.image, img):not(:has(h1, h2, h3, h4, h5, h6, p, blockquote)) {
+				text-align: center !important;
+				padding: 10px 14px !important;
+			}
 		</style>
 		<div class="px-120">
 			<div class="header-top-row">
@@ -455,21 +1297,23 @@
 						<div class="logo">
 							<a class="logo-emblem-link" th:href="@{/}" aria-label="National Emblem"
 								rel="home"><img class="national_emblem"
-								src="static/assets/img/nationalEmblem.svg" alt="National Emblem"
+								src="/static/assets/img/nationalEmblem.svg" alt="National Emblem"
 								width="75" height="100" title="National Emblem" loading="lazy"></a>
 							<a class="logo-academy-link" th:href="@{/}"
 								aria-label="Sardar Vallabhbhai Patel National Police Academy"
 								rel="home"><img class="academy_logo national_emblem"
-								src="static/assets/img/svpnpaLogo.svg"
+								src="/static/assets/img/svpnpaLogo.svg"
 								alt="Sardar Vallabhbhai Patel National Police Academy"
 								width="75" height="100"
 								title="Sardar Vallabhbhai Patel National Police Academy"
 								loading="lazy">
 								<span class="logo-text">
-									<span class="d-block logo-ministry" style="color: #214aab !important; font-family: 'Noto Sans', sans-serif !important;"
+									<span class="d-block logo-ministry" style="color: #214aab !important; font-family: 'Noto Sans' !important;"
 										th:text="${#locale.language == 'hi' or session.lang == 'H'} ? (${customHeaderMinistryHi != null and !#strings.isEmpty(customHeaderMinistryHi)} ? ${customHeaderMinistryHi} : #{logo.title3}) : (${customHeaderMinistryEn != null and !#strings.isEmpty(customHeaderMinistryEn)} ? ${customHeaderMinistryEn} : #{logo.title3})">Ministry of Home Affairs</span>
-									<strong class="d-block logo-academy-name" style="color: #162f6a !important; font-family: 'Noto Sans', sans-serif !important;"
-										th:text="${#locale.language == 'hi' or session.lang == 'H'} ? (${customHeaderTitleHi != null and !#strings.isEmpty(customHeaderTitleHi)} ? ${customHeaderTitleHi} : #{logo.title1} + ' ' + #{logo.title2}) : (${customHeaderTitleEn != null and !#strings.isEmpty(customHeaderTitleEn)} ? ${customHeaderTitleEn} : #{logo.title1} + ' ' + #{logo.title2})">Sardar Vallabhbhai Patel<br>National Police Academy</strong>
+									<strong class="d-block logo-academy-name" style="color: #162f6a !important; font-family: 'Noto Sans' !important;">
+										<span class="d-block logo-title-line1" th:text="${#locale.language == 'hi' or session.lang == 'H'} ? #{logo.title1} : #{logo.title1}">Sardar Vallabhbhai Patel</span>
+										<span class="d-block logo-title-line2" th:text="${#locale.language == 'hi' or session.lang == 'H'} ? #{logo.title2} : #{logo.title2}">National Police Academy</span>
+									</strong>
 								</span>
 							</a>
 						</div>
@@ -519,13 +1363,13 @@
 					<!-- Dark Contrast Toggle Button -->
 					<button type="button" class="header-action-btn" onclick="toggleDarkContrast()" title="Dark Contrast">
 						<i class="fas fa-circle-half-stroke" aria-hidden="true"></i>
-						<span>Dark Contrast</span>
 					</button>
 
-					<!-- Language Switcher Button -->
+					<!-- Language Switcher Button (Bilingual toggle only outside login) -->
 					<button type="button"
 						id="headerLangSwitchBtn"
-						th:attr="data-curlang=${session.lang != null and session.lang != '' ? session.lang : 'E'},data-pageid=${session.page_id != null ? session.page_id : ''}"
+						th:if="${session.username == null or session.username == ''}"
+						th:attr="data-curlang=${session.lang != null and session.lang != '' ? session.lang : 'H'},data-pageid=${session.page_id != null ? session.page_id : ''}"
 						onclick="handleLangSwitch(this)"
 						class="header-action-btn btn-lang-active"
 						th:title="${session.lang == 'H'} ? 'Switch to English' : 'हिंदी में बदलें'"
@@ -536,10 +1380,12 @@
 			</div>
 		</div>
 		<!-- Navigation from SVPNPA.html -->
+		<!-- Spacer sentinel for fixed menu row: placed BEFORE nav so its top is always the menu's natural document position -->
+		<div id="navMenuSpacer" style="height: 0px; margin: 0; padding: 0; border: none; overflow: hidden; display: block;" aria-hidden="true"></div>
 		<nav class="main">
 			<div class="wrap">
 				<button type="button" class="burger" id="mobileMenuBurger" aria-label="Toggle navigation menu" aria-expanded="false"
-					onclick="toggleMobileMenu(this)"><i class="fas fa-bars" aria-hidden="true"></i></button>
+					onclick="toggleMobileMenu(this)"><i class="fas fa-bars" aria-hidden="true"></i> <span style="font-size: 13px; font-weight: 600; margin-left: 4px;">Menu</span></button>
 				<ul class="menu" id="menu">
 					<!-- Dynamic Menu Items -->
 					<li th:each="menu : ${session.menulist}"
@@ -547,7 +1393,9 @@
 						<a th:if="${menu.menuList != null and menu.menuList.size() > 0}"
 						href="#"><span th:text="${menu.mainlevel_desc}"></span></a> <a
 						th:unless="${menu.menuList != null and menu.menuList.size() > 0}"
-						th:href="@{|/${menu.menu_url}|}"><span
+						th:href="${menu.menu_url != null and (#strings.startsWith(menu.menu_url, 'http://') or #strings.startsWith(menu.menu_url, 'https://') or #strings.startsWith(menu.menu_url, '//'))} ? ${menu.menu_url} : (${menu.menu_url != null and #strings.startsWith(menu.menu_url, 'www.')} ? ('https://' + ${menu.menu_url}) : (${menu.menu_url != null and #strings.startsWith(menu.menu_url, '/')} ? @{|${menu.menu_url}|} : @{|/${menu.menu_url}|}))"
+						th:target="${menu.menu_url != null and (#strings.startsWith(menu.menu_url, 'http://') or #strings.startsWith(menu.menu_url, 'https://') or #strings.startsWith(menu.menu_url, '//') or #strings.startsWith(menu.menu_url, 'www.'))} ? '_blank' : null"
+						th:rel="${menu.menu_url != null and (#strings.startsWith(menu.menu_url, 'http://') or #strings.startsWith(menu.menu_url, 'https://') or #strings.startsWith(menu.menu_url, '//') or #strings.startsWith(menu.menu_url, 'www.'))} ? 'noopener noreferrer' : null"><span
 							th:text="${menu.mainlevel_desc}"></span></a> <!-- Submenu Level 1 -->
 						<ul th:if="${menu.menuList != null and menu.menuList.size() > 0}"
 							class="dropdown">
@@ -557,7 +1405,9 @@
 								th:if="${submenu.subMenu != null and submenu.subMenu.size() > 0}"
 								href="#"><span th:text="${submenu.level1_desc}"></span></a> <a
 								th:unless="${submenu.subMenu != null and submenu.subMenu.size() > 0}"
-								th:href="@{|/${submenu.menu_url}|}"><span
+								th:href="${submenu.menu_url != null and (#strings.startsWith(submenu.menu_url, 'http://') or #strings.startsWith(submenu.menu_url, 'https://') or #strings.startsWith(submenu.menu_url, '//'))} ? ${submenu.menu_url} : (${submenu.menu_url != null and #strings.startsWith(submenu.menu_url, 'www.')} ? ('https://' + ${submenu.menu_url}) : (${submenu.menu_url != null and #strings.startsWith(submenu.menu_url, '/')} ? @{|${submenu.menu_url}|} : @{|/${submenu.menu_url}|}))"
+								th:target="${submenu.menu_url != null and (#strings.startsWith(submenu.menu_url, 'http://') or #strings.startsWith(submenu.menu_url, 'https://') or #strings.startsWith(submenu.menu_url, '//') or #strings.startsWith(submenu.menu_url, 'www.'))} ? '_blank' : null"
+								th:rel="${submenu.menu_url != null and (#strings.startsWith(submenu.menu_url, 'http://') or #strings.startsWith(submenu.menu_url, 'https://') or #strings.startsWith(submenu.menu_url, '//') or #strings.startsWith(submenu.menu_url, 'www.'))} ? 'noopener noreferrer' : null"><span
 									th:text="${submenu.level1_desc}"></span></a> <!-- Submenu Level 2 -->
 								<ul
 									th:if="${submenu.subMenu != null and submenu.subMenu.size() > 0}"
@@ -569,13 +1419,17 @@
 										href="#"><span th:text="${subsubmenu.level2_desc}"></span></a>
 										<a
 										th:unless="${subsubmenu.menuList != null and subsubmenu.menuList.size() > 0}"
-										th:href="@{|/${subsubmenu.menu_url}|}"><span
+										th:href="${subsubmenu.menu_url != null and (#strings.startsWith(subsubmenu.menu_url, 'http://') or #strings.startsWith(subsubmenu.menu_url, 'https://') or #strings.startsWith(subsubmenu.menu_url, '//'))} ? ${subsubmenu.menu_url} : (${subsubmenu.menu_url != null and #strings.startsWith(subsubmenu.menu_url, 'www.')} ? ('https://' + ${subsubmenu.menu_url}) : (${subsubmenu.menu_url != null and #strings.startsWith(subsubmenu.menu_url, '/')} ? @{|${subsubmenu.menu_url}|} : @{|/${subsubmenu.menu_url}|}))"
+										th:target="${subsubmenu.menu_url != null and (#strings.startsWith(subsubmenu.menu_url, 'http://') or #strings.startsWith(subsubmenu.menu_url, 'https://') or #strings.startsWith(subsubmenu.menu_url, '//') or #strings.startsWith(subsubmenu.menu_url, 'www.'))} ? '_blank' : null"
+										th:rel="${subsubmenu.menu_url != null and (#strings.startsWith(subsubmenu.menu_url, 'http://') or #strings.startsWith(subsubmenu.menu_url, 'https://') or #strings.startsWith(subsubmenu.menu_url, '//') or #strings.startsWith(subsubmenu.menu_url, 'www.'))} ? 'noopener noreferrer' : null"><span
 											th:text="${subsubmenu.level2_desc}"></span></a> <!-- Submenu Level 3 -->
 										<ul
 											th:if="${subsubmenu.menuList != null and subsubmenu.menuList.size() > 0}"
 											class="dropdown sub">
 											<li th:each="lastmenu : ${subsubmenu.menuList}"><a
-												th:href="@{|/${lastmenu.menu_url}|}"><span
+												th:href="${lastmenu.menu_url != null and (#strings.startsWith(lastmenu.menu_url, 'http://') or #strings.startsWith(lastmenu.menu_url, 'https://') or #strings.startsWith(lastmenu.menu_url, '//'))} ? ${lastmenu.menu_url} : (${lastmenu.menu_url != null and #strings.startsWith(lastmenu.menu_url, 'www.')} ? ('https://' + ${lastmenu.menu_url}) : (${lastmenu.menu_url != null and #strings.startsWith(lastmenu.menu_url, '/')} ? @{|${lastmenu.menu_url}|} : @{|/${lastmenu.menu_url}|}))"
+												th:target="${lastmenu.menu_url != null and (#strings.startsWith(lastmenu.menu_url, 'http://') or #strings.startsWith(lastmenu.menu_url, 'https://') or #strings.startsWith(lastmenu.menu_url, '//') or #strings.startsWith(lastmenu.menu_url, 'www.'))} ? '_blank' : null"
+												th:rel="${lastmenu.menu_url != null and (#strings.startsWith(lastmenu.menu_url, 'http://') or #strings.startsWith(lastmenu.menu_url, 'https://') or #strings.startsWith(lastmenu.menu_url, '//') or #strings.startsWith(lastmenu.menu_url, 'www.'))} ? 'noopener noreferrer' : null"><span
 													th:text="${lastmenu.level3_desc}"></span></a></li>
 										</ul>
 									</li>
@@ -587,13 +1441,15 @@
 
 				<!-- Login / Console Auth Buttons -->
 				<div class="d-flex align-items-center ms-auto nav-auth-item">
-					<a
+					<!-- <a
 						th:if="${(session.username == null or session.username == '') and (session.lang == null or session.lang == '' or session.lang == 'E')}"
 						class="loginBtn btn-nav-auth" th:href="@{/getsignin}"
-						id="statusButton-desktop-login">Login</a> <a
+						id="statusButton-desktop-login">Login</a>  <a
 						th:if="${(session.username == null or session.username == '') and session.lang == 'H'}"
 						class="loginBtn btn-nav-auth" th:href="@{/getsignin}"
-						id="statusButton-desktop-login-hi">लॉग इन करें</a><a th:if="${session.username != null and session.username != ''}"
+						id="statusButton-desktop-login-hi">लॉग इन करें</a>-->
+						
+						<a th:if="${session.username != null and session.username != ''}"
 						class="loginBtn btn-nav-auth" th:href="@{/logout}"
 						id="statusButton-desktop-logout">Logout</a>
 				</div>
@@ -682,7 +1538,7 @@
 			// LANGUAGE SWITCHER
 			// ============================================================
 			function handleLangSwitch(btnEl) {
-				var curLang = 'E';
+				var curLang = 'H';
 				if (btnEl && btnEl.getAttribute('data-curlang')) {
 					curLang = btnEl.getAttribute('data-curlang');
 				} else {
@@ -786,36 +1642,114 @@
 
 		// Highlight the active menu item (and its parent chain) based on current URL
 		(function(){
-			function norm(p){
-				if(!p) return '';
-				return p.replace(/\/+$/,'').toLowerCase();
+			function getCanonical(u) {
+				if (!u) return '';
+				try {
+					var urlObj = (typeof u === 'string') ? new URL(u, window.location.origin) : u;
+					var path = (urlObj.pathname || '').replace(/\/+$/, '').toLowerCase();
+					if (path === '/home' || path === '/index') {
+						path = '/';
+					}
+					var params = new URLSearchParams(urlObj.search || '');
+					params.sort();
+					var search = params.toString() ? ('?' + params.toString()) : '';
+					return path + search;
+				} catch(e) {
+					return '';
+				}
 			}
+
 			function initActiveMenu(){
-				var path = norm(window.location.pathname);
-				if (!path || path === '/' || path === '/home') return;
-				var links = document.querySelectorAll('#header nav.main .menu a[href]');
-				var match = null;
-				links.forEach(function(a){
-					var href = a.getAttribute('href') || '';
-					if (!href || href.charAt(0) === '#') return;
-					var p;
-					try { p = norm(new URL(a.href, window.location.origin).pathname); } catch(e){ return; }
-					if (!p || p === '/' || p === '/home') return;
-					if (p === path) match = a;
+				var menu = document.querySelector('#header nav.main .menu, #menu');
+				if (!menu) return;
+
+				// Clear existing active states first
+				menu.querySelectorAll('.active').forEach(function(el) {
+					el.classList.remove('active');
 				});
+
+				var currentCanon = getCanonical(window.location);
+				if (!currentCanon || currentCanon === '/') return;
+
+				var links = menu.querySelectorAll('a[href]');
+				var exactMatch = null;
+				var pathMatch = null;
+
+				var currentPath = (window.location.pathname || '').replace(/\/+$/, '').toLowerCase();
+				if (currentPath === '/home' || currentPath === '/index') currentPath = '/';
+				var hasQuery = !!window.location.search;
+
+				for (var i = 0; i < links.length; i++) {
+					var a = links[i];
+					var href = a.getAttribute('href') || '';
+					if (!href || href === '#' || href.charAt(0) === '#') continue;
+
+					var linkCanon = getCanonical(a.href);
+					if (!linkCanon) continue;
+
+					// 1. Exact match including query parameters (e.g. /Preview?page_id=9)
+					if (linkCanon === currentCanon) {
+						exactMatch = a;
+						break; // Found exact target, stop searching
+					}
+
+					// 2. Fallback path match only if neither current page nor link has query parameters
+					if (!hasQuery && !pathMatch) {
+						try {
+							var linkObj = new URL(a.href, window.location.origin);
+							var linkPath = (linkObj.pathname || '').replace(/\/+$/, '').toLowerCase();
+							if (linkPath === '/home' || linkPath === '/index') linkPath = '/';
+							if (!linkObj.search && linkPath === currentPath && currentPath !== '/') {
+								pathMatch = a;
+							}
+						} catch(e){}
+					}
+				}
+
+				var match = exactMatch || pathMatch;
 				if (!match) return;
+
 				match.classList.add('active');
 				var li = match.closest('li');
-				while (li) {
+				while (li && li.closest('#menu, nav.main .menu')) {
 					li.classList.add('active');
+					var directA = li.querySelector(':scope > a');
+					if (directA) directA.classList.add('active');
 					var ul = li.parentElement;
 					li = (ul && ul.tagName === 'UL') ? ul.closest('li') : null;
 				}
 			}
+
 			if (document.readyState === 'loading') {
 				document.addEventListener('DOMContentLoaded', initActiveMenu);
 			} else {
 				initActiveMenu();
+			}
+		})();
+
+		// External links in menu: ensure target="_blank" and strip any accidental website prefix
+		(function() {
+			function fixMenuExternalLinks() {
+				var links = document.querySelectorAll('#header nav.main .menu a[href]');
+				links.forEach(function(a) {
+					var raw = a.getAttribute('href') || '';
+					if (/^\/+(https?:\/\/|\/\/|www\.)/i.test(raw)) {
+						var clean = raw.replace(/^\/+/, '');
+						if (/^www\./i.test(clean)) clean = 'https://' + clean;
+						a.setAttribute('href', clean);
+						a.setAttribute('target', '_blank');
+						a.setAttribute('rel', 'noopener noreferrer');
+					} else if (/^(https?:\/\/|\/\/|www\.)/i.test(raw)) {
+						if (/^www\./i.test(raw)) a.setAttribute('href', 'https://' + raw);
+						a.setAttribute('target', '_blank');
+						a.setAttribute('rel', 'noopener noreferrer');
+					}
+				});
+			}
+			if (document.readyState === 'loading') {
+				document.addEventListener('DOMContentLoaded', fixMenuExternalLinks);
+			} else {
+				fixMenuExternalLinks();
 			}
 		})();
 
@@ -890,39 +1824,106 @@
 			}
 		})();
 
-		// SVPNPA.html desktop menu scroll and fixed submenu positioning
+		// Desktop submenu boundary safety check
 		(function(){
 		  document.documentElement.classList.add('js-menu');
-		  const desktop=()=>matchMedia('(min-width:992px)').matches;
-		  const gap=8;
-		  document.querySelectorAll('.menu>li').forEach(li=>{
-		    const dd=li.querySelector(':scope>.dropdown'); if(!dd)return;
-		    li.addEventListener('mouseenter',()=>{
-		      if(!desktop())return;
-		      dd.style.maxHeight=(innerHeight-dd.getBoundingClientRect().top-gap)+'px';
-		    });
+		  const desktop=()=>window.matchMedia('(min-width:992px)').matches;
+		  document.querySelectorAll('.dropdown .has-sub').forEach(function(li){
+		    const sub = li.querySelector(':scope > .sub');
+		    if (!sub) return;
+		    function adjustPosition() {
+		      if (!desktop()) {
+		        sub.style.left = '';
+		        sub.style.right = '';
+		        return;
+		      }
+		      // Allow natural CSS positioning first
+		      sub.style.left = '';
+		      sub.style.right = '';
+		      var rect = sub.getBoundingClientRect();
+		      var docWidth = document.documentElement.clientWidth || window.innerWidth;
+		      if (rect.right > docWidth - 10) {
+		        sub.style.left = 'auto';
+		        sub.style.right = '100%';
+		      }
+		    }
+		    li.addEventListener('mouseenter', adjustPosition);
+		    li.addEventListener('focusin', adjustPosition);
 		  });
-		  document.querySelectorAll('.has-sub').forEach(li=>{
-		    const sub=li.querySelector(':scope>.sub'); if(!sub)return;
-		    const place=()=>{
-		      if(!desktop())return;
-		      const r=li.getBoundingClientRect();
-		      sub.style.maxHeight=(innerHeight-gap*2)+'px';
-		      const w=sub.offsetWidth,h=sub.offsetHeight;
-		      const left=(r.right+w+gap>innerWidth)?Math.max(gap,r.left-w):r.right;
-		      const top=Math.max(gap,Math.min(r.top,innerHeight-h-gap));
-		      sub.style.left=left+'px';sub.style.top=top+'px';sub.style.right='auto';
-		      sub.style.maxHeight=(innerHeight-top-gap)+'px';
-		    };
-		    li.addEventListener('mouseenter',place);
-		    li.addEventListener('focusin',place);
-		    if (li.parentElement) {
-		      li.parentElement.addEventListener('scroll',()=>{if(li.matches(':hover'))place()},{passive:true});
+		  window.addEventListener('resize', function(){
+		    if (!desktop()) {
+		      document.querySelectorAll('.dropdown .sub').forEach(function(sub){
+		        sub.style.left = '';
+		        sub.style.right = '';
+		      });
 		    }
 		  });
-		  addEventListener('resize',()=>document.querySelectorAll('.dropdown').forEach(d=>{
-		    if(!desktop()){d.style.maxHeight='';d.style.left='';d.style.top='';}
-		  }));
+		})();
+		</script>
+
+		<!-- Fixed Header - Only Menu Row Fixed on Scroll -->
+		<script>
+		(function () {
+			function setupFixedMenu() {
+				var nav = document.querySelector('#header nav.main, nav.main');
+				var spacer = document.getElementById('navMenuSpacer');
+				if (!nav || !spacer) return;
+				var header = document.getElementById('header') || nav.closest('header') || nav.parentElement;
+
+				var isTicking = false;
+				function evaluateScroll() {
+					// spacer is positioned directly BEFORE nav in normal document flow.
+					// Its bounding rect top measures exactly where the natural top edge of nav is relative to viewport.
+					var spacerRect = spacer.getBoundingClientRect();
+					if (spacerRect.top <= 0) {
+						if (!nav.classList.contains('fixed-menu-row')) {
+							spacer.style.height = nav.offsetHeight + 'px';
+							nav.classList.add('fixed-menu-row');
+							if (header) header.classList.add('menu-row-is-fixed');
+						}
+					} else {
+						if (nav.classList.contains('fixed-menu-row')) {
+							nav.classList.remove('fixed-menu-row');
+							spacer.style.height = '0px';
+							if (header) header.classList.remove('menu-row-is-fixed');
+						}
+					}
+					isTicking = false;
+				}
+
+				function onScroll() {
+					if (!isTicking) {
+						window.requestAnimationFrame(evaluateScroll);
+						isTicking = true;
+					}
+				}
+
+				window.addEventListener('scroll', onScroll, { passive: true });
+				document.addEventListener('scroll', onScroll, { passive: true });
+				if (document.body) {
+					document.body.addEventListener('scroll', onScroll, { passive: true });
+				}
+
+				window.addEventListener('resize', function () {
+					if (nav.classList.contains('fixed-menu-row')) {
+						spacer.style.height = nav.offsetHeight + 'px';
+					} else {
+						evaluateScroll();
+					}
+				}, { passive: true });
+
+				// Run check immediately on load and deferred intervals (ensuring layout & images are ready)
+				evaluateScroll();
+				setTimeout(evaluateScroll, 100);
+				setTimeout(evaluateScroll, 400);
+				setTimeout(evaluateScroll, 1000);
+			}
+
+			if (document.readyState === 'loading') {
+				document.addEventListener('DOMContentLoaded', setupFixedMenu);
+			} else {
+				setupFixedMenu();
+			}
 		})();
 		</script>
 

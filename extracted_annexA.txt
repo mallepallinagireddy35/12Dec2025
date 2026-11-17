@@ -1,0 +1,667 @@
+Digital Brand Identity Manual 
+ 
+70 
+ 
+  
+ 
+ 
+Digital Brand Identity Manual 
+ 71
+9. Search  
+The Government of India aims to enhance access to information on its 
+digital platforms by improving search functionality. Currently, it is 
+challenging to find specific information due to the vast number of web 
+pages and documents categorized across multiple sections. 
+Implementing advanced search facilities will allow users to easily find 
+topics of interest, thereby increasing engagement rates. This 
+technological improvement, integrated with existing content 
+management systems (CMSs), will enhance the efficiency of search and 
+content discoverability across government websites. 
+Transforming the search bar into an advanced tool aims to simplify 
+navigation and content discovery for citizens on government websites. 
+It must act as a gateway to government information, allowing text, 
+image, or voice-based searches with fast responses. Advanced 
+technology and algorithms will support this enhanced search 
+functionality for better efficiency and quicker results.  
+Features of website search: 
+i. Context-Driven Responses: Context-driven responses to assist 
+users in finding information easily and quickly should be generated. 
+ii. Mobile Compatibility: The search feature must be enabled for 
+mobile application users, syncing with website searches. 
+iii. Multi-Language Support: Multiple language searches should be 
+supported through content management or runtime translation, 
+with capabilities for multiple languages. 
+iv. Filtered and Categorized Searches: Website pages should offer 
+sorting and filtering options to facilitate easy content discovery. 
+Users should be able to filter/refine search results by categories 
+such as documents, schemes, services, or attributes like date or 
+user persona. This is enabled by proper tagging and categorization 
+of website content. 
+Digital Brand Identity Manual 
+ 72
+v. Consistent Placement: The search box must be placed consistently 
+across the website in the header as specified in section 5.4. It should 
+be ensured that it is of sufficient length. 
+vi. Diverse Content Handling: Diverse content such as HTML pages, 
+PDFs, or metadata of images must be handled, and search must 
+cover the entire content for relevant results. 
+vii. Handling Empty Queries: Suggestions should be provided related 
+to input keywords if no results are found, and empty queries should 
+be handled effectively. 
+viii. Autocomplete and Spelling Correction: Automatic spelling 
+correction, auto-complete, synonym recognition, or suggestion of 
+similar options may be enabled to enhance the search. 
+ix. Rigorous Testing and Regular Updates: All features, including 
+multiple lingual output, response time, relevancy, and accuracy, 
+must be rigorously tested and regularly updated. 
+x. Monitor and Improve: Search queries may be monitored to 
+identify common search patterns and areas for improvement. 
+xi. Feedback Mechanism: A feedback mechanism may be 
+implemented for users to report issues with search results. This 
+may be used to refine the search algorithm continuously. 
+xii. Related Content Suggestions: Recommendations for related 
+content may be provided based on the current search query or 
+viewed content. 
+ 
+Digital Brand Identity Manual 
+ 
+73 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+PERFORMANCE 
+ENHANCEMENT 
+ 
+Digital Brand Identity Manual 
+ 
+74 
+ 
+  
+ 
+ 
+Digital Brand Identity Manual 
+ 75
+10. Performance Enhancement  
+Government websites and applications are crucial for connecting the 
+citizens with public services. A positive user experience (UX) ensures 
+easy access to the information and services supporting citizen-centric 
+governance. Enhancing the UX requires a comprehensive approach. To 
+ensure a positive UX, the government organisations must employ 
+appropriate metrics to track and measure the performance of websites. 
+Some of the key aspects that must be monitored are:  
+i. Loading performance  
+ii. Interactivity  
+iii. Visual stability  
+By paying attention to these web performance indicators, website 
+owners can enhance the overall user experience and improve their 
+website's performance. The government organisations must take note 
+of the following: 
+10.1. Page Performance Enhancement 
+10.1.1. Optimize Page Loading Speed 
+The loading speed of government websites should be optimized to 
+meet or exceed the recommended thresholds for web performance 
+indicators. It can be implemented by minimizing server response time, 
+leveraging browser caching, and optimizing the images. 
+10.1.2. Implement Lazy Loading for Images and Media 
+Lazy loading for images and other media should be done to prioritize 
+the loading of visible content. 
+10.1.3. Optimize Critical Rendering Path 
+The critical rendering path should be streamlined to ensure a faster 
+initial page render. Critical resources should be minimized and 
+prioritized, asynchronous loading for non-essential scripts should be 
+Digital Brand Identity Manual 
+ 76
+implemented, skeleton screens should be utilized, and order of 
+resource loading should be optimized. 
+10.1.4. Implement Browser Caching 
+Browser caching should be used to store static resources locally, 
+reducing the need for repeated downloads. This can be Implemented 
+by setting appropriate cache headers for static assets and enabling 
+browsers to cache resources. 
+10.2. User Interaction Responsiveness 
+10.2.1. Ensure Responsiveness for User Interactions 
+The response to user interactions must be improved to ensure that 
+users browse the website without delays. This can be implemented by 
+optimizing JavaScript execution, deferring non-critical scripts, and using 
+browser preloading techniques. 
+10.2.2. Prioritize Mobile Responsiveness 
+Given the increasing use of mobile devices, mobile responsiveness must 
+be prioritized to meet the needs of smartphone and tablet users. The 
+responsive design principles must be utilized, and website must be 
+tested and optimized for various screen sizes. 
+10.3. Visual Stability and Optimization 
+10.3.1. Ensure Visual Stability and Layout Orientation 
+Unexpected layout shifts should be minimized to enhance visual 
+stability. It must be ensuring that elements on the page do not move 
+unexpectedly and by using proper dimensions for images and media. 
+10.3.2. Compress and Optimize Images 
+Image file size should be reduced to improve loading speed and overall 
+performance. Implemented by using modern image formats, applying 
+image compression, and using responsive images that render 
+according to the user's device. 
+Digital Brand Identity Manual 
+ 77
+10.4. Resource Management and Monitoring 
+10.4.1. Minimize Third-Party Scripts 
+The use of third-party scripts should be limited to reduce their impact 
+on page loading and rendering. Necessity of third-party scripts should 
+be evaluated and prioritized, non-essential scripts must be deferred, 
+and asynchronous loading must be used. 
+10.4.2. Utilize Content Delivery Networks (CDN) 
+CDNs should be implemented to distribute content, cache and deliver 
+static assets, and reduce latency for users across different locations. 
+10.4.3. Regularly Monitor and Audit Web Performance Indicators 
+Performance indicators should be continuously monitored and audited 
+by using performance monitoring tools to identify performance 
+bottlenecks and areas for improvement. 
+10.4.4. Conduct Regular Performance Audits 
+Regular performance audits should be scheduled and conducted to 
+identify potential bottlenecks in the website’s performance, and 
+optimizations should be implemented as needed. 
+10.5. Analytics  
+To enhance the digital presence and performance of government 
+websites/applications, the integration of robust analytics tools is 
+imperative. Web analytics plays a pivotal role in capturing and analysing 
+essential data points related to web traffic, thereby facilitating informed 
+decision-making and continuous improvement. By leveraging web 
+analytics tools, website owners can gain insights into user 
+demographics, overall site performance, and traffic patterns, fostering 
+a data-driven approach to optimize the online experience for citizens. 
+ 
+ 
+Digital Brand Identity Manual 
+ 78
+10.6. Key Pointers 
+10.6.1. Integration of Analytics Tools 
+Website owners are encouraged to seamlessly integrate analytics tools 
+to gather comprehensive data on user interactions and engagement. 
+10.6.2. User Demographic Analysis 
+Analytics tools may be deployed to delve into user demographics, 
+including geographic locations, age groups, and devices used. This data 
+is vital for tailoring content and services to diverse needs of the 
+audience. 
+10.6.3. Overview of Website Performance 
+The overview section of analytics tools should be regularly reviewed to 
+assess Key Performance Indicators (KPIs) such as page views, user 
+engagement, and average session duration to provide snapshot of 
+website's overall health. 
+10.6.4. Traffic Analysis 
+Analytics tools should be leveraged to conduct in-depth traffic analysis, 
+examining the sources of traffic, popular pages, and user journeys. 
+Understanding how users navigate the site aids in optimizing content 
+placement and improving user experience. 
+10.6.5. Page-Specific Metrics 
+Page-specific metrics like page load times and exit rates should be 
+focused on to identify and rectify potential bottlenecks. A fast and 
+responsive website contributes significantly to user satisfaction. 
+10.6.6. Regular Reporting and Review 
+Establish a routine for reviewing analytics reports to ensure insights are 
+regularly analysed and acted upon. Timely adjustments based on 
+analytics data contribute to continuous improvement and user 
+satisfaction. Government organizations should take active steps to 
+maintain a positive user experience.  
+Digital Brand Identity Manual 
+ 
+79 
+ANNEXURE 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ANNEXURE  
+Digital Brand Identity Manual 
+ 80
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+  
+ 
+ 
+Digital Brand Identity Manual 
+ 81
+ 
+ 
+ 
+ 
+A. Ministry/Department Website  
+This section focuses on the application of the elements that are defined 
+in the DBIM for the specific use case of a Ministry/Department website. 
+This is detailed out with a focus on placing user experience at the heart 
+of the design. 
+The key principles that define the design of the Ministry/Department 
+website are:  
+i. 3-click approach: Streamlines navigation through an optimized 
+information architecture enabling users to reach desired content, 
+information, services, etc., in a maximum of three clicks. 
+ii. Responsiveness: ensures an optimal user experience across 
+devices by adapting seamlessly to various screen sizes  
+iii. Enhanced search: Employs enhanced search functionality that 
+returns relevant results for all the content across the website. 
+To ensure harmonization across the digital footprint, it is mandatory 
+for all Ministries/Departments to create and maintain their own 
+website and social media handles across X (previously Twitter), 
+Instagram, Facebook, and YouTube.  
+  
+Digital Brand Identity Manual 
+ 82
+A.1. Information Architecture 
+To optimize information architecture and improve user experience, 
+Ministry/Department websites must implement a global menu-based 
+navigation system. This includes five mandatory level-1 sections, as 
+illustrated in Figure 45 and Table 11. Each Ministry/Department is 
+responsible for identifying relevant content for these sections, with the 
+flexibility to customize level-2 content as needed. 
+ 
+ Figure 45: Navigation menu sections 
+Level 1  Level 2 (L2) Level 3 (L3) 
+   
+Ministry About us  About Us Detailed Page 
+/Department  Our Team    
+  Our Organizations  Our organization detailed page 
+ Our Groups   
+  Our Performance   
+ Directory  
+   
+Offerings  Schemes and Services  Schemes and Services detailed page  
+  Competitions and Awards  Competitions page  
+  International Collaborations   
+  Vacancies    
+  
+Tenders  
+Initiatives Initiative detailed page  
+   
+Documents  Reports    
+  Acts and Policies    
+  Orders and Notices    
+  Publications (to include eBooks)   
+ Press Release  
+ 
+Gazette Notifications 
+Guidelines  
+Media 
+ 
+Photos  Album page  
+  Videos   
+  Brochures    
+  Presentations   
+   
+Connect Contact Us  
+ Directory    
+  RTI  RTI Detailed Page  
+ Visitor’s Pass  
+  Grievance Redressal   
+  Citizen Engagement   
+  
+Parliament Questions  
+   
+Table 11: Illustrative content grouping for the navigation menu  
+Digital Brand Identity Manual 
+ 83
+Menu-based navigation is designed to meet the following objectives:  
+i. Simplification: Organized content reduces the cognitive load. 
+ii. Consistency: Content sections encapsulate all the information, 
+comprehensively and concisely. 
+iii. Engagement: Easy-to-understand navigation makes a website 
+more relatable and encourages users to explore its content, 
+creating a more engaging experience. 
+A.2. User Personas 
+User personas are broad categories of users who are most likely to use 
+a government website. Designing the website with these personas in 
+mind makes navigation easier and more user-friendly. It allows content 
+to be tailored to meet users' specific needs, enhancing their experience 
+and information retention. 
+Steps for identifying and creating user personas: 
+i. Data collection and analysis: Gather data from website analytics, 
+surveys, user feedback, etc., to understand the audience. 
+ii. Segmentation: Group the audience by characteristics such as age, 
+gender, location, and interests. 
+iii. Persona development: Build personas for each group with 
+demographics and preferences. 
+iv. Validation and refinement: Use real user data and feedback to 
+confirm and improve personas. 
+Ministry/Department specific personas 
+Ministries/Departments must identify and create personas relevant to 
+their focus areas by following the above steps. 
+The DBIM Toolkit website (https://dbimtoolkit.digifootprint.gov.in) 
+features persona illustrations for Central Ministries and Departments. 
+Some personas are illustrated in Figure 46.  
+Digital Brand Identity Manual 
+ 84
+ii. Ministry of Electronics and 
+Information Technology: IT 
+Professional   
+iii. Ministry of Skill Development 
+and Entrepreneurship: Skill 
+Seeker  
+    
+       
+   
+Figure 46: Persona illustrations for Ministries/Departments 
+If the government organization identifies a persona not yet illustrated 
+in the Toolkit, they may request it through the DBIM Toolkit website. 
+A.3. Content Tagging  
+A Content Management System (CMS) is a software application that 
+allows users to create, edit, publish, and store digital content. CMS 
+platforms include tagging and categorization features to organize and 
+retrieve content efficiently. Tagging improves search functionality by 
+identifying specific information in response to user queries.  
+ 
+ 
+ 
+i. Ministry of Health and Family 
+Welfare: Healthcare Seeker 
+Digital Brand Identity Manual 
+ 85
+Content posted on the CMS must contain the following tags: 
+A.3.1. Information-Type Tagging 
+Every content item must be tagged by the type of information it 
+represents, such as 'Policy,' 'Form,' 'News Update,' 'Guideline,' or 
+'Event.' This will help in narrowing down search results to the specific 
+content the user is looking for. 
+A.3.2. Persona-Based Tagging 
+User personas must be associated with specific content, aligned with 
+their unique needs and interests. In the CMS, content must be tagged 
+according to these personas.  
+A.4. UI Design and Homepage  
+For the UI design of the website, Ministries/Departments must adhere 
+to a set of core principles:  
+i. Clarity: ensuring ease of understanding 
+ii. Consistency: maintaining uniformity across elements 
+iii. Intuitiveness: creating a user-friendly & easy navigable experience 
+iv. Responsiveness: ensuring an optimal user experience across 
+devices by adapting seamlessly to various screen sizes. 
+ 
+Figure 47: Illustrative exemplar website on different devices  
+Digital Brand Identity Manual 
+ 86
+By following these principles, the interface becomes easy to use and 
+visually unified across all Ministry/Department websites. Each page 
+template maintains structural and visual consistency, enhancing the 
+overall user experience. 
+A.4.1. Homepage 
+The homepage acts as the digital face of the Ministry/Department, 
+providing citizens quick access to services, initiatives, and updates. It is 
+organized into well-defined sections that ensure balance, clarity, and 
+visual harmony. The responsive design ensures a consistent experience 
+across devices.  
+The homepage prioritizes key content and uses visuals to effectively 
+convey important information and engage users. It is designed for 
+user-friendly navigation and engagement to ensure transparency, 
+accessibility, and effective communication. 
+A.4.1.1. Single-Page Ministry Website 
+Ministries with multiple departments must follow a single-page website 
+template with departments displayed as clickable tiles, linking to their 
+respective websites, as illustrated in Figure 48. 
+ 
+Figure 48: Illustrative homepage for single page Ministry website 
+ 
+ 
+Digital Brand Identity Manual 
+ 87
+ A.4.1.2. Multi-Page Ministry/Department Website 
+The homepage features a header and various content sections, as 
+illustrated in Figure 49. 
+  
+Figure 49: Illustrative content sections for the homepage  
+Digital Brand Identity Manual 
+ 88
+ 
+Figure 50: Illustrative homepage layout  
+Digital Brand Identity Manual 
+ 89
+Content sections of the Homepage are: 
+i. Homepage Header: Ministry/Department must use Header 1, as 
+outlined in Section 5.4.1. This header must stay at the top of each 
+page of the website. The header/navigation menu (depending on 
+screen size) should stay sticky while scrolling. 
+ 
+Figure 51: Illustrative header 
+ii. Top Banner Carousel: Ministries/Departments have the option to 
+select one of the 3 sizes for this section-1800*338px; 1800*500px or 
+1800*600px- based on their preference. The first content of this 
+carousel must be a full-width CCPS banner, as specified in Section 
+7.4. Additional banners for Ministry/Department specific initiatives, 
+programs, events, etc. may also be included to highlight key 
+information.  
+ 
+Figure 52: Illustrative CCPS top banner 
+iii. The announcements ticker provides timely updates on important 
+events, programs, initiatives, etc. It ensures users stay informed 
+about the latest news and developments from the 
+Ministries/Departments. 
+ 
+Figure 53: Illustrative announcements ticker  
+Digital Brand Identity Manual 
+ 90
+iv. PM Quote section features the PM image with a transparent 
+background and his sector-specific quote. These must be obtained 
+from the authorized sources only, like the PM’s official website or 
+the DBIM Toolkit.  
+The PM quote must be relevant to the  Ministry/Department, citing 
+the event and date. It should preferably be within 1 year of the 
+current date. It must be displayed in the darkest shade of the 
+selected colour group, followed with a hyperlink to the event or 
+publication where the quote was originally delivered.  
+ 
+Figure 54: Illustrative PM quote section 
+v. Ministry/Department section offers key information about the 
+specific Ministry/Department, including Headshots of the current 
+Minister and Minister of State (MoS). It also includes links to 
+important subsections of Ministry/Department section, providing 
+easy navigation to relevant content.  
+ 
+Figure 55: Ministry/Department section 
+vi. Key Offerings section showcases offerings from the 
+Ministry/Department, such as schemes, vacancies, and tenders. It 
+emphasizes the latest updates, presenting the five most recent 
+entries in each category for quick reference, and a ‘View More’ 
+button to explore more. 
+ 
+Digital Brand Identity Manual 
+ 91
+ 
+Figure 56: Illustrative key offerings section  
+vii. What’s New section highlights the latest updates from the 
+Ministry/Department with a provision of a ‘View More’ button to 
+view all the latest section-wise content. 
+ 
+Figure 57: Illustrative what’s new section  
+viii. Recent Documents section showcases recent documents 
+uploaded on the site. 
+ 
+Figure 58: Illustrative recent documents section 
+ix. User Persona section contains Ministry/Department specific user 
+personas. Use case of User Personas on the Ministry of Skill 
+Development and Entrepreneurship Website: 
+Digital Brand Identity Manual 
+ 92
+  
+Figure 59: Persona Selection tile 
+• This section allows users to personalize their browsing 
+experience by navigating through their persona.  
+• For example, if they choose the "Business Owner" persona, 
+they are directed to a page where content relevant to this 
+persona, such as Tenders, Acts and Policies, Reports, is 
+displayed.  This is illustrated in Figure 60. 
+• Within each subsection, like "Acts and Policies", users can find 
+content specifically tagged for this persona. 
+ 
+Figure 60: Illustrative page for the “Business Owner” persona 
+x. Important Links section provides the hyperlinks to the most 
+accessed or priority contents/portals of the Ministry/Department 
+for quick navigation. 
+Persona type: Business Owner 
+Visiting: Ministry of Skill 
+Development and 
+Entrepreneurship  
+Intent: To find relevant acts 
+and policies. 
+Digital Brand Identity Manual 
+ 93
+xi. Citizen Engagement section features Ministry/Department 
+content related to social media feeds, as illustrated in Figure 61. 
+ 
+Figure 61: Citizen engagement section on home page 
+All Ministries/Departments must have active accounts on atleast 4 
+social media platforms, i.e. X (previously Twitter), Instagram, 
+Facebook, and YouTube. They may also add any other social media 
+account in addition to these.  
+xii. Central Posts section shows posts from the CCPS in 3 grids with 
+960x244px dimension, as detailed in Section 7.4. 
+ 
+Figure 62: Illustrative CCPS Posts 
+xiii. Infographics section visually presents Ministry/Department -
+specific important data and information to the users. 
+ 
+Figure 63: Illustrative infographics 
+Digital Brand Identity Manual 
+ 94
+xiv. Footer Carousel showcases various logos/graphics of the 
+important initiatives, programs, portals, associations, and related to 
+the Ministry/Department, highlighting key initiatives, programs, 
+and affiliations of the Ministry/Department. 
+ 
+Figure 64: Illustrative footer carousal 
+xv. Footer must appear on all the pages of the website. It must include 
+the information elements listed in Table 12. Ministry/Department 
+should identify the relevant content for each of these elements. 
+  
+Archives  
+Website Policies  
+Sitemap  
+Related Links  
+Help 
+Feedback 
+Social Media Links  
+Last Updated On  
+Table 12: Footer elements   
+The footer must align with Section 5.6 and must be as illustrated in 
+Figure 65. 
+ 
+Figure 65: Illustrative footer  
+ 
+ 
+Digital Brand Identity Manual 
+ 95
+A.5. Content Sections  
+The content of Ministry/Department website is organized into the 
+following sections: 
+A.5.1.        Ministry/Department  
+This section comprises details about the Ministry/Department. Its 
+subsections include:  
+i. About Us: About the Ministry/Department, its vision, mission, 
+objectives, functions, citizen charter, etc. 
+ii. Our Team: Organization structure or organogram 
+iii. Our Performance: Performance dashboard of  
+Ministry/Department’s schemes and services  
+iv. Our Organizations: listing of the departments, organizations, 
+attached offices, etc. 
+A.5.1.1. About Us 
+This subsection should provide a general overview of the 
+Ministry/Department, its vision, mission, objectives, functions, citizen 
+charter, etc. The Ministry/Department must ensure that its objectives 
+and functions are synthesized as a list. Additionally, this section should 
+be clear and concise, effectively presenting the mandate, functions, and 
+other relevant details in a meaningful way for citizens. 
+Digital Brand Identity Manual 
+ 96
+ 
+Figure 66: Illustrative L2 page for About Us subsection 
+A.5.1.2.  Our Team  
+This subsection features an interactive organogram displaying the 
+organization structure. To ensure a good user experience: 
+i. The correct names of ministers and their portfolios must be used. 
+ii. The correct organization hierarchy must be depicted  
+ 
+ 
+ 
+ 
+ 
+Digital Brand Identity Manual 
+ 97
+ 
+Figure 67: Illustrative L2 page for Our Team subsection 
+ A.5.1.3. Our Organizations 
+This subsection should outline the departments, organizations, 
+attached offices etc., of the Ministry/Department. The user would get 
+an overview of the organization or would be redirected to the website 
+of the organization. While uploading the information, it must be 
+ensured that the names of departments, organizations etc., are correct. 
+  
+Figure 68: Illustrative L2 page for Our Organizations subsection 
+Digital Brand Identity Manual 
+ 98
+A.5.1.4.  Our Performance 
+This subsection contains hyperlinks to the performance dashboards for 
+the Ministry/Department’s main schemes, services, and programs. It 
+must be ensured that correct names of services, schemes, and 
+programs are used. Please refer to Section A.5 for Performance 
+Dashboard graphics. 
+ 
+Figure 69: Illustrative L2 page for Our Performance subsection 
+A.5.2. Offerings 
+This section comprises details about the Ministry/Department’s 
+offerings, such as: 
+i. Schemes & Services 
+ii. Tenders 
+iii. Vacancies 
+iv. International Collaboration 
+v. Competition & Awards 
+To maintain relevance, only active offerings should be displayed, 
+excluding any obsolete or closed offerings. Additionally, it must be 
+ensured that the name/title of the offering is a maximum of 150 
+characters. 
+Digital Brand Identity Manual 
+ 99
+ A.5.2.1. Schemes and Services  
+This subsection extends across Level 2 (L2) and Level 3 (L3) pages. It 
+must contain all the schemes and services of the concerned 
+Ministry/Department, regardless of the overseeing department, 
+division, or organization. 
+  
+Figure 70: Illustrative L2 page for Schemes and service subsection 
+The main L2 page has a two-tile layout, as illustrated in Figure 70. 
+Clicking the chevron button takes the user to the L3 page detailing the 
+scheme or service. 
+The Ministry/Department must ensure that on the L2 page, images for 
+the card components which may be used in schemes and services or 
+any other offerings (like competitions and awards, initiatives, etc.) are a  
+maximum of 100 KB. 
+Digital Brand Identity Manual 
+ 100
+  
+Figure 71: Illustrative L3 page for Schemes and service subsection 
+The L3 page consists of the details for a specific scheme or service, as 
+illustrated in Figure 71.  
+ A.5.2.2. Vacancies  
+This subsection displays all the current job openings in the 
+Ministry/Department, as illustrated in Figure 72. It is recommended 
+that PDF size should be a maximum of 5 MB. 
+  
+Figure 72: Illustrative L2 page for Vacancies subsection 

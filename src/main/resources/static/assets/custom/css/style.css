@@ -1,13 +1,14 @@
 /* CSS Document */
-@import url('theme-tokens.css');
+@import url('../../fonts/noto/noto-sans.css');
+@import url('theme-tokens.css?v=20261017_4');
 @import url('carousel.css');
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap');
 
 :root {
 	--bs-primary: #162f6a;
 	--bs-primary-rgb: 22, 47, 106;
-	--bs-font-sans-serif: 'Noto Sans', sans-serif !important;
-	--bs-body-font-family: 'Noto Sans', sans-serif !important;
+	--bs-font-sans-serif: 'Noto Sans' !important;
+	--bs-body-font-family: 'Noto Sans' !important;
 }
 
 .text-primary {
@@ -27,7 +28,7 @@ optgroup,
 p, h1, h2, h3, h4, h5, h6,
 span, a, div, table, th, td, li, ul, ol,
 form, label, legend, caption {
-	font-family: 'Noto Sans', sans-serif !important;
+	font-family: 'Noto Sans' !important;
 }
 
 /* Explicitly restore Font Awesome and Bootstrap Icons */
@@ -96,7 +97,7 @@ html {
 body {
 	color: var(--dbim-deep-earthy-brown, #150202);
 	background-color: var(--dbim-inclusive-white, #ffffff);
-	font-family: 'Noto Sans', sans-serif !important;
+	font-family: 'Noto Sans' !important;
 	font-size: var(--dbim-type-p1, 16px);
 	line-height: var(--dbim-lh-p1, 1.5);
 	margin-bottom: 160px;
@@ -162,7 +163,7 @@ p:not(table p, .viewer-title p, .zeroLine p) {
 
 /* DBIM 3.0 Desktop Type Scale (Section 4.3.1 Table 3) */
 h1, .h1 {
-	font-family: 'Noto Sans', sans-serif !important;
+	font-family: 'Noto Sans' !important;
 	font-size: var(--dbim-type-h1, 36px) !important;
 	line-height: var(--dbim-lh-h1, 1.25) !important;
 	font-weight: 700 !important;
@@ -170,7 +171,7 @@ h1, .h1 {
 }
 
 h2, .h2 {
-	font-family: 'Noto Sans', sans-serif !important;
+	font-family: 'Noto Sans' !important;
 	font-size: var(--dbim-type-h2, 24px) !important;
 	line-height: var(--dbim-lh-h2, 1.3) !important;
 	font-weight: 600 !important;
@@ -178,7 +179,7 @@ h2, .h2 {
 }
 
 h3, .h3, .subtitle {
-	font-family: 'Noto Sans', sans-serif !important;
+	font-family: 'Noto Sans' !important;
 	font-size: var(--dbim-type-h3, 20px) !important;
 	line-height: var(--dbim-lh-h3, 1.35) !important;
 	font-weight: 600 !important;
@@ -186,7 +187,7 @@ h3, .h3, .subtitle {
 }
 
 h4, .h4 {
-	font-family: 'Noto Sans', sans-serif !important;
+	font-family: 'Noto Sans' !important;
 	font-size: 18px !important;
 	line-height: 1.4 !important;
 	font-weight: 600 !important;
@@ -194,7 +195,7 @@ h4, .h4 {
 }
 
 h5, .h5 {
-	font-family: 'Noto Sans', sans-serif !important;
+	font-family: 'Noto Sans' !important;
 	font-size: var(--dbim-type-p1, 16px) !important;
 	line-height: 1.45 !important;
 	font-weight: 600 !important;
@@ -202,7 +203,7 @@ h5, .h5 {
 }
 
 h6, .h6 {
-	font-family: 'Noto Sans', sans-serif !important;
+	font-family: 'Noto Sans' !important;
 	font-size: var(--dbim-type-p2, 14px) !important;
 	line-height: 1.45 !important;
 	font-weight: 600 !important;
@@ -216,7 +217,7 @@ h6, .h6 {
 }
 
 label {
-	font-family: 'Noto Sans', sans-serif !important;
+	font-family: 'Noto Sans' !important;
 	font-weight: 600;
 	color: var(--brand-key, #162f6a);
 }
@@ -398,9 +399,9 @@ div.fontlistdiv ul li button.greencolor {
 }
 
 div.fontlistdiv ul li button.bluecolor {
-	background: #2097dd;
+	background: #5279d7;
 	color: #fff;
-	border: 1px solid #2097dd;
+	border: 1px solid #5279d7;
 	padding: 0px 5px 1px;
 }
 
@@ -500,14 +501,14 @@ select.goog-te-combo {
 .d-block.logo-academy-name,
 strong.logo-academy-name {
 	color: #162f6a !important;
-	font-family: 'Noto Sans', sans-serif !important;
+	font-family: 'Noto Sans' !important;
 }
 
 #header .logo-ministry,
 .logo-ministry,
 .d-block.logo-ministry {
 	color: #214aab !important;
-	font-family: 'Noto Sans', sans-serif !important;
+	font-family: 'Noto Sans' !important;
 }
 
 .user_handful {
@@ -1032,7 +1033,7 @@ section {
 	margin-bottom: 30px;
 	border: 1px solid #dcdede;
 	padding: 10px;
-	background: #2d49d1;
+	background: #214aab;
 }
 
 .about .container {
@@ -1776,7 +1777,7 @@ section {
   height: 160px;
 } */
 .footerT {
-	background: var(--brand-key-darker, #0d1e44);
+	background: var(--brand-key, #162f6a);
 }
 
 .footerList ul li {
@@ -1894,8 +1895,8 @@ table tbody tr td {
 table thead tr th {
 	text-align: center;
 	vertical-align: middle;
-	background: #d1cefd !important;
-	color: #353535 !important;
+	background: #a3bbf3 !important;
+	color: #162f6a !important;
 	font-weight: 700;
 	text-transform: uppercase;
 }
@@ -1916,7 +1917,7 @@ table tbody tr td {
 }
 
 .notifications {
-	background: #d5d7ff;
+	background: #a3bbf3;
 }
 
 .notifications div div div h4 {
@@ -1934,7 +1935,7 @@ table tbody tr td {
 }
 
 .notifications div div div:first-child h4 {
-	color: #4c41d5;
+	color: #214aab;
 	position: relative;
 }
 
@@ -1942,7 +1943,7 @@ table tbody tr td {
 	content: '';
 	position: absolute;
 	width: 100px;
-	background: #fa8970;
+	background: #5279d7;
 	height: 2px;
 	left: 0;
 	bottom: -6px;
@@ -1968,11 +1969,11 @@ table tbody tr td {
 
 .notifications div div div:last-child {
 	padding: 15px;
-	background: #eaf995;
+	background: #a3bbf3;
 }
 
 .notifications div div div:last-child h4 {
-	color: #57841a;
+	color: #162f6a;
 	position: relative;
 }
 
@@ -1980,7 +1981,7 @@ table tbody tr td {
 	content: '';
 	position: absolute;
 	width: 100px;
-	background: #fa8970;
+	background: #5279d7;
 	height: 2px;
 	left: 0;
 	bottom: -6px;
@@ -1992,7 +1993,7 @@ table tbody tr td {
 
 .upcoming_events div div div h4 {
 	position: relative;
-	color: #116aa9;
+	color: #162f6a;
 	margin-bottom: 25px;
 }
 
@@ -2192,11 +2193,11 @@ table tbody tr td {
 }
 
 .contact {
-	background: #31439b;
+	background: #162f6a;
 	box-shadow: 0 0 30px 0 rgba(0, 0, 0, .15);
 	padding: 36px;
 	margin-bottom: 20px;
-	color: #9ea7d1;
+	color: #a3bbf3;
 }
 
 .contact h4, .contact h6 {
@@ -2684,7 +2685,7 @@ blockquote:before, blockquote:after, q:before, q:after {
 	width: 0;
 	/* order of following 3 rules important for fallbacks to work */
 	border: 5px solid transparent;
-	border-top-color: #d2dfff;
+	border-top-color: #a3bbf3;
 	/* edit this to suit design (no rgba in IE8) */
 	border-top-color: rgba(255, 255, 255, .5);
 }
@@ -2698,7 +2699,7 @@ blockquote:before, blockquote:after, q:before, q:after {
 	margin-top: -5px;
 	margin-right: -3px;
 	border-color: transparent;
-	border-left-color: #d2dfff;
+	border-left-color: #a3bbf3;
 	/* edit this to suit design (no rgba in IE8) */
 	border-left-color: rgba(255, 255, 255, .5);
 }
@@ -2986,7 +2987,7 @@ blockquote:before, blockquote:after, q:before, q:after {
 	width: 0;
 	/* order of following 3 rules important for fallbacks to work */
 	border: 5px solid transparent;
-	border-top-color: #d2dfff;
+	border-top-color: #a3bbf3;
 	/* edit this to suit design (no rgba in IE8) */
 	border-top-color: rgb(86, 89, 92);
 	margin-right: 4px;
@@ -3001,7 +3002,7 @@ blockquote:before, blockquote:after, q:before, q:after {
 	margin-top: -5px;
 	margin-right: -3px;
 	border-color: transparent;
-	border-left-color: #d2dfff;
+	border-left-color: #a3bbf3;
 	/* edit this to suit design (no rgba in IE8) */
 	border-left-color: rgba(255, 255, 255, .5);
 }
@@ -3111,7 +3112,7 @@ caption {
 }
 
 .left-heading h3 a {
-	background-color: #0b5196;
+	background-color: #162f6a;
 	color: #fff;
 	font-size: 120%;
 	font-weight: 500;
@@ -3141,7 +3142,7 @@ caption {
 }
 
 .photo_item a.photo_item_link:hover {
-	border: 8px solid #44cce4;
+	border: 8px solid #5279d7;
 }
 
 .view-all {
@@ -3268,14 +3269,14 @@ caption {
 .projects li a {
 	padding: 5px 10px;
 	display: block;
-	border: 2px solid #73b8d9;
+	border: 2px solid #a3bbf3;
 	text-align: left;
 	font-size: 80%;
 	font-weight: 600;
 	float: left;
 	line-height: 20px;
 	width: 100%;
-	background-color: #ceeffe;
+	background-color: #a3bbf3;
 	margin-bottom: 15px;
 	margin-top: 15px;
 	border-radius: 10px;
@@ -3283,7 +3284,7 @@ caption {
 
 .footer-icons {
 	border-bottom: 2px solid #f73625;
-	border-top: 2px solid #0c548e;
+	border-top: 2px solid #162f6a;
 	background-color: #FFF;
 }
 
@@ -4373,7 +4374,7 @@ label {
 	left: 0;
 	right: 100%;
 	bottom: 0;
-	background: #2098D1;
+	background: #5279d7;
 	height: 1px;
 	-webkit-transition-property: right;
 	transition-property: right;
@@ -4439,7 +4440,7 @@ label {
 
 .modern-ticker .mt-news > a:hover,
 .modern-ticker .mt-external-link:hover {
-	color: #2550b6;
+	color: #214aab;
 	background-color: #eef2fa;
 }
 
@@ -4644,7 +4645,7 @@ min-height:280px; */
    Modern DataTables Styling (SVPNPA Design System)
    ========================================================================== */
 .dataTables_wrapper {
-    font-family: 'Noto Sans', sans-serif;
+    font-family: 'Noto Sans' !important;
     padding: 10px 0;
 }
 
@@ -4848,7 +4849,7 @@ table.dataTable thead {
 .customTable thead th,
 table.dataTable thead th {
     background-color: #a3bbf3 !important;
-    color: #162f6b !important;
+    color: #162f6a !important;
     font-weight: 700 !important;
     font-size: 13px !important;
     text-transform: uppercase !important;
@@ -5127,7 +5128,7 @@ img.header-icon,
 }
 
 .list-card-navy .modern-list-card-body::-webkit-scrollbar-thumb {
-	background: #2563eb;
+	background: #214aab;
 	border-radius: 4px;
 }
 
@@ -5157,6 +5158,24 @@ img.header-icon,
 	background-color: #ffffff !important;
 	color: #1e293b !important;
 	border: 1px solid #e2e8f0 !important;
+}
+
+body.wob .list-card-light, body.theme-high-contrast .list-card-light {
+	background-color: #0b0c0e !important;
+	color: #ffffff !important;
+	border: 1px solid #333333 !important;
+}
+
+body.wob .list-card-light .modern-list-card-header,
+body.theme-high-contrast .list-card-light .modern-list-card-header {
+	border-bottom: 1px solid #333333 !important;
+}
+
+body.wob .list-card-light .modern-list-card-header .header-icon,
+body.wob .list-card-light .modern-list-card-header .header-title,
+body.theme-high-contrast .list-card-light .modern-list-card-header .header-icon,
+body.theme-high-contrast .list-card-light .modern-list-card-header .header-title {
+	color: #ffff00 !important;
 }
 
 .list-card-light .modern-list-card-header {
@@ -5343,8 +5362,38 @@ img.header-icon,
 .col-9:not(#header *) img:not(.header-icon),
 .fadein [class*="col-"] img:not(.header-icon) {
 	max-width: 100% !important;
-	height: auto !important;
+	height: auto;
 	object-fit: contain;
+}
+
+/* ViewerJS & Officer Gallery Cards Protection */
+.docs-pictures > li, .ImgGallery {
+	height: auto !important;
+	min-height: 290px !important;
+	overflow: visible !important;
+	display: flex !important;
+	flex-direction: column !important;
+	justify-content: space-between !important;
+	align-items: center !important;
+}
+
+.docs-pictures > li > img, .ImgGallery img, .docs-galley img {
+	height: 210px !important;
+	max-height: 210px !important;
+	min-height: 180px !important;
+	object-fit: contain !important;
+	flex: 0 0 210px !important;
+}
+
+.docs-pictures > li > p, .ImgGallery p {
+	flex: 1 1 auto !important;
+	min-height: 40px !important;
+	margin: 8px 0 0 0 !important;
+	font-weight: 700 !important;
+	text-align: center !important;
+	display: flex !important;
+	align-items: center !important;
+	justify-content: center !important;
 }
 
 /* Prevent CKEditor figure wrappers and resized images from overflowing */
@@ -5520,28 +5569,265 @@ main.fadein {
 	box-sizing: border-box !important;
 }
 
-/* Section 1: Banner Image - exactly full section width */
-.templateBox span[id^="s"] figure,
-.templateBox span[id^="s"] figure.image,
-.templateBox span[id^="s"] figure.image_resized {
-	width: 100% !important;
-	max-width: 100% !important;
-	margin: 0 !important;
-	padding: 0 !important;
-	display: block !important;
+/* ==========================================================================
+   CKEditor 5 & Paragraph Content Images (Preserve Original / Created Styles)
+   ========================================================================== */
+
+/* All CKEditor figures default to horizontal centering unless explicitly aligned left/right */
+.templateBox figure.image,
+.templateBox figure.image_resized,
+.ck-content figure.image,
+.ck-content figure.image_resized,
+.paragraph-content-wrapper figure.image,
+.paragraph-content-wrapper figure.image_resized {
 	box-sizing: border-box !important;
+	max-width: 100% !important;
+	margin-left: auto !important;
+	margin-right: auto !important;
+	text-align: center !important;
 }
 
-.templateBox span[id^="s"] figure img,
-.templateBox #s1 figure img,
-.templateBox #s1 img {
+/* Unresized figures shrink-wrap to image width and stay centered */
+.templateBox figure.image:not(.image_resized):not(.image-style-align-left):not(.image-style-align-right):not(.image-style-side):not(.image-style-block-align-left):not(.image-style-block-align-right),
+.ck-content figure.image:not(.image_resized):not(.image-style-align-left):not(.image-style-align-right):not(.image-style-side):not(.image-style-block-align-left):not(.image-style-block-align-right),
+.paragraph-content-wrapper figure.image:not(.image_resized):not(.image-style-align-left):not(.image-style-align-right):not(.image-style-side):not(.image-style-block-align-left):not(.image-style-block-align-right) {
+	width: auto;
+	margin: 0.9em auto !important;
+	display: table !important;
+}
+
+/* Resized figure images: figure respects inline style width, child img fills figure */
+.templateBox figure.image_resized:not(.image-style-align-left):not(.image-style-align-right):not(.image-style-side):not(.image-style-block-align-left):not(.image-style-block-align-right),
+.ck-content figure.image_resized:not(.image-style-align-left):not(.image-style-align-right):not(.image-style-side):not(.image-style-block-align-left):not(.image-style-block-align-right),
+.paragraph-content-wrapper figure.image_resized:not(.image-style-align-left):not(.image-style-align-right):not(.image-style-side):not(.image-style-block-align-left):not(.image-style-block-align-right) {
+	display: block !important;
+	margin: 0.9em auto !important;
+}
+
+.templateBox figure.image_resized > img,
+.ck-content figure.image_resized > img,
+.paragraph-content-wrapper figure.image_resized > img {
+	width: 100% !important;
+	height: auto !important;
+	display: block !important;
+	margin-left: auto !important;
+	margin-right: auto !important;
+}
+
+.templateBox figure.image > img,
+.ck-content figure.image > img,
+.paragraph-content-wrapper figure.image > img {
+	display: block !important;
+	margin-left: auto !important;
+	margin-right: auto !important;
+	max-width: 100% !important;
+	height: auto;
+}
+
+/* Explicit CKEditor Center Alignment */
+.templateBox figure.image-style-align-center,
+.templateBox figure.image-style-block-align-center,
+.templateBox figure.image.image-style-align-center,
+.templateBox figure.image.image-style-block-align-center,
+.templateBox figure.image_resized.image-style-align-center,
+.templateBox figure.image_resized.image-style-block-align-center,
+.templateBox .image-style-align-center,
+.templateBox .image-style-block-align-center,
+.ck-content figure.image-style-align-center,
+.ck-content figure.image-style-block-align-center,
+.ck-content figure.image.image-style-align-center,
+.ck-content figure.image.image-style-block-align-center,
+.ck-content figure.image_resized.image-style-align-center,
+.ck-content figure.image_resized.image-style-block-align-center,
+.ck-content .image-style-align-center,
+.ck-content .image-style-block-align-center,
+.paragraph-content-wrapper figure.image-style-align-center,
+.paragraph-content-wrapper figure.image-style-block-align-center,
+.paragraph-content-wrapper .image-style-align-center,
+.paragraph-content-wrapper .image-style-block-align-center {
+	margin-left: auto !important;
+	margin-right: auto !important;
+	float: none !important;
+	text-align: center !important;
+	display: table !important;
+}
+
+.templateBox figure.image_resized.image-style-align-center,
+.templateBox figure.image_resized.image-style-block-align-center,
+.ck-content figure.image_resized.image-style-align-center,
+.ck-content figure.image_resized.image-style-block-align-center,
+.paragraph-content-wrapper figure.image_resized.image-style-align-center,
+.paragraph-content-wrapper figure.image_resized.image-style-block-align-center {
+	display: block !important;
+	margin-left: auto !important;
+	margin-right: auto !important;
+	float: none !important;
+}
+
+/* Explicit CKEditor Left Alignment */
+.templateBox figure.image.image-style-align-left,
+.templateBox figure.image.image-style-block-align-left,
+.templateBox figure.image-style-align-left,
+.templateBox figure.image-style-block-align-left,
+.ck-content figure.image.image-style-align-left,
+.ck-content figure.image.image-style-block-align-left,
+.ck-content figure.image-style-align-left,
+.ck-content figure.image-style-block-align-left,
+.paragraph-content-wrapper figure.image.image-style-align-left,
+.paragraph-content-wrapper figure.image.image-style-block-align-left {
+	margin-left: 0 !important;
+	margin-right: 1.5em !important;
+	float: left !important;
+	display: table !important;
+}
+
+.templateBox figure.image_resized.image-style-align-left,
+.templateBox figure.image_resized.image-style-block-align-left,
+.ck-content figure.image_resized.image-style-align-left,
+.ck-content figure.image_resized.image-style-block-align-left,
+.paragraph-content-wrapper figure.image_resized.image-style-align-left,
+.paragraph-content-wrapper figure.image_resized.image-style-block-align-left {
+	margin-left: 0 !important;
+	margin-right: 1.5em !important;
+	float: left !important;
+	display: block !important;
+}
+
+/* Explicit CKEditor Right Alignment */
+.templateBox figure.image.image-style-align-right,
+.templateBox figure.image.image-style-block-align-right,
+.templateBox figure.image.image-style-side,
+.templateBox figure.image-style-align-right,
+.templateBox figure.image-style-block-align-right,
+.templateBox figure.image-style-side,
+.ck-content figure.image.image-style-align-right,
+.ck-content figure.image.image-style-block-align-right,
+.ck-content figure.image.image-style-side,
+.ck-content figure.image-style-align-right,
+.ck-content figure.image-style-block-align-right,
+.ck-content figure.image-style-side,
+.paragraph-content-wrapper figure.image.image-style-align-right,
+.paragraph-content-wrapper figure.image.image-style-block-align-right,
+.paragraph-content-wrapper figure.image.image-style-side {
+	margin-left: 1.5em !important;
+	margin-right: 0 !important;
+	float: right !important;
+	display: table !important;
+}
+
+.templateBox figure.image_resized.image-style-align-right,
+.templateBox figure.image_resized.image-style-block-align-right,
+.templateBox figure.image_resized.image-style-side,
+.ck-content figure.image_resized.image-style-align-right,
+.ck-content figure.image_resized.image-style-block-align-right,
+.ck-content figure.image_resized.image-style-side,
+.paragraph-content-wrapper figure.image_resized.image-style-align-right,
+.paragraph-content-wrapper figure.image_resized.image-style-block-align-right,
+.paragraph-content-wrapper figure.image_resized.image-style-side {
+	margin-left: 1.5em !important;
+	margin-right: 0 !important;
+	float: right !important;
+	display: block !important;
+}
+
+/* Center alignment for paragraphs, divs, headings or containers containing images */
+.templateBox [style*="text-align: center"],
+.templateBox [style*="text-align:center"],
+.templateBox .text-center,
+.templateBox p[align="center"],
+.templateBox div[align="center"],
+.templateBox center,
+.ck-content [style*="text-align: center"],
+.ck-content [style*="text-align:center"],
+.ck-content .text-center,
+.paragraph-content-wrapper [style*="text-align: center"],
+.paragraph-content-wrapper [style*="text-align:center"],
+.paragraph-content-wrapper .text-center {
+	text-align: center !important;
+}
+
+.templateBox [style*="text-align: center"] img,
+.templateBox [style*="text-align:center"] img,
+.templateBox .text-center img,
+.templateBox p[align="center"] img,
+.templateBox div[align="center"] img,
+.templateBox center img,
+.ck-content [style*="text-align: center"] img,
+.ck-content [style*="text-align:center"] img,
+.ck-content .text-center img,
+.paragraph-content-wrapper [style*="text-align: center"] img,
+.paragraph-content-wrapper [style*="text-align:center"] img,
+.paragraph-content-wrapper .text-center img {
+	display: inline-block !important;
+	margin-left: auto !important;
+	margin-right: auto !important;
+	float: none !important;
+	vertical-align: middle;
+}
+
+.templateBox [style*="text-align: center"] figure,
+.templateBox [style*="text-align:center"] figure,
+.templateBox .text-center figure,
+.templateBox p[align="center"] figure,
+.templateBox div[align="center"] figure,
+.templateBox center figure,
+.ck-content [style*="text-align: center"] figure,
+.ck-content [style*="text-align:center"] figure,
+.ck-content .text-center figure,
+.paragraph-content-wrapper [style*="text-align: center"] figure,
+.paragraph-content-wrapper [style*="text-align:center"] figure,
+.paragraph-content-wrapper .text-center figure {
+	margin-left: auto !important;
+	margin-right: auto !important;
+	float: none !important;
+	text-align: center !important;
+	display: table !important;
+}
+
+.templateBox [style*="text-align: center"] figure.image_resized,
+.templateBox [style*="text-align:center"] figure.image_resized,
+.templateBox .text-center figure.image_resized,
+.ck-content [style*="text-align: center"] figure.image_resized,
+.ck-content [style*="text-align:center"] figure.image_resized,
+.ck-content .text-center figure.image_resized,
+.paragraph-content-wrapper [style*="text-align: center"] figure.image_resized,
+.paragraph-content-wrapper [style*="text-align:center"] figure.image_resized,
+.paragraph-content-wrapper .text-center figure.image_resized {
+	display: block !important;
+	margin-left: auto !important;
+	margin-right: auto !important;
+	float: none !important;
+}
+
+/* Inline style auto-margins on images */
+.templateBox img[style*="margin: auto"],
+.templateBox img[style*="margin:auto"],
+.templateBox img[style*="margin: 0 auto"],
+.templateBox img[style*="margin:0 auto"],
+.templateBox img[style*="margin-left: auto"],
+.templateBox img[style*="margin-left:auto"],
+.ck-content img[style*="margin: auto"],
+.ck-content img[style*="margin:auto"],
+.ck-content img[style*="margin: 0 auto"],
+.ck-content img[style*="margin:0 auto"],
+.paragraph-content-wrapper img[style*="margin: auto"],
+.paragraph-content-wrapper img[style*="margin:auto"],
+.paragraph-content-wrapper img[style*="margin: 0 auto"],
+.paragraph-content-wrapper img[style*="margin:0 auto"] {
+	display: block !important;
+	margin-left: auto !important;
+	margin-right: auto !important;
+	float: none !important;
+}
+
+/* Homepage Banner (only apply full-width to actual home banner/carousel items) */
+.home-page .homebanner img,
+.home-page .homeBannerImg img,
+.home-page .carousel-item img {
 	width: 100% !important;
 	max-width: 100% !important;
 	height: auto !important;
 	display: block !important;
-	margin: 0 !important;
-	border-radius: 6px !important;
-	box-sizing: border-box !important;
 }
 
 /* Section 2 & 3: Message / Card rows - exact same width as banner, no bleeding shadow */
@@ -5608,25 +5894,51 @@ table.customTable td {
 	background: transparent !important;
 }
 
-/* Portrait column: eliminate excessive padding and center the portrait */
-.templateBox figure.table table tr > td:first-child {
-	width: 180px !important;
-	max-width: 220px !important;
+/* Layout table cells inside templateBox / paragraph cards:
+   Default to left alignment so designed paragraphs and headings stay left-aligned */
+.templateBox figure.table table td,
+.templateBox figure.table table th,
+.paragraph-content-wrapper figure.table table td {
 	vertical-align: middle !important;
-	text-align: center !important;
-	padding: 10px 14px !important;
+	text-align: left !important;
+	padding: 14px 24px !important;
 }
 
-.templateBox figure.table table tr > td:first-child figure.image,
-.templateBox figure.table table tr > td:first-child figure.image_resized {
+/* Ensure text elements inside table cells align to the left */
+.templateBox figure.table table td h1,
+.templateBox figure.table table td h2,
+.templateBox figure.table table td h3,
+.templateBox figure.table table td h4,
+.templateBox figure.table table td h5,
+.templateBox figure.table table td h6,
+.templateBox figure.table table td p,
+.templateBox figure.table table td blockquote,
+.paragraph-content-wrapper figure.table table td h1,
+.paragraph-content-wrapper figure.table table td h2,
+.paragraph-content-wrapper figure.table table td h3,
+.paragraph-content-wrapper figure.table table td h4,
+.paragraph-content-wrapper figure.table table td h5,
+.paragraph-content-wrapper figure.table table td h6,
+.paragraph-content-wrapper figure.table table td p,
+.paragraph-content-wrapper figure.table table td blockquote {
+	text-align: left !important;
+}
+
+/* Images inside table cells: responsive and centered within their column */
+.templateBox figure.table table td figure.image,
+.templateBox figure.table table td figure.image_resized,
+.paragraph-content-wrapper figure.table table td figure.image,
+.paragraph-content-wrapper figure.table table td figure.image_resized {
 	width: auto !important;
 	margin: 0 auto !important;
-	display: inline-block !important;
+	display: block !important;
+	text-align: center !important;
 }
 
-.templateBox figure.table table tr > td:first-child img {
-	max-width: 160px !important;
-	max-height: 200px !important;
+.templateBox figure.table table td img,
+.paragraph-content-wrapper figure.table table td img {
+	max-width: 100% !important;
+	max-height: 220px !important;
 	width: auto !important;
 	height: auto !important;
 	aspect-ratio: auto !important;
@@ -5635,10 +5947,11 @@ table.customTable td {
 	display: block !important;
 }
 
-/* Text column: vertically center and provide comfortable breathing room */
-.templateBox figure.table table tr > td:last-child {
-	vertical-align: middle !important;
-	padding: 14px 24px !important;
+/* Image-only cells (no headings/paragraphs): center image and use compact cell padding */
+.templateBox figure.table table tr > td:has(figure.image, img):not(:has(h1, h2, h3, h4, h5, h6, p, blockquote)),
+.paragraph-content-wrapper figure.table table tr > td:has(figure.image, img):not(:has(h1, h2, h3, h4, h5, h6, p, blockquote)) {
+	text-align: center !important;
+	padding: 10px 14px !important;
 }
 
 /* NavTabs child object: suppress redundant object title since the tab heading already displays it */
@@ -5810,7 +6123,7 @@ section.social#media,
 .social-header-link:hover {
 	opacity: 1;
 	transform: scale(1.15);
-	color: #224aaa;
+	color: #214aab;
 }
 
 /* Fallback for bare text inside .social-card before .social-box */
@@ -5840,7 +6153,7 @@ section.social#media,
 	font-weight: 400;
 	color: #333333;
 	scrollbar-width: thin;
-	scrollbar-color: #224aaa #f1f1f1;
+	scrollbar-color: #214aab #f1f1f1;
 }
 
 /* Custom Branded Blue Scrollbar */
@@ -5853,13 +6166,13 @@ section.social#media,
 .media_filed::-webkit-scrollbar-track,
 .social#media .social-box::-webkit-scrollbar-track {
 	background: #f1f1f1;
-	border: 1px solid #224aaa;
+	border: 1px solid #214aab;
 	border-radius: 30px;
 }
 
 .media_filed::-webkit-scrollbar-thumb,
 .social#media .social-box::-webkit-scrollbar-thumb {
-	background: #224aaa;
+	background: #214aab;
 	border-radius: 30px;
 }
 

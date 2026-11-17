@@ -58,7 +58,7 @@ public class AdminDaoImpl implements AdminDao {
         if(!userid.equalsIgnoreCase("") && !userid.equalsIgnoreCase("null")) {
          role_id = JdbcRead.queryForObject("select distinct b.role_id from users a left join user_roles b on a.id=b.user_id where a.username='"+userid+"'",Integer.class);
         }
-        String main_sql = "select DISTINCT a.mainlevel,a.main_desc from t04_menu_web  a left join t04_menu_service b on(a.mainlevel=b.mainlevel) where b.role_id='" + role_id + "' and a.status='A' order by a.mainlevel";
+        String main_sql = "select DISTINCT a.mainlevel,a.main_desc from t04_menu_web  a left join t04_menu_service b on(a.mainlevel=b.mainlevel) where b.role_id='" + role_id + "' and a.status='A' and a.lang='E' order by a.mainlevel";
        // logger.info("main query--" + main_sql);
         List<WebMenuBean> mainlist = JdbcRead.query(main_sql, new RowMapper<WebMenuBean>() {
             @Override
@@ -76,7 +76,7 @@ public class AdminDaoImpl implements AdminDao {
             menuBean.setMainlevel_desc(bean.getMainlevel_desc());
           
             String sql = "select DISTINCT a.mainlevel, a.level1, a.level1_desc from t04_menu_web a left join t04_menu_service b on(a.mainlevel=b.mainlevel and a.level1=b.level1)"
-                    + " where b.role_id='" + role_id + "' and a.status='A' and a.mainlevel="+bean.getMainlevel()+" and a.level1 !=0 order by a.mainlevel, a.level1";
+                    + " where b.role_id='" + role_id + "' and a.status='A' and a.mainlevel="+bean.getMainlevel()+" and a.level1 !=0 and a.lang='E' order by a.mainlevel, a.level1";
             List<WebMenuBean> list = JdbcRead.query(sql, new RowMapper<WebMenuBean>() {
                 @Override
                 public WebMenuBean mapRow(ResultSet rs, int i) throws SQLException {
@@ -98,7 +98,7 @@ public class AdminDaoImpl implements AdminDao {
                 subbean.setLevel1(subMenu.getLevel1());
                 subbean.setLevel1_desc(subMenu.getLevel1_desc());
                 
-                String sql1 = "select DISTINCT a.mainlevel, a.level1, a.level2, a.level2_desc from t04_menu_web a left join t04_menu_service b on(a.mainlevel=b.mainlevel and a.level1=b.level1 and a.level2=b.level2) where b.role_id='" + role_id + "' and a.status='A' and a.mainlevel='" + subMenu.getMainlevel() + "' and a.level1='" + subMenu.getLevel1() + "' and a.level2 !=0 order by a.mainlevel, a.level1, a.level2";
+                String sql1 = "select DISTINCT a.mainlevel, a.level1, a.level2, a.level2_desc from t04_menu_web a left join t04_menu_service b on(a.mainlevel=b.mainlevel and a.level1=b.level1 and a.level2=b.level2) where b.role_id='" + role_id + "' and a.status='A' and a.mainlevel='" + subMenu.getMainlevel() + "' and a.level1='" + subMenu.getLevel1() + "' and a.level2 !=0 and a.lang='E' order by a.mainlevel, a.level1, a.level2";
                 List<WebMenuBean> sublist = JdbcRead.query(sql1, new RowMapper<WebMenuBean>() {
                     @Override
                     public WebMenuBean mapRow(ResultSet rs, int i) throws SQLException {
@@ -126,7 +126,7 @@ public class AdminDaoImpl implements AdminDao {
 //                ---------------------------
 //                subsubbean.setLevel3(0);
 //                --------------------------                    
-                    String sql2 = "select DISTINCT a.mainlevel, a.level1, a.level2, A.level2_desc, a.level3, a.level3_desc, a.menu_url from t04_menu_web a left join t04_menu_service b on (a.mainlevel=b.mainlevel and a.level1=b.level1 and a.level2=b.level2 and a.level3=b.level3) where b.role_id='" + role_id + "' and a.status='A' and a.mainlevel='" + subsubMenu.getMainlevel() + "' and a.level1='" + subsubMenu.getLevel1() + "' and a.level2='" + subsubMenu.getLevel2() + "' and a.level3 !=0 order by a.level2, a.level3";
+                    String sql2 = "select DISTINCT a.mainlevel, a.level1, a.level2, A.level2_desc, a.level3, a.level3_desc, a.menu_url from t04_menu_web a left join t04_menu_service b on (a.mainlevel=b.mainlevel and a.level1=b.level1 and a.level2=b.level2 and a.level3=b.level3) where b.role_id='" + role_id + "' and a.status='A' and a.mainlevel='" + subsubMenu.getMainlevel() + "' and a.level1='" + subsubMenu.getLevel1() + "' and a.level2='" + subsubMenu.getLevel2() + "' and a.level3 !=0 and a.lang='E' order by a.level2, a.level3";
                     List<WebMenuBean> subsubMenulist = JdbcRead.query(sql2, new RowMapper<WebMenuBean>() {
                         @Override
                         public WebMenuBean mapRow(ResultSet rs, int i) throws SQLException {
@@ -146,7 +146,7 @@ public class AdminDaoImpl implements AdminDao {
                     if (subsubMenulist.size() == 0) {
 
                         
-                        String sql3 = "select DISTINCT a.mainlevel, a.level1, a.level2, a.level2_desc, a.menu_url from t04_menu_web a left join t04_menu_service b on(a.mainlevel=b.mainlevel and a.level1=b.level1 and a.level2=b.level2) where b.role_id='" + role_id + "' and a.status='A' and  a.mainlevel='" + subsubMenu.getMainlevel() + "' and a.level1='" + subsubMenu.getLevel1() + "' and a.level2='" + subsubMenu.getLevel2() + "' order by a.level2";
+                        String sql3 = "select DISTINCT a.mainlevel, a.level1, a.level2, a.level2_desc, a.menu_url from t04_menu_web a left join t04_menu_service b on(a.mainlevel=b.mainlevel and a.level1=b.level1 and a.level2=b.level2) where b.role_id='" + role_id + "' and a.status='A' and  a.mainlevel='" + subsubMenu.getMainlevel() + "' and a.level1='" + subsubMenu.getLevel1() + "' and a.level2='" + subsubMenu.getLevel2() + "' and a.lang='E' order by a.level2";
                     //    logger.info("level23---" + sql3);
                         List<WebMenuBean> subsubMenulist1 = JdbcRead.query(sql3, new RowMapper<WebMenuBean>() {
                             //int j=1;
@@ -181,7 +181,7 @@ public class AdminDaoImpl implements AdminDao {
 //                ------------------
                 }else {
                 	String sql33 = "select DISTINCT a.mainlevel, a.level1, a.level1_desc,a.menu_url from t04_menu_web a left join t04_menu_service b on(a.mainlevel=b.mainlevel and a.level1=b.level1)"
-                            + " where b.role_id='" + role_id + "' and a.status='A' and a.mainlevel='" + subMenu.getMainlevel() + "' and a.level1='" + subMenu.getLevel1() + "'  order by a.mainlevel, a.level1";
+                            + " where b.role_id='" + role_id + "' and a.status='A' and a.mainlevel='" + subMenu.getMainlevel() + "' and a.level1='" + subMenu.getLevel1() + "' and a.lang='E'  order by a.mainlevel, a.level1";
                     // String sql = "select DISTINCT a.mainlevel,A.LEVEL1,A.LEVEL1_DESC from t04_menu_web a left join SROUSER.IGRS_MENU_SERVICE b on(a.mainlevel=b.mainlevel and a.level1=b.level1) where b.AGENCY_NAME='" + userid.trim() + "' and   a.mainlevel='" + bean.getMainlevel() + "' order by a.mainlevel,A.LEVEL1";
                    // logger.info("sql----::"+sql);
                     List<WebMenuBean> list1 = JdbcRead.query(sql33, new RowMapper<WebMenuBean>() {
@@ -210,7 +210,7 @@ public class AdminDaoImpl implements AdminDao {
 
 //----------------
             }else {
-            	String main_sqll = "select DISTINCT a.mainlevel,a.main_desc,a.menu_url from t04_menu_web  a left join t04_menu_service b on(a.mainlevel=b.mainlevel) where b.role_id='" + role_id + "' and a.status='A' and a.mainlevel="+bean.getMainlevel()+" order by a.mainlevel";
+            	String main_sqll = "select DISTINCT a.mainlevel,a.main_desc,a.menu_url from t04_menu_web  a left join t04_menu_service b on(a.mainlevel=b.mainlevel) where b.role_id='" + role_id + "' and a.status='A' and a.mainlevel="+bean.getMainlevel()+" and a.lang='E' order by a.mainlevel";
             	List<WebMenuBean> mainlistt = JdbcRead.query(main_sqll, new RowMapper<WebMenuBean>() {
                     @Override
                     public WebMenuBean mapRow(ResultSet rs, int i) throws SQLException {
@@ -756,11 +756,31 @@ public class AdminDaoImpl implements AdminDao {
     public int createMenu(String user_id, WebMenuBean cf, HttpServletRequest request) {
         int i = 0;
         try {
-            String query = "insert into t04_menu_web (mainlevel, main_desc, level1, level1_desc, level2, level2_desc, level3, level3_desc, menu_url, status,lang) values (?,?,?,?,?,?,?,?,?,?,?)";
-            i = this.JdbcWrite.update(query, new Object[]{cf.getMainlevel(), cf.getMainlevel_desc().trim(), cf.getLevel1(), cf.getLevel1_desc().trim(), cf.getLevel2(), cf.getLevel2_desc().trim(), cf.getLevel3(), cf.getLevel3_desc(), cf.getMenu_url(), 'A', 'E'});
-            if (cf.getMainlevel_desc_hi().trim() != null && cf.getMainlevel_desc_hi().trim().length() > 0) {
-            	String query1 = "insert into t04_menu_web (mainlevel, main_desc, level1, level1_desc, level2, level2_desc, level3, level3_desc, menu_url, status,lang) values (?,?,?,?,?,?,?,?,?,?,?)";
-                int j = this.JdbcWrite.update(query1, new Object[]{cf.getMainlevel(), cf.getMainlevel_desc_hi().trim(), cf.getLevel1(), cf.getLevel1_desc_hi().trim(), cf.getLevel2(), cf.getLevel2_desc_hi().trim(), cf.getLevel3(), cf.getLevel3_desc_hi(), cf.getMenu_url(), 'A', 'H'});
+            String mainDesc = cf.getMainlevel_desc() != null ? cf.getMainlevel_desc().trim() : "";
+            String l1Desc = cf.getLevel1_desc() != null ? cf.getLevel1_desc().trim() : "";
+            String l2Desc = cf.getLevel2_desc() != null ? cf.getLevel2_desc().trim() : "";
+            String l3Desc = cf.getLevel3_desc() != null ? cf.getLevel3_desc().trim() : "";
+            String menuUrl = cf.getMenu_url() != null ? cf.getMenu_url().trim() : "";
+
+            if (cf.getMainlevel() <= 0) {
+                Integer maxMain = JdbcRead.queryForObject("select coalesce(max(mainlevel), 0) from t04_menu_web", Integer.class);
+                cf.setMainlevel(maxMain != null ? maxMain + 1 : 1);
+            }
+
+            String query = "insert into t04_menu_web (mainlevel, main_desc, level1, level1_desc, level2, level2_desc, level3, level3_desc, menu_url, status, lang) values (?,?,?,?,?,?,?,?,?,?,?)";
+            i = this.JdbcWrite.update(query, new Object[]{cf.getMainlevel(), mainDesc, cf.getLevel1(), l1Desc, cf.getLevel2(), l2Desc, cf.getLevel3(), l3Desc, menuUrl, 'A', 'E'});
+            
+            boolean hasHindi = (cf.getMainlevel_desc_hi() != null && !cf.getMainlevel_desc_hi().trim().isEmpty())
+                || (cf.getLevel1_desc_hi() != null && !cf.getLevel1_desc_hi().trim().isEmpty())
+                || (cf.getLevel2_desc_hi() != null && !cf.getLevel2_desc_hi().trim().isEmpty())
+                || (cf.getLevel3_desc_hi() != null && !cf.getLevel3_desc_hi().trim().isEmpty());
+            if (hasHindi) {
+                String mainDescHi = cf.getMainlevel_desc_hi() != null ? cf.getMainlevel_desc_hi().trim() : "";
+                String l1DescHi = cf.getLevel1_desc_hi() != null ? cf.getLevel1_desc_hi().trim() : "";
+                String l2DescHi = cf.getLevel2_desc_hi() != null ? cf.getLevel2_desc_hi().trim() : "";
+                String l3DescHi = cf.getLevel3_desc_hi() != null ? cf.getLevel3_desc_hi().trim() : "";
+            	String query1 = "insert into t04_menu_web (mainlevel, main_desc, level1, level1_desc, level2, level2_desc, level3, level3_desc, menu_url, status, lang) values (?,?,?,?,?,?,?,?,?,?,?)";
+                int j = this.JdbcWrite.update(query1, new Object[]{cf.getMainlevel(), mainDescHi, cf.getLevel1(), l1DescHi, cf.getLevel2(), l2DescHi, cf.getLevel3(), l3DescHi, menuUrl, 'A', 'H'});
             }
             
          
@@ -812,7 +832,11 @@ public class AdminDaoImpl implements AdminDao {
 		List<WebMenuBean> menulist = new ArrayList<WebMenuBean>();
 		String sql = "";
 		try {
-			sql = "select mainlevel, main_desc, level1, level1_desc, level2, level2_desc, level3, level3_desc, menu_url, status from t04_menu_web where lang='E' order by mainlevel, level1, level2";			
+			sql = "select e.mainlevel, e.main_desc, e.level1, e.level1_desc, e.level2, e.level2_desc, e.level3, e.level3_desc, e.menu_url, e.status, "
+				+ "h.main_desc as main_desc_hi, h.level1_desc as level1_desc_hi, h.level2_desc as level2_desc_hi, h.level3_desc as level3_desc_hi "
+				+ "from t04_menu_web e "
+				+ "left join t04_menu_web h on e.mainlevel = h.mainlevel and e.level1 = h.level1 and e.level2 = h.level2 and e.level3 = h.level3 and h.lang = 'H' "
+				+ "where e.lang='E' order by e.mainlevel, e.level1, e.level2, e.level3";			
 			menulist = JdbcRead.query(sql, new RowMapper<WebMenuBean>() {
 				public WebMenuBean mapRow(ResultSet rs, int row) throws SQLException {
 					WebMenuBean bean = new WebMenuBean();
@@ -826,7 +850,10 @@ public class AdminDaoImpl implements AdminDao {
 					bean.setLevel3_desc(rs.getString("level3_desc"));
 					bean.setMenu_url(rs.getString("menu_url"));
 					bean.setStatus(rs.getString("status"));
-					
+					bean.setMainlevel_desc_hi(rs.getString("main_desc_hi"));
+					bean.setLevel1_desc_hi(rs.getString("level1_desc_hi"));
+					bean.setLevel2_desc_hi(rs.getString("level2_desc_hi"));
+					bean.setLevel3_desc_hi(rs.getString("level3_desc_hi"));
 					return bean;
 				}
 			});
@@ -849,26 +876,38 @@ public class AdminDaoImpl implements AdminDao {
 	
 	@Override
 	public WebMenuBean getFillDetails(String userid, WebMenuBean cf, HttpServletRequest request) {		
-		String sql = "select mainlevel, main_desc, level1, level1_desc, level2, level2_desc, level3, level3_desc, menu_url, status from t04_menu_web where mainlevel = ? and level1 = ? and level2 = ? and level3 = ?";
+		String sql = "select mainlevel, main_desc, level1, level1_desc, level2, level2_desc, level3, level3_desc, menu_url, status, lang from t04_menu_web where mainlevel = ? and level1 = ? and level2 = ? and level3 = ?";
 		try {					
-			WebMenuBean	wmbean = JdbcRead.query(sql, new Object[]{cf.getMainlevel(), cf.getLevel1(), cf.getLevel2(), cf.getLevel3()}, new ResultSetExtractor<WebMenuBean>() {
+			WebMenuBean wmbean = JdbcRead.query(sql, new Object[]{cf.getMainlevel(), cf.getLevel1(), cf.getLevel2(), cf.getLevel3()}, new ResultSetExtractor<WebMenuBean>() {
 	            @Override
 	            public WebMenuBean extractData(ResultSet rs) throws SQLException, DataAccessException {
-	                if (rs.next()) {
-	                	WebMenuBean ml = new WebMenuBean();
-	                	ml.setMainlevel(rs.getInt("mainlevel"));
-	                	ml.setMainlevel_desc(rs.getString("main_desc"));
-	                	ml.setLevel1(rs.getInt("level1"));
-	                	ml.setLevel1_desc(rs.getString("level1_desc"));
-	                	ml.setLevel2(rs.getInt("level2"));
-	                	ml.setLevel2_desc(rs.getString("level2_desc"));
-	                	ml.setLevel3(rs.getInt("level3"));
-	                	ml.setLevel3_desc(rs.getString("level3_desc"));
-	                	ml.setMenu_url(rs.getString("menu_url"));
-	                	ml.setStatus(rs.getString("status"));
-						return ml;
+	                WebMenuBean ml = null;
+	                while (rs.next()) {
+	                    if (ml == null) {
+	                        ml = new WebMenuBean();
+	                        ml.setMainlevel(rs.getInt("mainlevel"));
+	                        ml.setLevel1(rs.getInt("level1"));
+	                        ml.setLevel2(rs.getInt("level2"));
+	                        ml.setLevel3(rs.getInt("level3"));
+	                        ml.setMenu_url(rs.getString("menu_url"));
+	                        ml.setStatus(rs.getString("status"));
+	                    }
+	                    String lang = rs.getString("lang");
+	                    if ("H".equalsIgnoreCase(lang)) {
+	                        ml.setMainlevel_desc_hi(rs.getString("main_desc"));
+	                        ml.setLevel1_desc_hi(rs.getString("level1_desc"));
+	                        ml.setLevel2_desc_hi(rs.getString("level2_desc"));
+	                        ml.setLevel3_desc_hi(rs.getString("level3_desc"));
+	                    } else {
+	                        ml.setMainlevel_desc(rs.getString("main_desc"));
+	                        ml.setLevel1_desc(rs.getString("level1_desc"));
+	                        ml.setLevel2_desc(rs.getString("level2_desc"));
+	                        ml.setLevel3_desc(rs.getString("level3_desc"));
+	                        ml.setMenu_url(rs.getString("menu_url"));
+	                        ml.setStatus(rs.getString("status"));
+	                    }
 	                }
-	                return null;
+	                return ml;
 	            }
 	        });	
 			return wmbean;
@@ -889,16 +928,42 @@ public class AdminDaoImpl implements AdminDao {
     public int editMenu(String user_id, WebMenuBean cf, HttpServletRequest request) {
         int i = 0, count = 0;
         try {
-            String query = "update t04_menu_web set  main_desc = ?,  level1_desc = ?, level2_desc = ?,  level3_desc = ?,  status = ?,menu_url=? where mainlevel = ? and level1 = ? and level2 = ? and level3 =? and lang='E'";
-            i = JdbcWrite.update(query, new Object[]{ cf.getMainlevel_desc().trim(), cf.getLevel1_desc().trim(),  cf.getLevel2_desc().trim(), cf.getLevel3_desc(), cf.getStatus(), cf.getMenu_url(), cf.getMainlevel(), cf.getLevel1(), cf.getLevel2(), cf.getLevel3()});
-            if (cf.getMainlevel_desc_hi().trim() != null && cf.getMainlevel_desc_hi().trim().length() > 0) {
-            	count = JdbcWrite.queryForObject("select count(*) from t04_menu_web where mainlevel = ? and level1 = ? and level2 = ? and level3 =? and lang='H'", new Object[] {cf.getMainlevel(), cf.getLevel1(), cf.getLevel2(), cf.getLevel3()},Integer.class);
-            	if(count>0) {
-            	String query1 = "update t04_menu_web set  main_desc = ?,  level1_desc = ?, level2_desc = ?,  level3_desc = ?,  status = ?,menu_url=? where mainlevel = ? and level1 = ? and level2 = ? and level3 =? and lang='H'";
-                int j = JdbcWrite.update(query1, new Object[]{ cf.getMainlevel_desc_hi().trim(), cf.getLevel1_desc_hi().trim(),  cf.getLevel2_desc_hi().trim(), cf.getLevel3_desc_hi(), cf.getStatus(), cf.getMenu_url(), cf.getMainlevel(), cf.getLevel1(), cf.getLevel2(), cf.getLevel3()});
-            	}else {
-            		String query1 = "insert into t04_menu_web (mainlevel, main_desc, level1, level1_desc, level2, level2_desc, level3, level3_desc, menu_url, status,lang) values (?,?,?,?,?,?,?,?,?,?,?)";
-                    int j = this.JdbcWrite.update(query1, new Object[]{cf.getMainlevel(), cf.getMainlevel_desc_hi().trim(), cf.getLevel1(), cf.getLevel1_desc_hi().trim(), cf.getLevel2(), cf.getLevel2_desc_hi().trim(), cf.getLevel3(), cf.getLevel3_desc_hi(), cf.getMenu_url(), 'A', 'H'});	
+            String query = "update t04_menu_web set main_desc = ?, level1_desc = ?, level2_desc = ?, level3_desc = ?, status = ?, menu_url = ? where mainlevel = ? and level1 = ? and level2 = ? and level3 = ? and lang = 'E'";
+            i = JdbcWrite.update(query, new Object[]{ 
+                cf.getMainlevel_desc() != null ? cf.getMainlevel_desc().trim() : "", 
+                cf.getLevel1_desc() != null ? cf.getLevel1_desc().trim() : "",  
+                cf.getLevel2_desc() != null ? cf.getLevel2_desc().trim() : "", 
+                cf.getLevel3_desc() != null ? cf.getLevel3_desc().trim() : "", 
+                cf.getStatus(), cf.getMenu_url(), cf.getMainlevel(), cf.getLevel1(), cf.getLevel2(), cf.getLevel3()
+            });
+            boolean hasHindi = (cf.getMainlevel_desc_hi() != null && cf.getMainlevel_desc_hi().trim().length() > 0)
+                || (cf.getLevel1_desc_hi() != null && cf.getLevel1_desc_hi().trim().length() > 0)
+                || (cf.getLevel2_desc_hi() != null && cf.getLevel2_desc_hi().trim().length() > 0)
+                || (cf.getLevel3_desc_hi() != null && cf.getLevel3_desc_hi().trim().length() > 0);
+            if (hasHindi) {
+            	count = JdbcWrite.queryForObject("select count(*) from t04_menu_web where mainlevel = ? and level1 = ? and level2 = ? and level3 = ? and lang = 'H'", new Object[] {cf.getMainlevel(), cf.getLevel1(), cf.getLevel2(), cf.getLevel3()}, Integer.class);
+            	if (count > 0) {
+            		String query1 = "update t04_menu_web set main_desc = ?, level1_desc = ?, level2_desc = ?, level3_desc = ?, status = ?, menu_url = ? where mainlevel = ? and level1 = ? and level2 = ? and level3 = ? and lang = 'H'";
+                	int j = JdbcWrite.update(query1, new Object[]{ 
+                		cf.getMainlevel_desc_hi() != null ? cf.getMainlevel_desc_hi().trim() : "", 
+                		cf.getLevel1_desc_hi() != null ? cf.getLevel1_desc_hi().trim() : "",  
+                		cf.getLevel2_desc_hi() != null ? cf.getLevel2_desc_hi().trim() : "", 
+                		cf.getLevel3_desc_hi() != null ? cf.getLevel3_desc_hi().trim() : "", 
+                		cf.getStatus(), cf.getMenu_url(), cf.getMainlevel(), cf.getLevel1(), cf.getLevel2(), cf.getLevel3()
+                	});
+            	} else {
+            		String query1 = "insert into t04_menu_web (mainlevel, main_desc, level1, level1_desc, level2, level2_desc, level3, level3_desc, menu_url, status, lang) values (?,?,?,?,?,?,?,?,?,?,?)";
+                    int j = this.JdbcWrite.update(query1, new Object[]{
+                    	cf.getMainlevel(), 
+                    	cf.getMainlevel_desc_hi() != null ? cf.getMainlevel_desc_hi().trim() : "", 
+                    	cf.getLevel1(), 
+                    	cf.getLevel1_desc_hi() != null ? cf.getLevel1_desc_hi().trim() : "", 
+                    	cf.getLevel2(), 
+                    	cf.getLevel2_desc_hi() != null ? cf.getLevel2_desc_hi().trim() : "", 
+                    	cf.getLevel3(), 
+                    	cf.getLevel3_desc_hi() != null ? cf.getLevel3_desc_hi().trim() : "", 
+                    	cf.getMenu_url(), 'A', 'H'
+                    });	
             	}
             }
         } catch (DataAccessException de) {
@@ -1122,7 +1187,7 @@ public class AdminDaoImpl implements AdminDao {
         final WebMenuBean subsubbean = null;
         try {
 //        String main_sql = "select DISTINCT mainlevel,MAIN_DESC from t04_menu_web where mainlevel not in(12) order by mainlevel";
-        String main_sql = "select DISTINCT mainlevel,MAIN_DESC from t04_menu_web  order by mainlevel";
+        String main_sql = "select DISTINCT mainlevel,MAIN_DESC from t04_menu_web where lang='E' order by mainlevel";
         	mainlist = JdbcRead.query(main_sql, new RowMapper<WebMenuBean>() {
             @Override
             public WebMenuBean mapRow(final ResultSet rs, int i) throws SQLException {
@@ -1133,7 +1198,7 @@ public class AdminDaoImpl implements AdminDao {
                 menu.setLevel2(0);
                 menu.setLevel3(0);
                 String sql = "";
-                sql = "select DISTINCT mainlevel,LEVEL1,LEVEL1_DESC from t04_menu_web  where  mainlevel='" + rs.getInt("mainlevel") + "' order by mainlevel,LEVEL1";
+                sql = "select DISTINCT mainlevel,LEVEL1,LEVEL1_DESC from t04_menu_web where mainlevel='" + rs.getInt("mainlevel") + "' and lang='E' order by mainlevel,LEVEL1";
                 List<WebMenuBean> list = JdbcRead.query(sql, new RowMapper<WebMenuBean>() {
                     @Override
                     public WebMenuBean mapRow(final ResultSet rs1, int i) throws SQLException {
@@ -1144,7 +1209,7 @@ public class AdminDaoImpl implements AdminDao {
                         menu1.setLevel2(0);
                         menu1.setLevel3(0);
                         
-                        String sql1 = "select DISTINCT mainlevel,LEVEL1,LEVEL2,LEVEL2_DESC from t04_menu_web where mainlevel='" + rs.getInt("mainlevel") + "' and level1='" + rs1.getInt("LEVEL1") + "'  order by mainlevel,LEVEL1,LEVEL2";
+                        String sql1 = "select DISTINCT mainlevel,LEVEL1,LEVEL2,LEVEL2_DESC from t04_menu_web where mainlevel='" + rs.getInt("mainlevel") + "' and level1='" + rs1.getInt("LEVEL1") + "' and lang='E' order by mainlevel,LEVEL1,LEVEL2";
                         List<WebMenuBean> sublist = JdbcRead.query(sql1, new RowMapper<WebMenuBean>() {
                             @Override
                             public WebMenuBean mapRow(final ResultSet rs2, int i) throws SQLException {
@@ -1154,7 +1219,7 @@ public class AdminDaoImpl implements AdminDao {
                                 menu2.setLevel2(rs2.getInt("LEVEL2"));
                                 menu2.setLevel2_desc(rs2.getString("LEVEL2_DESC"));
                                 menu2.setLevel3(0);
-                                String sql2 = "select DISTINCT mainlevel,MAIN_DESC,LEVEL1,LEVEL1_DESC,LEVEL2,LEVEL2_DESC,LEVEL3,LEVEL3_DESC,MENU_URL from t04_menu_web  where mainlevel='" + rs.getInt("mainlevel") + "' and level1='" + rs1.getInt("LEVEL1") + "' and level2='" + rs2.getInt("LEVEL2") + "'  order by mainlevel,LEVEL1,LEVEL2,LEVEL3";
+                                String sql2 = "select DISTINCT mainlevel,MAIN_DESC,LEVEL1,LEVEL1_DESC,LEVEL2,LEVEL2_DESC,LEVEL3,LEVEL3_DESC,MENU_URL from t04_menu_web where mainlevel='" + rs.getInt("mainlevel") + "' and level1='" + rs1.getInt("LEVEL1") + "' and level2='" + rs2.getInt("LEVEL2") + "' and lang='E' order by mainlevel,LEVEL1,LEVEL2,LEVEL3";
                                 List<WebMenuBean> subsubMenulist = JdbcRead.query(sql2, new RowMapper<WebMenuBean>() {
                                     @Override
                                     public WebMenuBean mapRow(ResultSet rs3, int i) throws SQLException {

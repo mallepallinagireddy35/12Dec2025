@@ -82,7 +82,7 @@ public class SVPNPAService {
 	public DBUtils dbutils;
 	@Autowired
 	private DataSource dataSource;
-	public String lang = "E";
+	public String lang = "H";
 
 	public String role;
 	
@@ -338,6 +338,40 @@ public class SVPNPAService {
 		return "GalleryDesigner";
 	}
 
+	public String[] parseJsonStringArray(String rawJson, Gson gson) {
+		if (rawJson == null || rawJson.trim().isEmpty() || rawJson.trim().equalsIgnoreCase("null")) {
+			return null;
+		}
+		String clean = rawJson.trim();
+		if (clean.startsWith("\"") && clean.endsWith("\"") && clean.length() >= 2) {
+			clean = clean.substring(1, clean.length() - 1).trim();
+		}
+		clean = clean.replace("\\\"", "\"");
+		clean = clean.replace("mvnr", "'");
+		if (!clean.startsWith("[")) {
+			clean = "[" + clean + "]";
+		}
+		try {
+			if (gson == null) gson = new Gson();
+			return gson.fromJson(clean, String[].class);
+		} catch (Exception e) {
+			if (clean.startsWith("[") && clean.endsWith("]")) {
+				clean = clean.substring(1, clean.length() - 1).trim();
+			}
+			if (clean.isEmpty()) {
+				return new String[0];
+			}
+			String[] parts = clean.split(",", -1);
+			for (int i = 0; i < parts.length; i++) {
+				parts[i] = parts[i].trim();
+				if (parts[i].startsWith("\"") && parts[i].endsWith("\"") && parts[i].length() >= 2) {
+					parts[i] = parts[i].substring(1, parts[i].length() - 1);
+				}
+			}
+			return parts;
+		}
+	}
+
 	public String designTable(int object_id, Model model, String newRow, String newCol) {
 		try {
 			ArrayList<HashMap<String, Object>> object = dbutils.getListMap(
@@ -447,21 +481,24 @@ public class SVPNPAService {
 				logger.info("index page=====1=============");
 				return "index";
 			} else if (template_name.equals("3")) {
-				data = data.replaceAll("mvnr", "'");
-				String[] userArray = gson.fromJson(data.substring(1, data.length() - 1), String[].class);
+				String[] userArray = parseJsonStringArray(data, gson);
+				if (userArray == null) {
+					userArray = new String[0];
+				}
 				String[] tempArray, expArray = null;
 				String links = (object.get(0).get("hyperlinks") != null) ? String.valueOf(object.get(0).get("hyperlinks")) : null;
 				String exp = (object.get(0).get("expiration") != null) ? String.valueOf(object.get(0).get("expiration")) : null;
-				String[] userArrayLinks = null;
-				if (links != null && !links.equals("null") && links.trim().startsWith("[")) {
-					try {
-						userArrayLinks = gson.fromJson(links.substring(1, links.length() - 1), String[].class);
-					} catch (Exception e) {}
-				}
-				if (exp != null && !exp.equals("null") && exp.trim().startsWith("[")) {
-					try {
-						expArray = gson.fromJson(exp.substring(1, exp.length() - 1), String[].class);
-					} catch (Exception e) {}
+				String[] userArrayLinks = parseJsonStringArray(links, gson);
+				expArray = parseJsonStringArray(exp, gson);
+
+				// Fallback to Hindi hyperlinks if English hyperlinks are empty or only '#' but Hindi has links
+				if ((userArrayLinks == null || userArrayLinks.length == 0 || (userArrayLinks.length == 1 && "%23".equals(userArrayLinks[0]))) 
+						&& object.size() > 1 && object.get(1) != null && object.get(1).get("hyperlinks") != null) {
+					String linksHi = String.valueOf(object.get(1).get("hyperlinks"));
+					String[] userArrayLinksHi = parseJsonStringArray(linksHi, gson);
+					if (userArrayLinksHi != null && userArrayLinksHi.length > 0 && !("%23".equals(userArrayLinksHi[0]))) {
+						userArrayLinks = userArrayLinksHi;
+					}
 				}
 
 				int targetLen = (newRow != null) ? Integer.parseInt(newRow) : userArray.length;
@@ -519,20 +556,14 @@ public class SVPNPAService {
 				if (object.size() > 1 && object.get(1) != null) {
 					String data_hi = String.valueOf(object.get(1).get("data"));
 					this.page_id = object_id;
-					if (data_hi != null && !data_hi.equals("null") && data_hi.trim().startsWith("[")) {
-						data_hi = data_hi.replaceAll("mvnr", "'");
-						String[] userArray_hi = null;
-						try {
-							userArray_hi = gson.fromJson(data_hi.substring(1, data_hi.length() - 1), String[].class);
-						} catch (Exception e) {}
-						if (userArray_hi != null) {
-							for (int i = 0; i < targetLen; i++) {
-								if (i < userArray_hi.length && userArray_hi[i] != null && !userArray_hi[i].trim().isEmpty()) {
-									try {
-										tempArray_hi[i] = URLDecoder.decode(userArray_hi[i], StandardCharsets.UTF_8.name());
-									} catch (Exception e) {
-										tempArray_hi[i] = userArray_hi[i];
-									}
+					String[] userArray_hi = parseJsonStringArray(data_hi, gson);
+					if (userArray_hi != null) {
+						for (int i = 0; i < targetLen; i++) {
+							if (i < userArray_hi.length && userArray_hi[i] != null && !userArray_hi[i].trim().isEmpty()) {
+								try {
+									tempArray_hi[i] = URLDecoder.decode(userArray_hi[i], StandardCharsets.UTF_8.name());
+								} catch (Exception e) {
+									tempArray_hi[i] = userArray_hi[i];
 								}
 							}
 						}
@@ -554,17 +585,35 @@ public class SVPNPAService {
 				return "ListDesigner";
 			} else if (template_name.equals("6")) {
 				data = data.replaceAll("mvnr", "'");
-				String encd_message = data;				
-				data = new String(URLDecoder.decode(encd_message.substring(2, encd_message.length() - 2),
-						StandardCharsets.UTF_8.name()));
+				String encd_message = data;
+				try {
+					if (encd_message != null && encd_message.length() >= 4) {
+						data = URLDecoder.decode(encd_message.substring(2, encd_message.length() - 2),
+								StandardCharsets.UTF_8.name());
+					} else {
+						data = "";
+					}
+				} catch (Exception e) {
+					logger.error("Exception decoding paragraph data for object_id " + object_id + ": " + e.getMessage());
+					data = "";
+				}
 				model.addAttribute("data", data);
 				model.addAttribute("object_id", object_id);
 				model.addAttribute("object_title", (String) object.get(0).get("object_title"));
-				if (object.get(1) != null) {
+				if (object.size() > 1 && object.get(1) != null) {
 					String data_hi = String.valueOf(object.get(1).get("data"));
 					data_hi = data_hi.replace("mvnr", "'");
-					model.addAttribute("data_hi", new String(URLDecoder
-							.decode(data_hi.substring(2, data_hi.length() - 2), StandardCharsets.UTF_8.name())));
+					try {
+						if (data_hi != null && data_hi.length() >= 4) {
+							model.addAttribute("data_hi", URLDecoder.decode(
+									data_hi.substring(2, data_hi.length() - 2), StandardCharsets.UTF_8.name()));
+						} else {
+							model.addAttribute("data_hi", "");
+						}
+					} catch (Exception e) {
+						logger.error("Exception decoding paragraph hindi data for object_id " + object_id + ": " + e.getMessage());
+						model.addAttribute("data_hi", "");
+					}
 					model.addAttribute("object_title_hi", (String) object.get(1).get("object_title"));
 				}
 				logger.info("paragraph page========6==========");
@@ -1448,62 +1497,13 @@ System.out.println("objects===="+objects);
 			System.out.println("object_id======"+String.valueOf(map.get("object_id"))+"===title===="+String.valueOf(map.get("object_title")));
 			System.out.println("data--3==="+data.toString());
 			try {
-			userArray = gson.fromJson(data.substring(1, data.length() - 1), String[].class);
-			System.out.println("userArray=="+userArray.length+"==="+userArray.toString());
-//-------------------18-11-2024-------------------------------------------------------------------------			
-////			String subarray = gson.fromJson(data.substring(1, data.length() - 1), String.class);
-//			String subarray = java.net.URLDecoder.decode(data.substring(1, data.length() - 1), java.nio.charset.StandardCharsets.UTF_8);
-//			List<List<String>> resultList = new ArrayList<>();
-//			int count1 = 0;
-//            List<String> innerList = new ArrayList<>();
-//            subarray = subarray.replace("[", "");
-//            subarray = subarray.replace("]", "");
-//            String[] phrases = subarray.split(",");
-//            
-//            Arrays.sort(phrases, new Comparator<String>() {
-//                @Override
-//                public int compare(String phrase1, String phrase2) {
-//                    // Get the first word of each phrase
-//                    String firstWord1 = phrase1.split("\\s+")[0].toLowerCase();
-//                    String firstWord2 = phrase2.split("\\s+")[0].toLowerCase();
-//
-//                    // Compare based on the first letter of the first word (case-insensitive)
-//                    return firstWord1.charAt(0) - firstWord2.charAt(0);
-//                }
-//            });
-//
-//            // Rebuild the string after sorting and join them with commas
-//            String sortedString = String.join(", ", phrases);
-//
-//            // Print the sorted string
-//            System.out.println("Sorted string *****: " + sortedString);
-//            
-////            for (String item : items) {
-////            	String trimmedItem = item.trim();         		            	            		            
-////                //item = URLEncoder.encode(item.toString(),StandardCharsets.UTF_8.name());
-////                innerList.add(item.trim());	                
-////            }
-////            if(count1<1) {
-////            // Add the inner list to the result list
-////            resultList.add(innerList);
-////            }
-//            
-//            String item = URLEncoder.encode(sortedString.toString(),StandardCharsets.UTF_8.name());
-//            userArray[0] = item;
-//            System.out.println("item : " + item);
-//            System.out.println("userArray *****: " + userArray[0]);
-//---------------------------------------------------------------------------------------------------------			
+			userArray = parseJsonStringArray(data, gson);
+			System.out.println("userArray==" + (userArray != null ? userArray.length : 0));
 			}catch(Exception e) {e.printStackTrace();}
 			String linksData = String.valueOf(map.get("hyperlinks"));
-			String[] linksArray = null;
-			if (linksData != null) {
-				linksArray = gson.fromJson(linksData.substring(1, linksData.length() - 1), String[].class);
-			}
+			String[] linksArray = parseJsonStringArray(linksData, gson);
 			String expData = String.valueOf(map.get("expiration"));
-			String[] expArray = null;
-			if (expData != null) {
-				expArray = gson.fromJson(expData.substring(1, expData.length() - 1), String[].class);
-			}
+			String[] expArray = parseJsonStringArray(expData, gson);
 			String property[] = String.valueOf(map.get("properties")).toString().split(",");
 			if (property.length > 2 && property[1].equals("marquee") && property[2].equals("left")) {
 				marquee = new StringBuilder(
@@ -1679,7 +1679,7 @@ System.out.println("objects===="+objects);
 							+ imgUrl + "\" width=\"145\" height=\"300\"  class=\" p-3\" id=\"img-" + j
 							+ "\" src=\"" + imgUrl + "\"  alt=\"" + imageDesc.get("title")
 							+ "\" title=\"" + imageDesc.get("title")
-							+ "\" onClick=\"titleSelected(this);\"><p class=\"mx-auto text-center fw-bold\">"
+							+ "\" onClick=\"titleSelected(this);\"><p class=\"mx-auto text-center fw-bold\" style=\"font-family: 'Noto Sans' !important;\">"
 							+ imageDesc.get("description") + "</p></li>");
 				}
 				temp.append("</ul></div>");
@@ -1784,7 +1784,7 @@ System.out.println("objects===="+objects);
 
 		// No border config saved -> keep default appearance
 		if (enabled == null && style == null) {
-			return "border: 1px solid #1a3b5c; border-radius: 4px;";
+			return "border: 1px solid #214aab; border-radius: 4px;";
 		}
 
 		String radiusVal = (radius == null || radius.trim().isEmpty() || radius.equals("null")) ? "4" : radius.trim();
@@ -1795,7 +1795,7 @@ System.out.println("objects===="+objects);
 			return "border: none; border-radius: " + radiusVal + "px;";
 		}
 
-		String colorVal = (color == null || color.trim().isEmpty() || color.equals("null")) ? "#1a3b5c" : color.trim();
+		String colorVal = (color == null || color.trim().isEmpty() || color.equals("null")) ? "#214aab" : color.trim();
 		String topVal = (top == null || top.trim().isEmpty() || top.equals("null")) ? "1" : top.trim();
 		String rightVal = (right == null || right.trim().isEmpty() || right.equals("null")) ? "1" : right.trim();
 		String bottomVal = (bottom == null || bottom.trim().isEmpty() || bottom.equals("null")) ? "1" : bottom.trim();
@@ -1835,7 +1835,7 @@ System.out.println("objects===="+objects);
 
 	private String getSectionTextColor(String styles) {
 		if (styles == null || styles.trim().isEmpty()) {
-			return "#0f2c59";
+			return "#162f6a";
 		}
 		String text = styles.trim();
 		// undo HTML-entity-escaped colons/semicolons if any
@@ -1848,7 +1848,7 @@ System.out.println("objects===="+objects);
 				return c;
 			}
 		}
-		return "#0f2c59";
+		return "#162f6a";
 	}
 
 	private int getCardsRowsFromClasses(String classes) {
@@ -1897,10 +1897,10 @@ System.out.println("objects===="+objects);
 				logger.error("Error parsing cards JSON in parseCardsData: " + ex.getMessage());
 			}
 
-			temp.append("<div class=\"cards-container-section my-4 ").append(classes).append("\" style=\"font-family: 'Noto Sans', sans-serif; ").append(styles).append("\">\n");
+			temp.append("<div class=\"cards-container-section my-4 ").append(classes).append("\" style=\"font-family: 'Noto Sans' !important; ").append(styles).append("\">\n");
 
 			if (objectTitle != null && !objectTitle.trim().isEmpty() && !objectTitle.equals("null")) {
-				temp.append("  <h4 class=\"cards-main-heading fw-bold mb-3\" style=\"color: ").append(getSectionTextColor(styles)).append("; font-family: 'Noto Sans', sans-serif; font-size: 1.4rem;\">")
+				temp.append("  <h4 class=\"cards-main-heading fw-bold mb-3\" style=\"color: ").append(getSectionTextColor(styles)).append("; font-family: 'Noto Sans' !important; font-size: 1.4rem;\">")
 					.append(objectTitle)
 					.append("</h4>\n");
 			}
@@ -1932,9 +1932,19 @@ System.out.println("objects===="+objects);
 
 					String cardBorderStyle = buildCardBorderStyle(card);
 					String cardColorsStyle = buildCardColorsStyle(card);
-					String cardTitleColor = getCardTextColor(card, "#0f2c59");
+					String cardTitleColor = getCardTextColor(card, "#162f6a");
 					String cardDescColor = getCardTextColor(card, "#334155");
-					String cardLinkColor = getCardTextColor(card, "#1a3b5c");
+					String cardLinkColor = getCardTextColor(card, "#214aab");
+
+					String currentLang = "H";
+					if (map != null && map.get("lang") != null && !String.valueOf(map.get("lang")).trim().isEmpty()) {
+						currentLang = String.valueOf(map.get("lang")).trim();
+					} else if (this.lang != null && !this.lang.trim().isEmpty()) {
+						currentLang = this.lang.trim();
+					}
+					boolean isHindiContext = "H".equalsIgnoreCase(currentLang) || "hi".equalsIgnoreCase(currentLang);
+					boolean isCardHindi = isHindiContext || containsDevanagari(cardTitle) || containsDevanagari(cardDesc);
+					String readMoreText = isCardHindi ? "\u0914\u0930 \u092A\u0922\u093C\u0947\u0902" : "Read more";
 
 					int cardStartIdx = temp.length();
 					temp.append("    <div class=\"col\">\n");
@@ -1956,13 +1966,13 @@ System.out.println("objects===="+objects);
 
 						// Title
 						if (!cardTitle.isEmpty()) {
-							temp.append("              <h5 class=\"card-title fw-bold mb-2\" style=\"font-size: 1.05rem; font-family: 'Noto Sans', sans-serif;\">\n");
+							temp.append("              <h5 class=\"card-title fw-bold mb-2\" style=\"font-size: 1.05rem; font-family: 'Noto Sans' !important;\">\n");
 							if (!cardLink.trim().isEmpty() && !cardLink.equals("#")) {
-								temp.append("                <a href=\"").append(cardLink).append("\" class=\"text-decoration-none\" style=\"color: " + cardTitleColor + ";\">")
+								temp.append("                <a href=\"").append(cardLink).append("\" class=\"text-decoration-none\" style=\"color: " + cardTitleColor + "; font-family: 'Noto Sans' !important;\">")
 									.append(cardTitle)
 									.append("</a>\n");
 							} else {
-								temp.append("                <span style=\"color: " + cardTitleColor + ";\">").append(cardTitle).append("</span>\n");
+								temp.append("                <span style=\"color: " + cardTitleColor + "; font-family: 'Noto Sans' !important;\">").append(cardTitle).append("</span>\n");
 							}
 							temp.append("              </h5>\n");
 						}
@@ -1970,8 +1980,8 @@ System.out.println("objects===="+objects);
 						// Read More Link if link provided
 						if (!cardLink.trim().isEmpty() && !cardLink.equals("#")) {
 							temp.append("              <div class=\"mt-2 pt-1\">\n");
-							temp.append("                <a href=\"").append(cardLink).append("\" class=\"text-decoration-none fw-semibold\" style=\"color: " + cardLinkColor + "; font-size: 0.88rem;\">")
-								.append("Read more <i class=\"fa-solid fa-arrow-right ms-1\" style=\"font-size: 0.75rem;\"></i>")
+							temp.append("                <a href=\"").append(cardLink).append("\" class=\"text-decoration-none fw-semibold\" style=\"color: " + cardLinkColor + "; font-size: 0.88rem; font-family: 'Noto Sans' !important;\">")
+								.append(readMoreText).append(" <i class=\"fa-solid fa-arrow-right ms-1\" style=\"font-size: 0.75rem;\"></i>")
 								.append("</a>\n");
 							temp.append("              </div>\n");
 						}
@@ -1983,7 +1993,7 @@ System.out.println("objects===="+objects);
 						if (!cardDesc.isEmpty()) {
 							temp.append("          <div class=\"row\">\n");
 							temp.append("            <div class=\"col-12\">\n");
-							temp.append("              <p class=\"card-text mb-0\" style=\"color: " + cardDescColor + "; font-size: 0.92rem; line-height: 1.55; font-family: 'Noto Sans', sans-serif;\">");
+							temp.append("              <p class=\"card-text mb-0\" style=\"color: " + cardDescColor + "; font-size: 0.92rem; line-height: 1.55; font-family: 'Noto Sans' !important;\">");
 							if (!cardLink.trim().isEmpty() && !cardLink.equals("#") && cardTitle.isEmpty()) {
 								temp.append("<a href=\"").append(cardLink).append("\" style=\"color: " + cardDescColor + "; text-decoration: underline;\">")
 									.append(cardDesc)
@@ -2002,20 +2012,20 @@ System.out.println("objects===="+objects);
 
 						// Title
 						if (!cardTitle.isEmpty()) {
-							temp.append("          <h5 class=\"card-title fw-bold mb-2\" style=\"font-size: 1.05rem; font-family: 'Noto Sans', sans-serif;\">\n");
+							temp.append("          <h5 class=\"card-title fw-bold mb-2\" style=\"font-size: 1.05rem; font-family: 'Noto Sans' !important;\">\n");
 							if (!cardLink.trim().isEmpty() && !cardLink.equals("#")) {
-								temp.append("            <a href=\"").append(cardLink).append("\" class=\"text-decoration-none\" style=\"color: " + cardTitleColor + ";\">")
+								temp.append("            <a href=\"").append(cardLink).append("\" class=\"text-decoration-none\" style=\"color: " + cardTitleColor + "; font-family: 'Noto Sans' !important;\">")
 									.append(cardTitle)
 									.append("</a>\n");
 							} else {
-								temp.append("            <span style=\"color: " + cardTitleColor + ";\">").append(cardTitle).append("</span>\n");
+								temp.append("            <span style=\"color: " + cardTitleColor + "; font-family: 'Noto Sans' !important;\">").append(cardTitle).append("</span>\n");
 							}
 							temp.append("          </h5>\n");
 						}
 
 						// Description
 						if (!cardDesc.isEmpty()) {
-							temp.append("          <p class=\"card-text flex-grow-1 mb-0\" style=\"color: " + cardDescColor + "; font-size: 0.92rem; line-height: 1.55; font-family: 'Noto Sans', sans-serif;\">");
+							temp.append("          <p class=\"card-text flex-grow-1 mb-0\" style=\"color: " + cardDescColor + "; font-size: 0.92rem; line-height: 1.55; font-family: 'Noto Sans' !important;\">");
 							if (!cardLink.trim().isEmpty() && !cardLink.equals("#") && cardTitle.isEmpty()) {
 								temp.append("<a href=\"").append(cardLink).append("\" style=\"color: " + cardDescColor + "; text-decoration: underline;\">")
 									.append(cardDesc)
@@ -2029,8 +2039,8 @@ System.out.println("objects===="+objects);
 						// Read More Link if link provided
 						if (!cardLink.trim().isEmpty() && !cardLink.equals("#")) {
 							temp.append("          <div class=\"mt-2 pt-1\">\n");
-							temp.append("            <a href=\"").append(cardLink).append("\" class=\"text-decoration-none fw-semibold\" style=\"color: " + cardLinkColor + "; font-size: 0.88rem;\">")
-								.append("Read more <i class=\"fa-solid fa-arrow-right ms-1\" style=\"font-size: 0.75rem;\"></i>")
+							temp.append("            <a href=\"").append(cardLink).append("\" class=\"text-decoration-none fw-semibold\" style=\"color: " + cardLinkColor + "; font-size: 0.88rem; font-family: 'Noto Sans' !important;\">")
+								.append(readMoreText).append(" <i class=\"fa-solid fa-arrow-right ms-1\" style=\"font-size: 0.75rem;\"></i>")
 								.append("</a>\n");
 							temp.append("          </div>\n");
 						}
@@ -2086,12 +2096,25 @@ System.out.println("objects===="+objects);
 		return temp;
 	}
 
-	public StringBuilder parseNavTabsData(Map map) {
-		String lang = "E";
-		if (map.get("lang") != null && !String.valueOf(map.get("lang")).trim().isEmpty()) {
-			lang = String.valueOf(map.get("lang")).trim();
+	private boolean containsDevanagari(String text) {
+		if (text == null || text.isEmpty()) {
+			return false;
 		}
-		return parseNavTabsData(map, lang);
+		for (int i = 0; i < text.length(); i++) {
+			char ch = text.charAt(i);
+			if (ch >= 0x0900 && ch <= 0x097F) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	public StringBuilder parseNavTabsData(Map map) {
+		String l = (this.lang != null && !this.lang.trim().isEmpty()) ? this.lang.trim() : "H";
+		if (map != null && map.get("lang") != null && !String.valueOf(map.get("lang")).trim().isEmpty()) {
+			l = String.valueOf(map.get("lang")).trim();
+		}
+		return parseNavTabsData(map, l);
 	}
 
 	public StringBuilder parseNavTabsData(Map map, String lang) {
@@ -2132,16 +2155,16 @@ System.out.println("objects===="+objects);
 
 			String navId = "navtab_" + (objectId > 0 ? objectId : UUID.randomUUID().toString().replace("-", "").substring(0, 8));
 
-			temp.append("<div class=\"navtabs-wrapper my-4 ").append(classes).append("\" style=\"").append(styles).append("\">\n");
+			temp.append("<div class=\"navtabs-wrapper my-4 ").append(classes).append("\" style=\"font-family: 'Noto Sans' !important; ").append(styles).append("\">\n");
 
 			if (objectTitle != null && !objectTitle.trim().isEmpty() && !objectTitle.equals("null")) {
-				temp.append("  <h4 class=\"navtabs-main-heading fw-bold mb-3\" style=\"color: #0f2c59; font-family: 'Noto Sans', sans-serif; font-size: 1.4rem;\">")
+				temp.append("  <h4 class=\"navtabs-main-heading fw-bold mb-3\" style=\"color: #162f6a; font-family: 'Noto Sans' !important; font-size: 1.4rem;\">")
 					.append(objectTitle)
 					.append("</h4>\n");
 			}
 
 			// Navigation Tab Headers
-			temp.append("  <ul class=\"nav nav-tabs border-bottom border-2 custom-nav-tabs\" id=\"").append(navId).append("-ul\" role=\"tablist\" style=\"border-bottom: 2px solid #0f2c59 !important; gap: 4px;\">\n");
+			temp.append("  <ul class=\"nav nav-tabs border-bottom border-2 custom-nav-tabs\" id=\"").append(navId).append("-ul\" role=\"tablist\" style=\"border-bottom: 2px solid #162f6a !important; gap: 4px;\">\n");
 
 			for (int i = 0; i < tabList.size(); i++) {
 				Map<String, Object> tab = tabList.get(i);
@@ -2160,7 +2183,7 @@ System.out.println("objects===="+objects);
 					.append("data-toggle=\"tab\" data-target=\"#").append(tabPaneId).append("\" ")
 					.append("type=\"button\" role=\"tab\" aria-controls=\"").append(tabPaneId).append("\" ")
 					.append("aria-selected=\"").append(isActive ? "true" : "false").append("\" ")
-					.append("style=\"font-weight: 600; font-size: 0.95rem; padding: 10px 22px; border-radius: 4px 4px 0 0; transition: all 0.2s;\">\n")
+					.append("style=\"font-family: 'Noto Sans' !important; font-weight: 600; font-size: 0.95rem; padding: 10px 22px; border-radius: 4px 4px 0 0; transition: all 0.2s;\">\n")
 					.append("        ").append(title).append("\n")
 					.append("      </button>\n")
 					.append("    </li>\n");
@@ -2212,22 +2235,23 @@ System.out.println("objects===="+objects);
 			temp.append("  </div>\n");
 			temp.append("</div>\n");
 
-			// Embedded custom CSS for active tab navy #0f2c59 and child object title suppression
+			// Embedded custom CSS for active tab navy #162f6a and child object title suppression
 			temp.append("<style>\n")
 				.append("#").append(navId).append("-ul .nav-link {\n")
+				.append("  font-family: 'Noto Sans' !important;\n")
 				.append("  color: #334155;\n")
 				.append("  background-color: #f8fafc;\n")
 				.append("  border: 1px solid #e2e8f0;\n")
 				.append("  border-bottom: none;\n")
 				.append("}\n")
 				.append("#").append(navId).append("-ul .nav-link:hover {\n")
-				.append("  color: #0f2c59;\n")
+				.append("  color: #162f6a;\n")
 				.append("  background-color: #edf2f7;\n")
 				.append("}\n")
 				.append("#").append(navId).append("-ul .nav-link.active {\n")
 				.append("  color: #ffffff !important;\n")
-				.append("  background-color: #0f2c59 !important;\n")
-				.append("  border-color: #0f2c59 #0f2c59 transparent !important;\n")
+				.append("  background-color: #162f6a !important;\n")
+				.append("  border-color: #162f6a #162f6a transparent !important;\n")
 				.append("}\n")
 				.append(".navtab-child-object > h4,\n")
 				.append(".navtab-child-object > h5,\n")
@@ -2404,15 +2428,15 @@ System.out.println("objects===="+objects);
 			} else {	
 				System.out.println("----1-----");
 				count = dbutils.insertOrUpdate(
-						"update objects set data=?::json,object_title=?,properties=?,hyperlinks='"+linksString+"'::json,expiration='"+expString+"'::json,object_meta=?::json,styles=?,classes=? where object_id=? and lang='E'",						
+						"update objects set data=?::json,object_title=?,properties=?,hyperlinks=?::json,expiration=?::json,object_meta=?::json,styles=?,classes=? where object_id=? and lang='E'",						
 						new Object[] { jsonString, object_title, list_type + "," + marquee,
-								newJson, styles, classes, Integer.parseInt(object_id) });
+								linksString, expString, newJson, styles, classes, Integer.parseInt(object_id) });
 				if (jsonString_hi != null && jsonString_hi.length() > 0) {
 					if (check_hi) {
 						count_hi = dbutils.insertOrUpdate(
-								"update objects set data=?::json,object_title=?,properties=?,hyperlinks='"+linksString+"'::json,expiration='"+expString+"'::json,object_meta=?::json,styles=?,classes=? where object_id=? and lang='H'",
+								"update objects set data=?::json,object_title=?,properties=?,hyperlinks=?::json,expiration=?::json,object_meta=?::json,styles=?,classes=? where object_id=? and lang='H'",
 								new Object[] { jsonString_hi, object_title_hi, list_type + "," + marquee,
-										 meta_hi, styles, classes, Integer.parseInt(object_id) });
+										linksString, expString, meta_hi, styles, classes, Integer.parseInt(object_id) });
 					} else {
 						count_hi = dbutils.insertOrUpdate(
 								"INSERT INTO objects(object_id,object_category,data,object_title,properties,hyperlinks,expiration,object_meta,lang,styles,classes) VALUES(?,?,?::json,?,?,?::json,?::json,?::json,?,?,?)",
@@ -2423,13 +2447,13 @@ System.out.println("objects===="+objects);
 				}
 				if(Integer.parseInt(object_id)== 217) {
 					int count1 = dbutils.insertOrUpdate(
-							"update objects set data=?::json,object_title=?,properties=?,hyperlinks='"+linksString+"'::json,expiration='"+expString+"'::json,object_meta=?::json,styles=?,classes=? where object_id='218' and lang='E'",						
+							"update objects set data=?::json,object_title=?,properties=?,hyperlinks=?::json,expiration=?::json,object_meta=?::json,styles=?,classes=? where object_id='218' and lang='E'",						
 							new Object[] { jsonString, object_title, list_type + "," + marquee,
-									newJson, styles, classes});
+									linksString, expString, newJson, styles, classes});
 					int count_hi1 = dbutils.insertOrUpdate(
-							"update objects set data=?::json,object_title=?,properties=?,hyperlinks='"+linksString+"'::json,expiration='"+expString+"'::json,object_meta=?::json,styles=?,classes=? where object_id='218' and lang='H'",
+							"update objects set data=?::json,object_title=?,properties=?,hyperlinks=?::json,expiration=?::json,object_meta=?::json,styles=?,classes=? where object_id='218' and lang='H'",
 							new Object[] { jsonString_hi, object_title_hi, list_type + "," + marquee,
-									 meta_hi, styles, classes});
+									linksString, expString, meta_hi, styles, classes});
 					System.out.println("count1==="+count1+"====count_hi1==="+count_hi1);
 				}
 			}
@@ -2521,10 +2545,10 @@ System.out.println("objects===="+objects);
 		try {
 			temp = new StringBuilder();
 			if (tableTitle != null && !tableTitle.trim().isEmpty() && !tableTitle.equalsIgnoreCase("null")) {
-				temp.append("<h5>").append(tableTitle).append("</h5>");
+				temp.append("<h5 style=\"font-family: 'Noto Sans' !important;\">").append(tableTitle).append("</h5>");
 			}
 			temp.append("<table styles='").append(styles)
-					.append("'  class=\"w-100 h-100 customTable border border-2 ").append(classes).append(" \">");
+					.append("' class=\"w-100 h-100 customTable border border-2 ").append(classes).append("\" style=\"font-family: 'Noto Sans' !important;\">");
 			for (int i = 0; i < array.length; i++) {
 				if (i == 0)
 					temp.append("<thead>");
@@ -2533,11 +2557,11 @@ System.out.println("objects===="+objects);
 				temp.append("<tr>");
 				for (int j = 0; j < array[i].length; j++) {
 					if (i == 0)
-						temp.append("<th class=\"bg-light text-center border border-1\">"
+						temp.append("<th class=\"bg-light text-center border border-1\" style=\"font-family: 'Noto Sans' !important;\">"
 								+ new StringBuilder(URLDecoder.decode(array[i][j].replaceAll("MNR", "\\'"), StandardCharsets.UTF_8.name()))
 								+ "</th>");
 					else
-						temp.append("<td class=\"border border-1 \" style=\"word-wrap:word-break;\">"
+						temp.append("<td class=\"border border-1 \" style=\"word-wrap:word-break; font-family: 'Noto Sans' !important;\">"
 								+ new StringBuilder(URLDecoder.decode(array[i][j].replaceAll("MNR", "\\'"), StandardCharsets.UTF_8.name()))
 								+ "</td>");
 				}
@@ -2564,14 +2588,14 @@ System.out.println("objects===="+objects);
 			System.out.println("linksArray===="+linksArray.length);
 			System.out.println("Array-Length===="+array.length);
 			if (linksArray == null) {
-				temp = new StringBuilder("<" + tagName + " style='" + styles + "' class='" + classes + "'>");
+				temp = new StringBuilder("<" + tagName + " style='font-family: \"Noto Sans\" !important; " + styles + "' class='" + classes + "'>");
 				if (array.length > 0) {
 				for (int i = 0; i < array.length; i++) {
 //					System.out.println("i===="+i);
 					if (expArray[i].equals("")) {
 						try {
 						temp.append(
-								"<li>" + formatListItemText(URLDecoder.decode(array[i], StandardCharsets.UTF_8.name()))
+								"<li style=\"font-family: 'Noto Sans' !important;\">" + formatListItemText(URLDecoder.decode(array[i], StandardCharsets.UTF_8.name()))
 									+ "</li>");
 						}catch(Exception e) {}
 					}else if (expArray == null || expArray[i] == null || expArray[i].equals("")
@@ -2579,20 +2603,20 @@ System.out.println("objects===="+objects);
 							.before(sdf.parse(sdf.format(new java.util.Date())))) {
 						try {
 						temp.append(
-								"<li>" + formatListItemText(URLDecoder.decode(array[i], StandardCharsets.UTF_8.name()))
+								"<li style=\"font-family: 'Noto Sans' !important;\">" + formatListItemText(URLDecoder.decode(array[i], StandardCharsets.UTF_8.name()))
 									+ "</li>");
 						}catch(Exception e) {}
 					}
 				}
 			}
 			} else {
-				temp = new StringBuilder("<" + tagName + " style='" + styles + "' class='" + classes + "'>");
+				temp = new StringBuilder("<" + tagName + " style='font-family: \"Noto Sans\" !important; " + styles + "' class='" + classes + "'>");
 				if (array.length > 0) {
 //					System.out.println("array===="+array.length);
 					for (int i = 0; i < array.length; i++) {
 						if (expArray[i] == null || expArray[i].equals("")) {
 							try {
-							temp.append("<li><a href="
+							temp.append("<li style=\"font-family: 'Noto Sans' !important;\"><a style=\"font-family: 'Noto Sans' !important;\" href="
 									+ new StringBuilder(URLDecoder.decode(linksArray[i], StandardCharsets.UTF_8.name()))
 									+ ">"
 									+ formatListItemText(URLDecoder.decode(array[i], StandardCharsets.UTF_8.name()))
@@ -2602,7 +2626,7 @@ System.out.println("objects===="+objects);
 						|| sdf.parse(new String(URLDecoder.decode(expArray[i], StandardCharsets.UTF_8.name())))
 							.after(sdf.parse(sdf.format(new java.util.Date())))) {
 						try {	
-						temp.append("<li><a href="
+						temp.append("<li style=\"font-family: 'Noto Sans' !important;\"><a style=\"font-family: 'Noto Sans' !important;\" href="
 							+ new StringBuilder(URLDecoder.decode(linksArray[i], StandardCharsets.UTF_8.name()))
 							+ ">"
 							+ formatListItemText(URLDecoder.decode(array[i], StandardCharsets.UTF_8.name()))
@@ -2710,8 +2734,8 @@ System.out.println("objects===="+objects);
 					? "style=\"" + styles.replace("\"", "&quot;") + "\""
 					: "";
 
-			sb.append("<div class=\"modern-list-card-wrapper\">");
-			sb.append("<div class=\"modern-list-card ").append(themeClass).append("\" ").append(customStyleAttr).append(">");
+			sb.append("<div class=\"modern-list-card-wrapper\" style=\"font-family: 'Noto Sans' !important;\">");
+			sb.append("<div class=\"modern-list-card ").append(themeClass).append("\" style=\"font-family: 'Noto Sans' !important;\" ").append(customStyleAttr).append(">");
 			
 			// Card Header (Suppressed when embedded inside NavTabs, as the tab title already represents it)
 			boolean isNavTabChild = map.get("is_navtab_child") != null && Boolean.TRUE.equals(map.get("is_navtab_child"));
@@ -2725,7 +2749,7 @@ System.out.println("objects===="+objects);
 					}
 				}
 				if (title != null && !title.trim().isEmpty()) {
-					sb.append("<h4 class=\"header-title\">").append(title).append("</h4>");
+					sb.append("<h4 class=\"header-title\" style=\"font-family: 'Noto Sans' !important;\">").append(title).append("</h4>");
 				}
 				sb.append("</div>");
 			}
@@ -2784,7 +2808,7 @@ System.out.println("objects===="+objects);
 					
 					sb.append("<li class=\"modern-list-item\">");
 					sb.append("<a href=\"").append(linkUrl != null ? linkUrl : "#").append("\" class=\"modern-list-item-link\"").append(targetAttr).append(">");
-					sb.append("<span class=\"modern-list-item-text\">").append(itemText).append("</span>");
+					sb.append("<span class=\"modern-list-item-text\" style=\"font-family: 'Noto Sans' !important;\">").append(itemText).append("</span>");
 					sb.append("<i class=\"fas fa-chevron-right modern-list-item-chevron\"></i>");
 					sb.append("</a>");
 					sb.append("</li>");
@@ -2808,7 +2832,7 @@ System.out.println("objects===="+objects);
 				String targetUrl = (viewMoreUrl != null && !viewMoreUrl.trim().isEmpty()) ? viewMoreUrl : "/Preview?page_id=196";
 				String buttonLabel = (lang != null && lang.equalsIgnoreCase("H")) ? "और देखें" : "VIEW MORE";
 				sb.append("<div class=\"modern-list-footer\">");
-				sb.append("<a href=\"").append(targetUrl).append("\" class=\"btn-list-view-more\">")
+				sb.append("<a href=\"").append(targetUrl).append("\" class=\"btn-list-view-more\" style=\"font-family: 'Noto Sans' !important;\">")
 				  .append(buttonLabel).append(" <i class=\"fas fa-chevron-right\"></i></a>");
 				sb.append("</div>");
 			}
@@ -3278,18 +3302,11 @@ System.out.println("objects===="+objects);
 							(String) map.get("styles"), (String) map.get("classes"));
 				} else if (type.equals("3")) {
 					String data = String.valueOf(map.get("data"));
-					data = data.replaceAll("mvnr", "'");
-					String[] userArray = gson.fromJson(data.substring(1, data.length() - 1), String[].class);
+					String[] userArray = parseJsonStringArray(data, gson);
 					String linksData = String.valueOf(map.get("hyperlinks"));
-					String[] linksArray = null;
-					if (linksData != null) {
-						linksArray = gson.fromJson(linksData.substring(1, linksData.length() - 1), String[].class);
-					}
+					String[] linksArray = parseJsonStringArray(linksData, gson);
 					String expData = String.valueOf(map.get("expiration"));
-					String[] expArray = null;
-					if (expData != null) {
-						expArray = gson.fromJson(expData.substring(1, expData.length() - 1), String[].class);
-					}
+					String[] expArray = parseJsonStringArray(expData, gson);
 					String property[] = ((String) map.get("properties")).toString().split(",");
 					if (property.length > 2 && property[1].equals("marquee") && property[2].equals("left")) {
 						marquee = new StringBuilder(

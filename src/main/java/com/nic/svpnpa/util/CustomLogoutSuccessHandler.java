@@ -69,6 +69,12 @@ public class CustomLogoutSuccessHandler implements LogoutSuccessHandler {
 
 		}
 		this.logoutHandler.logout(request, response, authentication);
+		try {
+			jakarta.servlet.http.Cookie langCookie = new jakarta.servlet.http.Cookie("lang", "H");
+			langCookie.setPath("/");
+			langCookie.setMaxAge(365 * 24 * 60 * 60);
+			response.addCookie(langCookie);
+		} catch (Exception ignored) {}
 		response.sendRedirect("/getsignin?logout");
 	}
 

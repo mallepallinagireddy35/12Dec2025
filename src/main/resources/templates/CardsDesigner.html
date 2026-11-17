@@ -6,22 +6,25 @@
 <meta name="_csrf_header" th:content="${_csrf.headerName}" />
 <title>Cards Designer - SVPNPA</title>
 <!-- Import CSS -->
-<link href="static/assets/bootstrap_5.3/css/bootstrap.css"
+<link href="/static/assets/fonts/noto/noto-sans.css" rel="stylesheet">
+<link href="/static/assets/bootstrap_5.3/css/bootstrap.css"
 	rel="stylesheet">
-<link href="static/assets/custom/css/style.css" rel="stylesheet">
-<link rel="icon" href="static/assets/img/academy_logo_lg.png">
-<link href="static/assets/fontawesome_6.4/css/all.min.css"
+<link href="/static/assets/custom/css/theme-tokens.css?v=20261017_4" rel="stylesheet">
+	<link href="/static/assets/custom/css/portal.css?v=20261017_7" rel="stylesheet">
+<link href="/static/assets/custom/css/style.css?v=20261017_4" rel="stylesheet">
+<link rel="icon" href="/static/assets/img/academy_logo_lg.png">
+<link href="/static/assets/fontawesome_6.4/css/all.min.css"
 	rel="stylesheet">
 
 <!-- Import JS -->
-<script src="static/assets/jQuery_3.6/jquery.min.js"></script>
-<script src="static/assets/bootstrap_5.3/js/bootstrap.bundle.min.js"></script>
-<script src="static/assets/fontawesome_6.4/js/all.min.js"></script>
-<script src="static/assets/Sortable.min.js"></script>
+<script src="/static/assets/jQuery_3.6/jquery.min.js"></script>
+<script src="/static/assets/bootstrap_5.3/js/bootstrap.bundle.min.js"></script>
+<script src="/static/assets/fontawesome_6.4/js/all.min.js"></script>
+<script src="/static/assets/Sortable.min.js"></script>
 
 <style>
 body {
-	font-family: 'Noto Sans', sans-serif !important;
+	font-family: 'Noto Sans' !important;
 	background-color: #f4f6f9;
 }
 
@@ -90,7 +93,7 @@ body {
 }
 
 .preview-card {
-	border: 1px solid #1a3b5c;
+	border: 1px solid #214aab;
 	border-radius: 4px;
 	background: #ffffff;
 	padding: 16px 20px;
@@ -99,7 +102,7 @@ body {
 }
 
 .preview-card:hover {
-	box-shadow: 0 4px 12px rgba(26, 59, 92, 0.12);
+	box-shadow: 0 4px 12px rgba(33, 74, 171, 0.12);
 }
 
 .preview-card-title {
@@ -107,7 +110,7 @@ body {
 	font-size: 1.05rem;
 	font-weight: 700;
 	margin-bottom: 8px;
-	font-family: 'Noto Sans', sans-serif;
+	font-family: 'Noto Sans';
 }
 
 .preview-card-desc {
@@ -115,11 +118,11 @@ body {
 	font-size: 0.92rem;
 	line-height: 1.55;
 	margin-bottom: 0;
-	font-family: 'Noto Sans', sans-serif;
+	font-family: 'Noto Sans';
 }
 
 .preview-card-link {
-	color: #1a3b5c;
+	color: #214aab;
 	font-size: 0.88rem;
 	font-weight: 600;
 	text-decoration: none;
@@ -718,7 +721,7 @@ function addNewCard(titleEn = '', titleHi = '', descEn = '', descHi = '', link =
     const cardId = 'card_' + Date.now() + '_' + Math.floor(Math.random() * 1000);
 
     const b = Object.assign(
-        { enabled: true, style: 'solid', color: '#1a3b5c', top: 1, right: 1, bottom: 1, left: 1, radius: 4 },
+        { enabled: true, style: 'solid', color: '#214aab', top: 1, right: 1, bottom: 1, left: 1, radius: 4 },
         border || {}
     );
     const c = Object.assign(
@@ -1007,7 +1010,7 @@ function getCardBorderConfig(el) {
 }
 
 function buildBorderStyleAttr(b) {
-    if (!b) return 'border: 1px solid #1a3b5c; border-radius: 4px;';
+    if (!b) return 'border: 1px solid #214aab; border-radius: 4px;';
     if (!b.enabled) return 'border: none; border-radius: ' + (b.radius || 0) + 'px;';
     return 'border-style: ' + b.style
         + '; border-color: ' + b.color
@@ -1738,9 +1741,9 @@ function updateLivePreview() {
         }
 
         // EN Card
-        cardsEnHtml.push(buildPreviewCardHtml(tEn || 'Card Title', dEn, link, img, border, colors));
+        cardsEnHtml.push(buildPreviewCardHtml(tEn || 'Card Title', dEn, link, img, border, colors, false));
         // HI Card
-        cardsHiHtml.push(buildPreviewCardHtml(tHi || 'कार्ड शीर्षक', dHi, link, img, border, colors));
+        cardsHiHtml.push(buildPreviewCardHtml(tHi || 'कार्ड शीर्षक', dHi, link, img, border, colors, true));
     });
 
     $('#previewCardsGridEn').html(buildPreviewLayoutHtml(cardsEnHtml));
@@ -1821,11 +1824,12 @@ function buildPreviewLayoutHtml(cards) {
     return '<div class="row row-cols-1 row-cols-md-2 g-3">' + cards.join('') + '</div>';
 }
 
-function buildPreviewCardHtml(title, desc, link, image, border, colors) {
+function buildPreviewCardHtml(title, desc, link, image, border, colors, isHindi) {
     const colorOn = colors && colors.enabled;
     const textColor = colorOn ? colors.text : '';
     const titleColor = colorOn ? textColor : '#162f6a';
-    const linkColor = colorOn ? textColor : '#1a3b5c';
+    const linkColor = colorOn ? textColor : '#214aab';
+    const readMoreText = isHindi ? 'और पढ़ें' : 'Read more';
 
     let titleTag = '';
     if (title) {
@@ -1843,7 +1847,7 @@ function buildPreviewCardHtml(title, desc, link, image, border, colors) {
 
     let linkTag = '';
     if (link && link !== '#') {
-        linkTag = `<a href="${escapeHtml(link)}" class="preview-card-link"${colorOn ? ` style="color: ${linkColor};"` : ''}>Read more <i class="fa-solid fa-arrow-right ms-1"></i></a>`;
+        linkTag = `<a href="${escapeHtml(link)}" class="preview-card-link"${colorOn ? ` style="color: ${linkColor};"` : ''}>${readMoreText} <i class="fa-solid fa-arrow-right ms-1"></i></a>`;
     }
 
     let innerHtml;

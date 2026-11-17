@@ -110,7 +110,7 @@ public class SVPNPAController {
 	@Autowired
 	LoginUserDetailsController loginController;
 
-	private String lang = "E";	
+	private String lang = "H";	
 	
 	private final WebsiteHitsService hitsService;
 
@@ -135,17 +135,36 @@ public class SVPNPAController {
 			try {
 			username = userDetails.getUsername();
 			}catch(Exception ex) {}
+			boolean isLoggedIn = (username != null && !username.trim().isEmpty() && !"anonymousUser".equalsIgnoreCase(username) && !"null".equalsIgnoreCase(username));
 			logger.error("SVPNPAController::index::session===" + session);
-			String reqLang = request.getParameter("lang");
-			if (reqLang != null && !reqLang.trim().isEmpty()) {
-				this.lang = ("H".equalsIgnoreCase(reqLang.trim()) || "hi".equalsIgnoreCase(reqLang.trim())) ? "H" : "E";
-				session.setAttribute("lang", this.lang);
-			} else if (session.getAttribute("lang") != null && !((String) session.getAttribute("lang")).isEmpty()) {
-				String sLang = ((String) session.getAttribute("lang")).trim();
-				this.lang = ("H".equalsIgnoreCase(sLang) || "hi".equalsIgnoreCase(sLang)) ? "H" : "E";
-			} else {
+			if (isLoggedIn) {
 				this.lang = "E";
-				session.setAttribute("lang", this.lang);
+				session.setAttribute("lang", "E");
+			} else {
+				String reqLang = request.getParameter("lang");
+				if (reqLang != null && !reqLang.trim().isEmpty()) {
+					this.lang = ("H".equalsIgnoreCase(reqLang.trim()) || "hi".equalsIgnoreCase(reqLang.trim())) ? "H" : "E";
+					session.setAttribute("lang", this.lang);
+				} else if (session.getAttribute("lang") != null && !((String) session.getAttribute("lang")).isEmpty()) {
+					String sLang = ((String) session.getAttribute("lang")).trim();
+					this.lang = ("H".equalsIgnoreCase(sLang) || "hi".equalsIgnoreCase(sLang)) ? "H" : "E";
+				} else {
+					String cookieLang = null;
+					if (request.getCookies() != null) {
+						for (Cookie c : request.getCookies()) {
+							if ("lang".equalsIgnoreCase(c.getName()) && c.getValue() != null && !c.getValue().trim().isEmpty()) {
+								cookieLang = c.getValue().trim();
+								break;
+							}
+						}
+					}
+					if (cookieLang != null) {
+						this.lang = ("H".equalsIgnoreCase(cookieLang) || "hi".equalsIgnoreCase(cookieLang)) ? "H" : "E";
+					} else {
+						this.lang = "H";
+					}
+					session.setAttribute("lang", this.lang);
+				}
 			}
 			service.lang = this.lang;
 			Locale locale = "H".equalsIgnoreCase(this.lang) ? Locale.forLanguageTag("hi") : Locale.ENGLISH;
@@ -208,17 +227,36 @@ public class SVPNPAController {
 			try {
 			username = userDetails.getUsername();
 			}catch(Exception ex) {}
+			boolean isLoggedIn = (username != null && !username.trim().isEmpty() && !"anonymousUser".equalsIgnoreCase(username) && !"null".equalsIgnoreCase(username));
 			logger.error("SVPNPAController::PreviewPage::session===" + session);
-			String reqLang = request.getParameter("lang");
-			if (reqLang != null && !reqLang.trim().isEmpty()) {
-				this.lang = ("H".equalsIgnoreCase(reqLang.trim()) || "hi".equalsIgnoreCase(reqLang.trim())) ? "H" : "E";
-				session.setAttribute("lang", this.lang);
-			} else if (session.getAttribute("lang") != null && !((String) session.getAttribute("lang")).isEmpty()) {
-				String sLang = ((String) session.getAttribute("lang")).trim();
-				this.lang = ("H".equalsIgnoreCase(sLang) || "hi".equalsIgnoreCase(sLang)) ? "H" : "E";
-			} else {
+			if (isLoggedIn) {
 				this.lang = "E";
-				session.setAttribute("lang", this.lang);
+				session.setAttribute("lang", "E");
+			} else {
+				String reqLang = request.getParameter("lang");
+				if (reqLang != null && !reqLang.trim().isEmpty()) {
+					this.lang = ("H".equalsIgnoreCase(reqLang.trim()) || "hi".equalsIgnoreCase(reqLang.trim())) ? "H" : "E";
+					session.setAttribute("lang", this.lang);
+				} else if (session.getAttribute("lang") != null && !((String) session.getAttribute("lang")).isEmpty()) {
+					String sLang = ((String) session.getAttribute("lang")).trim();
+					this.lang = ("H".equalsIgnoreCase(sLang) || "hi".equalsIgnoreCase(sLang)) ? "H" : "E";
+				} else {
+					String cookieLang = null;
+					if (request.getCookies() != null) {
+						for (Cookie c : request.getCookies()) {
+							if ("lang".equalsIgnoreCase(c.getName()) && c.getValue() != null && !c.getValue().trim().isEmpty()) {
+								cookieLang = c.getValue().trim();
+								break;
+							}
+						}
+					}
+					if (cookieLang != null) {
+						this.lang = ("H".equalsIgnoreCase(cookieLang) || "hi".equalsIgnoreCase(cookieLang)) ? "H" : "E";
+					} else {
+						this.lang = "H";
+					}
+					session.setAttribute("lang", this.lang);
+				}
 			}
 			service.lang = this.lang;
 			Locale locale = "H".equalsIgnoreCase(this.lang) ? Locale.forLanguageTag("hi") : Locale.ENGLISH;
@@ -351,12 +389,18 @@ public class SVPNPAController {
 		cookieLogin.setMaxAge(0);
 		cookieLogin.setSecure(true);
 		response.addCookie(cookieLogin);
+		try {
+			Cookie langCookie = new Cookie("lang", "H");
+			langCookie.setPath("/");
+			langCookie.setMaxAge(365 * 24 * 60 * 60);
+			response.addCookie(langCookie);
+		} catch (Exception ignored) {}
 		return "redirect:/";
 	}
  
 	@ResponseBody
 	@GetMapping("/updateCookie")
-	public String setCookie(@CookieValue(value = "lang", defaultValue = "E") String lang, HttpServletRequest request, HttpServletResponse response,HttpSession session,
+	public String setCookie(@CookieValue(value = "lang", defaultValue = "H") String lang, HttpServletRequest request, HttpServletResponse response,HttpSession session,
 			@RequestParam(name = "langSelected", required = false) String langSelected, Model model) {
 		String username = "";
 		try {
@@ -364,26 +408,16 @@ public class SVPNPAController {
 			try {
 			username = userDetails.getUsername();
 			}catch(Exception ex) {}
+			boolean isLoggedIn = (username != null && !username.trim().isEmpty() && !"anonymousUser".equalsIgnoreCase(username) && !"null".equalsIgnoreCase(username));
 			
-//		    String ipAddress = request.getRemoteAddr();
-//			if(langSelected.equalsIgnoreCase("H")) {
-////			hitsService.incrementHindiHits();
-////	        WebsiteHits hits = hitsService.getHits();
-////	        session.setAttribute("HindihitCount", hits.getHindiHits());
-//				
-//				hitsService.recordHit(ipAddress, "H");
-//				WebsiteHits hits = hitsService.getHits();
-//				session.setAttribute("HindihitCount", hits.getHindiHits());
-//	        }if(langSelected.equalsIgnoreCase("E")) {
-//			hitsService.recordHit(ipAddress, "E");
-//			WebsiteHits hits = hitsService.getHits();
-//			session.setAttribute("EnglishhitCount", hits.getEnglishHits());
-//		}
-			
-		if (langSelected == null || langSelected.trim().isEmpty()) {
-			langSelected = (lang != null && !lang.trim().isEmpty()) ? lang : "E";
+		if (isLoggedIn) {
+			langSelected = "E";
+		} else {
+			if (langSelected == null || langSelected.trim().isEmpty()) {
+				langSelected = (lang != null && !lang.trim().isEmpty()) ? lang : "H";
+			}
+			langSelected = ("H".equalsIgnoreCase(langSelected.trim()) || "hi".equalsIgnoreCase(langSelected.trim())) ? "H" : "E";
 		}
-		langSelected = ("H".equalsIgnoreCase(langSelected.trim()) || "hi".equalsIgnoreCase(langSelected.trim())) ? "H" : "E";
 		session.setAttribute("lang", langSelected);
 		this.lang = langSelected;
 		service.lang = langSelected;
@@ -710,8 +744,8 @@ public class SVPNPAController {
 	@RequestMapping(value = "/save", method = RequestMethod.POST)	
 	@ResponseBody
 	public ResponseEntity<?>  saveTableData(
-			@RequestHeader(name = "X-XSRF-TOKEN") String csrfToken,
-	        @RequestHeader(name = "X-XSRF-HEADER") String csrfHeader,
+			@RequestHeader(name = "X-XSRF-TOKEN", required = false) String csrfToken,
+	        @RequestHeader(name = "X-XSRF-HEADER", required = false) String csrfHeader,
 	        @RequestBody Map<String, Object> jsonData
 			) {
 		logger.info("save====");		

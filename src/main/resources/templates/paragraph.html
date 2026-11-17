@@ -8,25 +8,26 @@
 <title>Paragraph</title>
 
 <!-- Import CSS -->
-<link href="static/assets/bootstrap_5.3/css/bootstrap.css"
-	rel="stylesheet">
-<link href="static/assets/custom/css/style.css" rel="stylesheet">
+<link href="/static/assets/bootstrap_5.3/css/bootstrap.css" rel="stylesheet">
+<link href="/static/assets/fonts/noto/noto-sans.css" rel="stylesheet">
+<link href="/static/assets/custom/css/theme-tokens.css?v=20261017_4" rel="stylesheet">
+<link href="/static/assets/custom/css/style.css?v=20261017_4" rel="stylesheet">
+	<link href="/static/assets/custom/css/portal.css?v=20261017_7" rel="stylesheet">
 <link rel="icon" href="assets/img/academy_logo_lg.png">
-<link href="static/assets/fontawesome_6.4/css/all.min.css"
-	rel="stylesheet">
+<link href="/static/assets/fontawesome_6.4/css/all.min.css" rel="stylesheet">
 
 <!-- CKEditor CSS -->
-<link th:href="@{/static/assets/ckeditor5-builder-44.3.0/ckeditor5/ckeditor5.css}" href="static/assets/ckeditor5-builder-44.3.0/ckeditor5/ckeditor5.css" rel="stylesheet">
-<link th:href="@{/static/assets/ckeditor5-builder-44.3.0/ckeditor5/ckeditor.css}" href="static/assets/ckeditor5-builder-44.3.0/ckeditor5/ckeditor.css" rel="stylesheet">
-<link th:href="@{/static/assets/ckeditor5-builder-44.3.0/style.css}" href="static/assets/ckeditor5-builder-44.3.0/style.css" rel="stylesheet">
+<link th:href="@{/static/assets/ckeditor5-builder-44.3.0/ckeditor5/ckeditor5.css}" href="/static/assets/ckeditor5-builder-44.3.0/ckeditor5/ckeditor5.css" rel="stylesheet">
+<link th:href="@{/static/assets/ckeditor5-builder-44.3.0/ckeditor5/ckeditor.css}" href="/static/assets/ckeditor5-builder-44.3.0/ckeditor5/ckeditor.css" rel="stylesheet">
+<link th:href="@{/static/assets/ckeditor5-builder-44.3.0/style.css}" href="/static/assets/ckeditor5-builder-44.3.0/style.css" rel="stylesheet">
 
 <style>
 .ck-editor__editable_inline {
     min-height: 300px;
-    font-family: 'Noto Sans', sans-serif !important;
+    font-family: 'Noto Sans' !important;
 }
 .ck-content {
-    font-family: 'Noto Sans', sans-serif !important;
+    font-family: 'Noto Sans' !important;
 }
 .ck-content img,
 .ck-editor__editable img,
@@ -95,12 +96,12 @@
 </style>
 
 <!-- Import JS -->
-<script src="static/assets/jQuery_3.6/jquery.min.js"></script>
-<script src="static/assets/bootstrap_5.3/js/bootstrap.bundle.min.js"></script>
-<script src="static/assets/fontawesome_6.4/js/all.min.js"></script>
+<script src="/static/assets/jQuery_3.6/jquery.min.js"></script>
+<script src="/static/assets/bootstrap_5.3/js/bootstrap.bundle.min.js"></script>
+<script src="/static/assets/fontawesome_6.4/js/all.min.js"></script>
 
 
-<!-- <script src="static/assets/ckeditor_4.22.1/ckeditor/ckeditor.js"></script> -->
+<!-- <script src="/static/assets/ckeditor_4.22.1/ckeditor/ckeditor.js"></script> -->
 
 <script>
 	$(function() {		
@@ -119,7 +120,7 @@
 				Design your Paragraph</h3>
 		</div>
 		<div class="mb-5 container mt-5">
-			<form  method="post">
+			<form onsubmit="return false;" method="post">
 				<!--<input type="hidden" id="csrf_token" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />--> 
 					<input type="hidden" name="jsonString" id="jsonString"> 
 					<input type="hidden" name="jsonString_hi" id="jsonString_hi"> 
@@ -160,7 +161,7 @@
 					<textarea name="content_hi" id="editor_hi" th:utext="${data_hi}"></textarea>
 				</div>
 				<div class="mx-auto col-1 mt-3 mb-3">
-					<button class="btn btn-primary" onclick="printIt()">Save</button>
+					<button type="button" class="btn btn-primary" onclick="printIt(event)">Save</button>
 					<!--<input type="button" onClick="printIt()" value="Save" />-->
 				</div>
 			</form>
@@ -173,7 +174,7 @@
 			}
 		}
 		</script>
-		<script type="module" th:src="@{/static/assets/ckeditor5-builder-44.3.0/main.js}" src="static/assets/ckeditor5-builder-44.3.0/main.js"></script>
+		<script type="module" th:src="@{/static/assets/ckeditor5-builder-44.3.0/main.js}" src="/static/assets/ckeditor5-builder-44.3.0/main.js"></script>
 
 		<script>
 			// CKEditor 5 compatibility layer
@@ -184,42 +185,63 @@
 				if (instanceName === 'editor_hi' && window.editor_hi && typeof window.editor_hi.getData === 'function') {
 					return window.editor_hi.getData();
 				}
-				if (typeof CKEDITOR !== 'undefined' && CKEDITOR.instances && CKEDITOR.instances[instanceName]) {
-					return CKEDITOR.instances[instanceName].getData();
-				}
 				const el = document.getElementById(instanceName);
 				return el ? el.value : '';
 			}
 
 			function setEditorContent(instanceName, data) {
 				if (instanceName === 'editor' && window.editor && typeof window.editor.setData === 'function') {
-					window.editor.setData(data);
+					window.editor.setData(data || '');
 					return;
 				}
 				if (instanceName === 'editor_hi' && window.editor_hi && typeof window.editor_hi.setData === 'function') {
-					window.editor_hi.setData(data);
-					return;
-				}
-				if (typeof CKEDITOR !== 'undefined' && CKEDITOR.instances && CKEDITOR.instances[instanceName]) {
-					CKEDITOR.instances[instanceName].setData(data);
+					window.editor_hi.setData(data || '');
 					return;
 				}
 				const el = document.getElementById(instanceName);
-				if (el) el.value = data;
+				if (el) el.value = (data || '');
 			}
 
-			window.CKEDITOR = window.CKEDITOR || {
+			window.CKEDITOR = {
 				instances: {
 					get editor() {
 						return {
-							getData: () => getEditorContent('editor'),
-							setData: (d) => setEditorContent('editor', d)
+							getData: function() { return getEditorContent('editor'); },
+							setData: function(d) { setEditorContent('editor', d); },
+							insertHtml: function(html) {
+								if (window.editor) {
+									try {
+										const viewFragment = window.editor.data.processor.toView(html);
+										const modelFragment = window.editor.data.toModel(viewFragment);
+										window.editor.model.insertContent(modelFragment);
+									} catch (e) {
+										window.editor.setData(window.editor.getData() + html);
+									}
+								} else {
+									const el = document.getElementById('editor');
+									if (el) el.value += html;
+								}
+							}
 						};
 					},
 					get editor_hi() {
 						return {
-							getData: () => getEditorContent('editor_hi'),
-							setData: (d) => setEditorContent('editor_hi', d)
+							getData: function() { return getEditorContent('editor_hi'); },
+							setData: function(d) { setEditorContent('editor_hi', d); },
+							insertHtml: function(html) {
+								if (window.editor_hi) {
+									try {
+										const viewFragment = window.editor_hi.data.processor.toView(html);
+										const modelFragment = window.editor_hi.data.toModel(viewFragment);
+										window.editor_hi.model.insertContent(modelFragment);
+									} catch (e) {
+										window.editor_hi.setData(window.editor_hi.getData() + html);
+									}
+								} else {
+									const el = document.getElementById('editor_hi');
+									if (el) el.value += html;
+								}
+							}
 						};
 					}
 				}
@@ -227,176 +249,176 @@
 		</script>
 		
 		<script>
-			async function printIt() {
-				event.preventDefault();
-				var msg = CKEDITOR.instances.editor.getData();
-				if (msg == '') {
+			function sanitizeDbimContent(html) {
+				if (!html) return '';
+				// 1. Force Noto Sans on any font-family
+				let cleaned = html.replace(/font-family\s*:\s*[^;"]+/gi, "font-family: 'Noto Sans'");
+				// 2. Map legacy blues/reds/purples to DBIM palette
+				cleaned = cleaned.replace(/#(000066|000099|002060|003399|0f2c59|1a3b5c|2c3e50|334155|990000|993300|833c0b|c00000|c0392b|cf343a|e74c3c)\b/gi, '#162f6a');
+				cleaned = cleaned.replace(/#(365f91|007bff|2980b9|16a085|6212e2)\b/gi, '#214aab');
+				cleaned = cleaned.replace(/#(3498db|0099ff)\b/gi, '#5279d7');
+				cleaned = cleaned.replace(/#(7dabd9|ac8aec)\b/gi, '#a3bbf3');
+				return cleaned;
+			}
+
+			async function printIt(e) {
+				if (e && typeof e.preventDefault === 'function') {
+					e.preventDefault();
+				}
+				var msg = getEditorContent('editor');
+				if (!msg || msg.trim() === '') {
 					alert("Please enter content");
 					return false;
 				}
-				if (document.getElementById("text") == '') {
+				var titleEl = document.getElementById("text");
+				if (!titleEl || !titleEl.value.trim()) {
 					alert("Please enter Title");
+					if (titleEl) titleEl.focus();
 					return false;
 				}
-				debugger;
+				var objectTitle = titleEl.value.trim();
+				msg = sanitizeDbimContent(msg);
 				document.getElementById("jsonString").value = '\"[' + encodeURIComponent(msg) + ']\"';
-				var msg_hi = CKEDITOR.instances['editor_hi'].getData();
-				document.getElementById("jsonString_hi").value = '\"[' + encodeURIComponent(msg_hi) + ']\"';
-				console.log(document.getElementById("jsonString_hi").value);
-				debugger;				
-				
-				var csrfToken = $('meta[name="_csrf"]').attr('content');
-		        var csrfHeader = $('meta[name="_csrf_header"]').attr('content');
-		    
-					var data = {
-						 "object_id":document.getElementById('object_id').value,						
-						 "imgType":"",				 
-						 "jsonString" : document.getElementById('jsonString').value,
-						 "type":document.getElementById('type').value,							 					
-						 "marquee":"",	
-						 "linksString":"",
-						 "newJson":"",						
-						 "list_type":"",			 
-						 "expString":"",
-						 "object_title":document.getElementById('text').value, 					
-						 "object_title_hi":document.getElementById('text_hi').value,
-						 "styles":"",
-						 "classes":"",
-						 "description":"",
-						 "help_text":"",
-						 "alternate_text":"",
-						 "keywords":"",
-						 "jsonString_hi":document.getElementById('jsonString_hi').value,
-						 "meta_hi":""
-					};
+
+				var msg_hi = getEditorContent('editor_hi');
+				if (msg_hi && msg_hi.trim() !== '') {
+					msg_hi = sanitizeDbimContent(msg_hi);
+					document.getElementById("jsonString_hi").value = '\"[' + encodeURIComponent(msg_hi) + ']\"';
+				} else {
+					document.getElementById("jsonString_hi").value = "";
+				}
+
+				var csrfToken = $('meta[name="_csrf"]').attr('content') || '';
+				var csrfHeader = $('meta[name="_csrf_header"]').attr('content') || 'X-CSRF-TOKEN';
+
+				var textHiEl = document.getElementById('text_hi');
+				var titleHi = textHiEl ? textHiEl.value : "";
+			    
+				var data = {
+					"object_id": document.getElementById('object_id').value,						
+					"imgType": "",				 
+					"jsonString": document.getElementById('jsonString').value,
+					"type": document.getElementById('type').value,							 					
+					"marquee": "",	
+					"linksString": "",
+					"newJson": "",						
+					"list_type": "",			 
+					"expString": "",
+					"object_title": objectTitle, 					
+					"object_title_hi": titleHi,
+					"styles": "",
+					"classes": "",
+					"description": "",
+					"help_text": "",
+					"alternate_text": "",
+					"keywords": "",
+					"jsonString_hi": document.getElementById('jsonString_hi').value,
+					"meta_hi": ""
+				};
 								
-					$.ajax({
+				$.ajax({
 					type: "POST",
-					beforeSend : function(xhr) {
-						xhr.setRequestHeader(csrfHeader, csrfToken);
+					beforeSend: function(xhr) {
+						if (csrfHeader && csrfToken) {
+							xhr.setRequestHeader(csrfHeader, csrfToken);
+						}
 					},
-					headers : {
-						'X-CSRF-TOKEN' : csrfToken,
-						'X-XSRF-HEADER' : csrfHeader
+					headers: {
+						'X-CSRF-TOKEN': csrfToken,
+						'X-XSRF-TOKEN': csrfToken,
+						'X-XSRF-HEADER': csrfHeader
 					},
 					url: "/save",								
 					contentType: "application/json",
 					data: JSON.stringify(data),			
 					success: function (response) {				
-						alert(response.success);
-						//return false;		
+						alert(response.success || "Saved successfully");
 					},
 					error: function (xhr, status, error) {
-			            console.error("Error:", error)	            
-			            //return false;	        
+						console.error("Save Error:", error, xhr.responseText);
+						alert("Failed to save: " + (xhr.responseText || error));
 					}
 				});
+				return false;
 			}
 		</script>
 		<script>
-			async	function generateHindi() {
+			async function generateHindi() {
 				const warningMessage = "MYMEMORY WARNING: YOU USED ALL AVAILABLE FREE TRANSLATIONS FOR TODAY";
-				var englishContent = document.getElementById("text").value;
-				if(englishContent === "" || englishContent === null){
+				var titleEl = document.getElementById("text");
+				var englishContent = titleEl ? titleEl.value.trim() : "";
+				if (!englishContent) {
 					alert("Please Enter Title");
-					document.getElementById("text").focus();
+					if (titleEl) titleEl.focus();
 					return false;
 				}
 				document.getElementById('generateHindi').style.display = 'block';
-				var msg = CKEDITOR.instances.editor.getData();
+				if (!window.editor_hi && window.ClassicEditor && window.editorConfig) {
+					const editorHiEl = document.querySelector('#editor_hi');
+					if (editorHiEl) {
+						window.ClassicEditor.create(editorHiEl, window.editorConfig).then(ed => {
+							window.editor_hi = ed;
+							console.log("CKEditor #editor_hi initialized via generateHindi");
+						}).catch(err => console.error("CKEditor #editor_hi init error:", err));
+					}
+				}
+				var msg = getEditorContent('editor');
 				const url = 'https://api.mymemory.translated.net/get';
 				
-				var params = new URLSearchParams({
-					q : englishContent,
-					langpair : 'en|hi'
-				});
-				var response = await fetch(`${url}?${params}`);
-				var data = await	response.json();
-//---------------------04-09-2025---------------------------------------------------------------
-				if (data.responseData.translatedText.startsWith(warningMessage)) {
-				   alert("You’ve reached the free translation limit for today. Try again in 24 hours or upgrade the service.");
-			       return false;
-				}
-//----------------------------------------------------------------------------------------------				
-				document.getElementById("text_hi").value = data.responseData.translatedText;
-				var hindi_meta = {
-					"title" : document.getElementById("text_hi").value
-				};
-				document.getElementById("jsonString").value = '\"['+ encodeURIComponent(msg) + ']\"';
-				var text = "";
-				/*var msg_array = msg.match(/.{1,450}/g);
-				for (var i = 0; i < msg_array.length; i++) {
-					var englishContent = msg_array[i].trim();
-					var params = new URLSearchParams({
-						q : englishContent,
-						langpair : 'en|hi'
-					});
-					var response = await	fetch(`${url}?${params}`);
-					var data = await	response.json();
-					debugger;
-					text +=  data.responseData.translatedText;
-					console.log(document.getElementById("editor_hi").value);
-				}
-			CKEDITOR.instances['editor_hi'].setData(text); */
-			
-			var msg_array = msg.match(/.{1,450}/g) || [];
-			for (var i = 0; i < msg_array.length; i++) {
-				var englishContent = msg_array[i].trim();
-				if (!englishContent) continue; // skip empty
-			
 				var params = new URLSearchParams({
 					q: englishContent,
 					langpair: 'en|hi'
 				});
-			
 				try {
 					var response = await fetch(`${url}?${params}`);
 					var data = await response.json();
-			
 					if (data.responseData && data.responseData.translatedText) {
-						// Append only if translation exists
-						text += data.responseData.translatedText;
-						
-//--------------------------------------04-09-2025-------------------------------------------					
-					// Split text into words
-					    let words = text.split(/\s+/);					
-					    // Check if the first word is literally "undefined"
-					    if (words[0] === "undefined") {
-					        words.shift(); // Remove the first word
-					    }					
-					    // Join back to a string
-					    text = words.join(" "); 
-					    
-					    
-					    // Check if it's a rate limit warning
-					    if (data.responseData.translatedText.startsWith(warningMessage)) {
-					        // Show alert using CKEditor notification (if you're using CKEditor 5)					       
-					       /* if (editor.plugins.has('Notification')) {
-								alert("2===")
-					            editor.execute('undo'); // Optional: undo the translation
-					            editor.plugins.get('Notification').showWarning(
-					                "You’ve reached the free translation limit for today. Try again in 24 hours or upgrade the service.",
-					                { title: 'Translation Limit Reached', namespace: 'translation' }
-					            );
-					        } else {
-					            // Fallback: browser alert
-					            alert("You’ve reached the free translation limit for today. Try again in 24 hours or upgrade the service.");
-					            return false;
-					        }*/
-					        alert("You’ve reached the free translation limit for today. Try again in 24 hours or upgrade the service.");
-					        return false;
-					    } 
-					    /*else {
-					        // Append translated text as usual
-					        CKEDITOR.instances['editor_hi'].setData(text);
-					    }*/
-//---------------------------------------------------------------------------						
+						if (data.responseData.translatedText.startsWith(warningMessage)) {
+							alert("You’ve reached the free translation limit for today. Try again in 24 hours or upgrade the service.");
+							return false;
+						}
+						var textHiEl = document.getElementById("text_hi");
+						if (textHiEl) {
+							textHiEl.value = data.responseData.translatedText;
+						}
 					}
-				} catch (err) {
-					console.error(`Translation failed at segment ${i}:`, err);
+				} catch(e) {
+					console.error("Title translation failed:", e);
 				}
-			}
-			CKEDITOR.instances['editor_hi'].setData(text);
+				
+				document.getElementById("jsonString").value = '\"[' + encodeURIComponent(msg) + ']\"';
+				var text = "";
+				var msg_array = msg.match(/.{1,450}/g) || [];
+				for (var i = 0; i < msg_array.length; i++) {
+					var englishSeg = msg_array[i].trim();
+					if (!englishSeg) continue;
+				
+					var paramsSeg = new URLSearchParams({
+						q: englishSeg,
+						langpair: 'en|hi'
+					});
+				
+					try {
+						var res = await fetch(`${url}?${paramsSeg}`);
+						var resData = await res.json();
+				
+						if (resData.responseData && resData.responseData.translatedText) {
+							if (resData.responseData.translatedText.startsWith(warningMessage)) {
+								alert("You’ve reached the free translation limit for today. Try again in 24 hours or upgrade the service.");
+								break;
+							}
+							text += resData.responseData.translatedText;
+							let words = text.split(/\s+/);
+							if (words[0] === "undefined") {
+								words.shift();
+							}
+							text = words.join(" ");
+						}
+					} catch (err) {
+						console.error(`Translation failed at segment ${i}:`, err);
+					}
+				}
+				setEditorContent('editor_hi', text);
 			}
 		</script>
 

@@ -6,19 +6,21 @@
 <meta name="_csrf_header" th:content="${_csrf.headerName}" />
 <title>List Designer - SVPNPA</title>
 <!-- Import CSS -->
-<link href="static/assets/bootstrap_5.3/css/bootstrap.css"
+<link href="/static/assets/fonts/noto/noto-sans.css" rel="stylesheet">
+<link href="/static/assets/bootstrap_5.3/css/bootstrap.css"
 	rel="stylesheet">
-<link href="static/assets/custom/css/style.css" rel="stylesheet">
-<link href="static/assets/custom/css/portal.css" rel="stylesheet">
-<link rel="icon" href="static/assets/img/academy_logo_lg.png">
-<link href="static/assets/fontawesome_6.4/css/all.min.css"
+<link href="/static/assets/custom/css/theme-tokens.css?v=20261017_4" rel="stylesheet">
+	<link href="/static/assets/custom/css/portal.css?v=20261017_7" rel="stylesheet">
+<link href="/static/assets/custom/css/style.css?v=20261017_4" rel="stylesheet">
+<link rel="icon" href="/static/assets/img/academy_logo_lg.png">
+<link href="/static/assets/fontawesome_6.4/css/all.min.css"
 	rel="stylesheet">
 
 <!-- Import JS -->
-<script src="static/assets/jQuery_3.6/jquery.min.js"></script>
-<script src="static/assets/bootstrap_5.3/js/bootstrap.bundle.min.js"></script>
-<script src="static/assets/fontawesome_6.4/js/all.min.js"></script>
-<script src="static/assets/Sortable.min.js"></script>
+<script src="/static/assets/jQuery_3.6/jquery.min.js"></script>
+<script src="/static/assets/bootstrap_5.3/js/bootstrap.bundle.min.js"></script>
+<script src="/static/assets/fontawesome_6.4/js/all.min.js"></script>
+<script src="/static/assets/Sortable.min.js"></script>
 <style>
 div:hover .deleteStyle {
 	opacity: 1;
@@ -100,20 +102,37 @@ div:hover .deleteStyle {
 				var myTableInputs_hi = myListHindi ? myListHindi.getElementsByClassName("item_hi") : [];
 				for (var i = 0; i < myTableInputs.length; i++) {
 					var textEn = myTableInputs[i].value ? myTableInputs[i].value.trim() : '';
-					if (textEn && myTableInputs_hi[i]) {
-						var hasNew = /(?:\[new\]|<span[^>]*modern-list-badge-new|<img[^>]*3640b7b6868946348904a3be1d3d8cd4)/i.test(textEn);
-						var cleanText = textEn
-							.replace(/<img[^>]*3640b7b6868946348904a3be1d3d8cd4[^>]*>/gi, '')
-							.replace(/\[new\]/gi, '')
-							.replace(/<span[^>]*modern-list-badge-new[^>]*>.*?<\/span>/gi, '')
-							.trim();
-						var translated = await translateText(cleanText);
-						if (hasNew) {
-							translated += ' [NEW]';
+					if (textEn) {
+						var enRow = $(myTableInputs[i]).closest('.list_items');
+						var rowId = enRow.attr('data-row-id');
+						var hiInput = null;
+						if (rowId && myListHindi) {
+							var hiRow = myListHindi.querySelector('.list_items[data-row-id="' + rowId + '"]');
+							if (hiRow) {
+								hiInput = hiRow.querySelector('.item_hi');
+							}
 						}
-						myTableInputs_hi[i].value = translated;
+						if (!hiInput && myTableInputs_hi[i]) {
+							hiInput = myTableInputs_hi[i];
+						}
+						if (hiInput) {
+							var hasNew = /(?:\[new\]|<span[^>]*modern-list-badge-new|<img[^>]*3640b7b6868946348904a3be1d3d8cd4)/i.test(textEn);
+							var cleanText = textEn
+								.replace(/<img[^>]*3640b7b6868946348904a3be1d3d8cd4[^>]*>/gi, '')
+								.replace(/\[new\]/gi, '')
+								.replace(/<span[^>]*modern-list-badge-new[^>]*>.*?<\/span>/gi, '')
+								.trim();
+							var translated = await translateText(cleanText);
+							if (hasNew) {
+								translated += ' [NEW]';
+							}
+							hiInput.value = translated;
+						}
 					}
 				}
+				$('#togglehindiCard').prop('checked', true);
+				$('#hindiCard_2').show();
+				$('.item_hi').show();
 				updateLivePreview();
 				syncNewBadgeButtonStates();
 				alert('Translation completed!');
@@ -129,11 +148,16 @@ div:hover .deleteStyle {
 			var val = $(inputEl).val();
 			var isHindi = $row.closest('#myList_Hindi').length > 0;
 			var targetList = isHindi ? '#myList' : '#myList_Hindi';
+			var $targetRow = null;
 			if (rowId) {
-				$(targetList + ' .list_items[data-row-id="' + rowId + '"]').find('.' + fieldType).val(val);
-			} else {
+				$targetRow = $(targetList + ' .list_items[data-row-id="' + rowId + '"]');
+			}
+			if (!$targetRow || !$targetRow.length) {
 				var index = $row.index();
-				$(targetList + ' .list_items').eq(index).find('.' + fieldType).val(val);
+				$targetRow = $(targetList + ' .list_items').eq(index);
+			}
+			if ($targetRow && $targetRow.length) {
+				$targetRow.find('.' + fieldType).val(val);
 			}
 		}
 
@@ -219,26 +243,76 @@ div:hover .deleteStyle {
 				columnValue = columnValue.replace(/\s+/g, ' ').trim();
 				rowData[i] = encodeURIComponent(columnValue);
 
-				// Hindi item: use Hindi input if filled, otherwise fallback to English text
-				var columnValue_hi = (rows_hi[i] && rows_hi[i].value) ? rows_hi[i].value.trim() : '';
-				if (!columnValue_hi) {
-					columnValue_hi = columnValue;
+				// Find paired Hindi input by data-row-id if available
+				var enRowEl = $(rows[i]).closest('.list_items');
+				var rowId = enRowEl.attr('data-row-id');
+				var hiInput = null;
+				if (rowId && list_div_hi) {
+					var hiRowEl = list_div_hi.querySelector('.list_items[data-row-id="' + rowId + '"]');
+					if (hiRowEl) {
+						hiInput = hiRowEl.querySelector('.item_hi');
+					}
+				}
+				if (!hiInput && rows_hi[i]) {
+					hiInput = rows_hi[i];
+				}
+				// Hindi item: use Hindi input if filled with text; if empty or only [NEW] badge, fallback to English text
+				var columnValue_hi = (hiInput && hiInput.value) ? hiInput.value.trim() : '';
+				var cleanHi = columnValue_hi
+					.replace(/<img[^>]*3640b7b6868946348904a3be1d3d8cd4[^>]*>/gi, '')
+					.replace(/<span[^>]*modern-list-badge-new[^>]*>.*?<\/span>/gi, '')
+					.replace(/\[new\]/gi, '')
+					.trim();
+				if (!cleanHi) {
+					var cleanEn = columnValue
+						.replace(/<img[^>]*3640b7b6868946348904a3be1d3d8cd4[^>]*>/gi, '')
+						.replace(/<span[^>]*modern-list-badge-new[^>]*>.*?<\/span>/gi, '')
+						.replace(/\[new\]/gi, '')
+						.trim();
+					var hasBadge = /(?:\[new\]|<span[^>]*modern-list-badge-new|<img[^>]*3640b7b6868946348904a3be1d3d8cd4)/i.test(columnValue) || /\[new\]/i.test(columnValue_hi);
+					columnValue_hi = cleanEn + (hasBadge ? ' [NEW]' : '');
+				} else {
+					var hasBadgeHi = /(?:\[new\]|<span[^>]*modern-list-badge-new|<img[^>]*3640b7b6868946348904a3be1d3d8cd4)/i.test(columnValue_hi) || /(?:\[new\]|<span[^>]*modern-list-badge-new|<img[^>]*3640b7b6868946348904a3be1d3d8cd4)/i.test(columnValue);
+					columnValue_hi = cleanHi + (hasBadgeHi ? ' [NEW]' : '');
 				}
 				if ((columnValue_hi.match(/"/g) || []).length % 2 !== 0) {
 					columnValue_hi = columnValue_hi.replace(/"/g, '');
 				}
-				columnValue_hi = columnValue_hi.replace(/<img[^>]*3640b7b6868946348904a3be1d3d8cd4[^>]*>/gi, ' [NEW]');
-				columnValue_hi = columnValue_hi.replace(/<span[^>]*modern-list-badge-new[^>]*>.*?<\/span>/gi, ' [NEW]');
 				columnValue_hi = columnValue_hi.replace(/\s+/g, ' ').trim();
 				rowData_hi[i] = encodeURIComponent(columnValue_hi);
+				// Links & Expirations (check English row and fallback to paired Hindi row if English is '#' or empty)
+				var hiRowEl = null;
+				if (rowId && list_div_hi) {
+					hiRowEl = $(list_div_hi).find('.list_items[data-row-id="' + rowId + '"]');
+				}
+				if ((!hiRowEl || !hiRowEl.length) && list_div_hi) {
+					hiRowEl = $(list_div_hi).find('.list_items').eq(i);
+				}
 
-				// Links (one per item, taken from English list)
-				var linkVal = (linkRows[i] && linkRows[i].value) ? linkRows[i].value.trim() : '';
+				var enLinkInput = enRowEl.find('.link')[0] || linkRows[i];
+				var hiLinkInput = (hiRowEl && hiRowEl.length) ? hiRowEl.find('.link')[0] : null;
+
+				var linkVal = (enLinkInput && enLinkInput.value) ? enLinkInput.value.trim() : '';
+				if (!linkVal || linkVal === '#') {
+					var hiLinkVal = (hiLinkInput && hiLinkInput.value) ? hiLinkInput.value.trim() : '';
+					if (hiLinkVal && hiLinkVal !== '#') {
+						linkVal = hiLinkVal;
+						if (enLinkInput) enLinkInput.value = hiLinkVal;
+					}
+				}
 				if (!linkVal) linkVal = '#';
 				rowData_links[i] = encodeURIComponent(linkVal);
 
-				// Expirations (one per item, taken from English list)
-				var expVal = (expRows[i] && expRows[i].value) ? expRows[i].value.trim() : '';
+				var enExpInput = enRowEl.find('.exp')[0] || expRows[i];
+				var hiExpInput = (hiRowEl && hiRowEl.length) ? hiRowEl.find('.exp')[0] : null;
+				var expVal = (enExpInput && enExpInput.value) ? enExpInput.value.trim() : '';
+				if (!expVal) {
+					var hiExpVal = (hiExpInput && hiExpInput.value) ? hiExpInput.value.trim() : '';
+					if (hiExpVal) {
+						expVal = hiExpVal;
+						if (enExpInput) enExpInput.value = hiExpVal;
+					}
+				}
 				rowData_exp[i] = encodeURIComponent(expVal);
 			}
 
@@ -401,7 +475,7 @@ div:hover .deleteStyle {
 		                <div class="col">
 		                    <div class="input-group">
 		                        <input type="text" placeholder="Paste Link here" class="form-control link" required oninput="syncLinkExp(this, 'link'); updateLivePreview();">
-		                        <a onClick="hyperlinksPopupMethod(this);" data-bs-toggle="modal" data-bs-target="#hyperLinksPopup" class="btn btn-primary">Insert HyperLink</a>
+		                        <a onClick="hyperlinksPopupMethod(this, event);" class="btn btn-primary">Insert HyperLink</a>
 		                    </div>
 		                </div>
 		                <div class="col">
@@ -427,7 +501,7 @@ div:hover .deleteStyle {
 		                <div class="col">
 		                    <div class="input-group">
 		                        <input type="text" placeholder="Paste Link here" class="form-control link" required oninput="syncLinkExp(this, 'link'); updateLivePreview();">
-		                        <a onClick="hyperlinksPopupMethod(this);" data-bs-toggle="modal" data-bs-target="#hyperLinksPopup" class="btn btn-primary">Insert HyperLink</a>
+		                        <a onClick="hyperlinksPopupMethod(this, event);" class="btn btn-primary">Insert HyperLink</a>
 		                    </div>
 		                </div>
 		                <div class="col">
@@ -758,8 +832,7 @@ div:hover .deleteStyle {
 														<input type="text" th:value="${link_items != null && rowStat.index < link_items.length ? link_items[rowStat.index] : '#'}"
 															name="value" placeholder="Paste Link here"
 															class="link form-control" required oninput="syncLinkExp(this, 'link'); updateLivePreview();"> <a
-															onclick="hyperlinksPopupMethod(this);"
-															data-bs-toggle="modal" data-bs-target="#hyperLinksPopup"
+															onclick="hyperlinksPopupMethod(this, event);"
 															class="btn btn-primary">Insert HyperLink</a>
 													</div>
 												</div>
@@ -868,8 +941,7 @@ div:hover .deleteStyle {
 													<input type="text" th:value="${link_items != null && rowStat.index < link_items.length ? link_items[rowStat.index] : '#'}"
 														name="value" placeholder="Paste Link here"
 														class="link form-control" oninput="syncLinkExp(this, 'link'); updateLivePreview();"> <a
-														onclick="hyperlinksPopupMethod(this);"
-														data-bs-toggle="modal" data-bs-target="#hyperLinksPopup"
+														onclick="hyperlinksPopupMethod(this, event);"
 														class="btn btn-primary">Insert HyperLink</a>
 												</div>
 											</div>
@@ -1019,7 +1091,7 @@ div:hover .deleteStyle {
 					<div class="col">
 						<div class="input-group">
 							<input type="text" placeholder="Paste Link here" class="form-control link" required oninput="syncLinkExp(this, 'link'); updateLivePreview();">
-							<a onClick="hyperlinksPopupMethod(this);" data-bs-toggle="modal" data-bs-target="#hyperLinksPopup" class="btn btn-primary">Insert HyperLink</a>
+							<a onClick="hyperlinksPopupMethod(this, event);" class="btn btn-primary">Insert HyperLink</a>
 						</div>
 					</div>
 					<div class="col">
@@ -1046,7 +1118,7 @@ div:hover .deleteStyle {
 					<div class="col">
 						<div class="input-group">
 							<input type="text" placeholder="Paste Link here" class="form-control link" oninput="syncLinkExp(this, 'link'); updateLivePreview();">
-							<a onClick="hyperlinksPopupMethod(this);" data-bs-toggle="modal" data-bs-target="#hyperLinksPopup" class="btn btn-primary">Insert HyperLink</a>
+							<a onClick="hyperlinksPopupMethod(this, event);" class="btn btn-primary">Insert HyperLink</a>
 						</div>
 					</div>
 					<div class="col">
@@ -1222,18 +1294,43 @@ div:hover .deleteStyle {
 		}
 
 		function toggleItemNewBadge(btn) {
-			var input = $(btn).closest('.input-group').find('input.item, input.item_hi');
+			var row = $(btn).closest('.list_items');
+			var rowId = row.attr('data-row-id');
+			var input = row.find('input.item, input.item_hi');
 			if (!input.length) return;
 			var val = input.val().trim();
 			var hasNew = /(?:\[new\]|<span[^>]*modern-list-badge-new[^>]*>|<img[^>]*3640b7b6868946348904a3be1d3d8cd4)/i.test(val);
-			if (hasNew) {
-				val = val.replace(/\s*(?:\[new\]|<span[^>]*modern-list-badge-new[^>]*>.*?<\/span>|<img[^>]*3640b7b6868946348904a3be1d3d8cd4[^>]*>)\s*/gi, ' ').trim();
-				$(btn).removeClass('active bg-warning-subtle');
+			var willHaveNew = !hasNew;
+
+			if (willHaveNew) {
+				val = (val.replace(/\s*\[new\]/gi, '').trim() + ' [NEW]').trim();
 			} else {
-				val = (val + ' [NEW]').trim();
-				$(btn).addClass('active bg-warning-subtle');
+				val = val.replace(/\s*(?:\[new\]|<span[^>]*modern-list-badge-new[^>]*>.*?<\/span>|<img[^>]*3640b7b6868946348904a3be1d3d8cd4[^>]*>)\s*/gi, ' ').trim();
 			}
 			input.val(val);
+
+			// Synchronize New badge state to paired counterpart row (English <-> Hindi)
+			if (rowId) {
+				var isEn = row.closest('#myList').length > 0;
+				var counterpartContainer = isEn ? $('#myList_Hindi') : $('#myList');
+				var counterpartRow = counterpartContainer.find('.list_items[data-row-id="' + rowId + '"]');
+				if (counterpartRow.length) {
+					var counterpartInput = counterpartRow.find('input.item, input.item_hi');
+					if (counterpartInput.length) {
+						var cVal = counterpartInput.val().trim();
+						if (willHaveNew) {
+							if (cVal) {
+								cVal = (cVal.replace(/\s*\[new\]/gi, '').trim() + ' [NEW]').trim();
+							}
+						} else {
+							cVal = cVal.replace(/\s*(?:\[new\]|<span[^>]*modern-list-badge-new[^>]*>.*?<\/span>|<img[^>]*3640b7b6868946348904a3be1d3d8cd4[^>]*>)\s*/gi, ' ').trim();
+						}
+						counterpartInput.val(cVal);
+					}
+				}
+			}
+
+			syncNewBadgeButtonStates();
 			updateLivePreview();
 		}
 
@@ -1245,9 +1342,11 @@ div:hover .deleteStyle {
 					var val = input.val() || '';
 					var hasNew = /(?:\[new\]|<span[^>]*modern-list-badge-new|<img[^>]*3640b7b6868946348904a3be1d3d8cd4)/i.test(val);
 					if (hasNew) {
-						btn.addClass('active bg-warning-subtle');
+						btn.addClass('active btn-warning text-dark fw-bold').removeClass('btn-outline-warning');
+						btn.html('<i class="fas fa-check me-1" aria-hidden="true"></i><span class="badge rounded-pill bg-dark text-warning">New</span>');
 					} else {
-						btn.removeClass('active bg-warning-subtle');
+						btn.removeClass('active btn-warning text-dark fw-bold').addClass('btn-outline-warning');
+						btn.html('<span class="badge rounded-pill text-warning border border-warning">New</span>');
 					}
 				}
 			});
@@ -1483,32 +1582,48 @@ div:hover .deleteStyle {
 			modal.show();
 		}
 
-		function hyperlinksPopupMethod(el) {
-			event.preventDefault();
+		function hyperlinksPopupMethod(el, ev) {
+			if (ev) {
+				if (typeof ev.preventDefault === 'function') ev.preventDefault();
+				if (typeof ev.stopPropagation === 'function') ev.stopPropagation();
+			}
 			selectedButton = el;
-			activeLinkInputTarget = $(el).closest('.input-group').find('.link')[0] || el.previousElementSibling;
+			var $group = $(el).closest('.input-group');
+			activeLinkInputTarget = $group.find('input.link')[0] || el.previousElementSibling || $(el).closest('.list_items').find('input.link')[0];
 			getPages();
 			getForms();
 			getDocs();
+			var modalEl = document.getElementById('hyperLinksPopup');
+			if (modalEl) {
+				var modal = bootstrap.Modal.getOrCreateInstance(modalEl);
+				modal.show();
+			}
 		}
 
 		function itemSelected(link) {
 			if (activeLinkInputTarget) {
 				activeLinkInputTarget.value = link;
+				$(activeLinkInputTarget).trigger('input');
 				if (activeLinkInputTarget.id === 'view_more_url_input') {
 					updateLivePreview();
 				} else {
 					syncLinkExp(activeLinkInputTarget, 'link');
 					updateLivePreview();
 				}
-			} else if (selectedButton && selectedButton.previousElementSibling) {
-				selectedButton.previousElementSibling.value = link;
-				syncLinkExp(selectedButton.previousElementSibling, 'link');
-				updateLivePreview();
+			} else if (selectedButton) {
+				var targetInput = $(selectedButton).closest('.input-group').find('input.link')[0] || selectedButton.previousElementSibling;
+				if (targetInput) {
+					targetInput.value = link;
+					$(targetInput).trigger('input');
+					syncLinkExp(targetInput, 'link');
+					updateLivePreview();
+				}
 			}
 			var modalEl = document.getElementById('hyperLinksPopup');
-			var modal = bootstrap.Modal.getInstance(modalEl);
-			if (modal) modal.hide();
+			if (modalEl) {
+				var modal = bootstrap.Modal.getOrCreateInstance(modalEl);
+				modal.hide();
+			}
 		}
 		function getPages() {
 		var csrfToken = $('meta[name="_csrf"]').attr('content');

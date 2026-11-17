@@ -336,7 +336,7 @@
 }
 
 .homebanner .owl-carousel .owl-dots button span {
-    background: var(--sttl-theme-lblue, #d2dfff);
+    background: var(--sttl-theme-lblue, #a3bbf3);
     margin: 5px 4px;
     display: flex;
     width: 10px;
@@ -819,7 +819,7 @@ div[id^="carouselExample"] .carousel-indicators,
     left: auto !important;
     bottom: 18px !important;
     margin: 0 !important;
-    background: var(--sttl-theme-lblue, #d2dfff) !important;
+    background: var(--sttl-theme-lblue, #a3bbf3) !important;
     border-radius: 8px !important;
     padding: 4px 8px !important;
     display: flex !important;

@@ -209,7 +209,23 @@ nav.main {
 nav.main .wrap {
 	display: flex;
 	align-items: center;
-	justify-content: space-between
+	justify-content: space-between;
+	width: 100%;
+	max-width: 1440px;
+	margin: 0 auto;
+	box-sizing: border-box;
+}
+
+.nav-auth-item:empty {
+	display: none;
+	margin: 0;
+	padding: 0;
+	width: 0;
+}
+
+.nav-auth-item {
+	flex-shrink: 0;
+	margin-left: 12px;
 }
 
 .loginBtn {
@@ -234,21 +250,53 @@ nav.main .wrap {
 	margin: 0;
 	padding: 0;
 	display: flex;
-	flex-wrap: wrap
+	flex-wrap: nowrap;
+	align-items: stretch;
+	justify-content: space-between;
+	flex: 1 1 auto;
+	width: 100%;
 }
 
 .menu>li {
-	position: relative
+	position: relative;
+	flex: 1 1 auto;
+	display: flex;
+	align-items: stretch;
+	justify-content: center;
+	text-align: center;
 }
 
 .menu>li>a {
-	display: block;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	text-align: center;
+	width: 100%;
 	padding: 13px 16px;
 	color: #fff;
 	font-weight: 500;
-	font-size: 15px
+	font-size: 15px;
+	white-space: nowrap;
+	box-sizing: border-box;
 }
 
+.menu>li:nth-last-child(-n+2)>.dropdown {
+	left: auto;
+	right: 0;
+}
+
+.menu .dropdown li {
+	flex: none;
+	width: 100%;
+	text-align: left;
+}
+
+.menu .dropdown a {
+	display: block;
+	text-align: left;
+	justify-content: flex-start;
+	width: 100%;
+}
 .menu>li:hover>a, .menu>li>a.active {
 	background: rgba(255, 255, 255, .16)
 }

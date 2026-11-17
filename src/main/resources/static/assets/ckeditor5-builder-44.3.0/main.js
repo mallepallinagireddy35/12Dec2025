@@ -23,7 +23,6 @@ import {
 	FontColor,
 	FontFamily,
 	FontSize,
-	FullPage,
 	GeneralHtmlSupport,
 	Heading,
 	Highlight,
@@ -47,12 +46,10 @@ import {
 	LinkImage,
 	List,
 	ListProperties,
-	Markdown,
 	MediaEmbed,
 	Mention,
 	PageBreak,
 	Paragraph,
-	PasteFromMarkdownExperimental,
 	PasteFromOffice,
 	RemoveFormat,
 	ShowBlocks,
@@ -77,7 +74,6 @@ import {
 	TableToolbar,
 	TextPartLanguage,
 	TextTransformation,
-	Title,
 	TodoList,
 	Underline,
 	WordCount
@@ -155,7 +151,6 @@ const editorConfig = {
 		FontColor,
 		FontFamily,
 		FontSize,
-		FullPage,
 		GeneralHtmlSupport,
 		Heading,
 		Highlight,
@@ -179,12 +174,10 @@ const editorConfig = {
 		LinkImage,
 		List,
 		ListProperties,
-		Markdown,
 		MediaEmbed,
 		Mention,
 		PageBreak,
 		Paragraph,
-		PasteFromMarkdownExperimental,
 		PasteFromOffice,
 		RemoveFormat,
 		ShowBlocks,
@@ -209,7 +202,6 @@ const editorConfig = {
 		TableToolbar,
 		TextPartLanguage,
 		TextTransformation,
-		Title,
 		TodoList,
 		Underline,
 		WordCount
@@ -235,7 +227,36 @@ const editorConfig = {
 	removePlugins: ['Title'],
 	placeholder:'',
 	fontFamily: {
+		options: [
+			'default',
+			'Noto Sans, sans-serif',
+			'Arial, Helvetica, sans-serif',
+			'Georgia, serif',
+			'Times New Roman, serif'
+		],
 		supportAllValues: true
+	},
+	fontColor: {
+		colors: [
+			{ color: '#162f6a', label: 'Deep Navy (DBIM Key)' },
+			{ color: '#214aab', label: 'Royal Blue (DBIM Accent)' },
+			{ color: '#5279d7', label: 'Brand Blue (DBIM Secondary)' },
+			{ color: '#a3bbf3', label: 'Light Blue (DBIM Tint)' },
+			{ color: '#150202', label: 'Earthy Brown (DBIM Text)' },
+			{ color: '#ffffff', label: 'White' }
+		],
+		columns: 3
+	},
+	fontBackgroundColor: {
+		colors: [
+			{ color: '#162f6a', label: 'Deep Navy' },
+			{ color: '#214aab', label: 'Royal Blue' },
+			{ color: '#5279d7', label: 'Brand Blue' },
+			{ color: '#a3bbf3', label: 'Light Blue Tint' },
+			{ color: '#f8f9fa', label: 'Light Grey' },
+			{ color: '#ffffff', label: 'White' }
+		],
+		columns: 3
 	},
 	fontSize: {
 		options: [10, 12, 14, 'default', 18, 20, 22],
@@ -445,14 +466,61 @@ const editorConfig = {
 		]
 	},
 	table: {
-	    contentToolbar: ['tableColumn', 'tableRow', 'mergeTableCells', 'tableProperties', 'tableCellProperties']
+	    contentToolbar: ['tableColumn', 'tableRow', 'mergeTableCells', 'tableProperties', 'tableCellProperties'],
+	    tableProperties: {
+	        borderColors: [
+	            { color: '#162f6a', label: 'DBIM Key Blue' },
+	            { color: '#214aab', label: 'DBIM Royal Blue' },
+	            { color: '#5279d7', label: 'DBIM Accent Blue' },
+	            { color: '#a3bbf3', label: 'DBIM Light Blue' },
+	            { color: '#c6c6c6', label: 'Grey Border' }
+	        ],
+	        backgroundColors: [
+	            { color: '#162f6a', label: 'DBIM Key Blue' },
+	            { color: '#214aab', label: 'DBIM Royal Blue' },
+	            { color: '#5279d7', label: 'DBIM Accent Blue' },
+	            { color: '#a3bbf3', label: 'DBIM Light Blue' },
+	            { color: '#f8f9fa', label: 'Light Grey' },
+	            { color: '#ffffff', label: 'White' }
+	        ]
+	    },
+	    tableCellProperties: {
+	        borderColors: [
+	            { color: '#162f6a', label: 'DBIM Key Blue' },
+	            { color: '#214aab', label: 'DBIM Royal Blue' },
+	            { color: '#5279d7', label: 'DBIM Accent Blue' },
+	            { color: '#a3bbf3', label: 'DBIM Light Blue' },
+	            { color: '#ebeaea', label: 'Linen' },
+	            { color: '#c6c6c6', label: 'Grey Border' }
+	        ],
+	        backgroundColors: [
+	            { color: '#162f6a', label: 'DBIM Key Blue' },
+	            { color: '#214aab', label: 'DBIM Royal Blue' },
+	            { color: '#5279d7', label: 'DBIM Accent Blue' },
+	            { color: '#a3bbf3', label: 'DBIM Light Blue' },
+	            { color: '#f8f9fa', label: 'Light Grey' },
+	            { color: '#ffffff', label: 'White' }
+	        ]
+	    }
 	},
 };
 
+window.ClassicEditor = ClassicEditor;
+window.editorConfig = editorConfig;
+
 const editorEl = document.querySelector('#editor');
 if (editorEl) {
-	ClassicEditor.create(editorEl, editorConfig).then(editor => {
+	const initialData = editorEl.value || editorEl.innerHTML || '';
+	const cfg = Object.assign({}, editorConfig);
+	if (initialData && initialData.trim() !== '') {
+		cfg.initialData = initialData;
+	}
+	ClassicEditor.create(editorEl, cfg).then(editor => {
 		window.editor = editor;
+		if (initialData && initialData.trim() !== '' && (!editor.getData() || editor.getData().trim() === '')) {
+			editor.setData(initialData);
+		}
+		console.log("CKEditor #editor initialized successfully, data length: " + editor.getData().length);
 	}).catch(err => {
 		console.error("CKEditor #editor initialization error:", err);
 	});
@@ -460,9 +528,20 @@ if (editorEl) {
 
 const editorHiEl = document.querySelector('#editor_hi');
 if (editorHiEl) {
-	ClassicEditor.create(editorHiEl, editorConfig).then(editor => {
+	const initialDataHi = editorHiEl.value || editorHiEl.innerHTML || '';
+	const cfgHi = Object.assign({}, editorConfig);
+	if (initialDataHi && initialDataHi.trim() !== '') {
+		cfgHi.initialData = initialDataHi;
+	}
+	ClassicEditor.create(editorHiEl, cfgHi).then(editor => {
 		window.editor_hi = editor;
+		if (initialDataHi && initialDataHi.trim() !== '' && (!editor.getData() || editor.getData().trim() === '')) {
+			editor.setData(initialDataHi);
+		}
+		console.log("CKEditor #editor_hi initialized successfully, data length: " + editor.getData().length);
 	}).catch(err => {
 		console.error("CKEditor #editor_hi initialization error:", err);
 	});
 }
+
+

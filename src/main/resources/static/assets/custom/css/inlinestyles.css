@@ -14,7 +14,7 @@ optgroup,
 p, h1, h2, h3, h4, h5, h6,
 span, a, div, table, th, td, li, ul, ol,
 form, label, legend, caption {
-	font-family: 'Noto Sans', sans-serif !important;
+	font-family: 'Noto Sans' !important;
 }
 
 /* Explicitly restore Font Awesome and Bootstrap Icons */
@@ -325,7 +325,7 @@ to {
 	left: auto !important;
 	bottom: 18px !important;
 	margin: 0 !important;
-	background: var(--sttl-theme-lblue, #d2dfff) !important;
+	background: var(--sttl-theme-lblue, #a3bbf3) !important;
 	border-radius: 8px !important;
 	padding: 4px 8px !important;
 	display: flex !important;
@@ -440,7 +440,7 @@ to {
 .col-9:not(#header *) img,
 .fadein [class*="col-"] img {
 	max-width: 100% !important;
-	height: auto !important;
+	height: auto;
 	object-fit: contain;
 }
 

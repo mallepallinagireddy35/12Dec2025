@@ -1,0 +1,472 @@
+Digital Brand Identity Manual 
+ 15
+ 
+ 
+Figure 11: Icon on an image – Do’s and Don'ts 
+3.8. Best Practices & Recommendations 
+i. Tooltip or hover-over text should be included for icons to provide 
+additional context, as illustrated in Figure 12. Tooltip helps users 
+understand the purpose of an icon if its meaning is not clear. 
+ 
+ 
+ 
+Figure 12: Tooltip in exemplar website 
+ii. Icon with text label: For significant actions or functions, both the 
+icon and its text label should be used, as illustrated in Figure 13. 
+This dual approach ensures clarity and accessibility for a wider 
+range of users. 
+Digital Brand Identity Manual 
+ 16
+Recognizable  Ambiguous  
+ 
+Figure 13: Icon with text label should be used for significant actions or functions 
+iii. Use icons sparingly: Icons should be used judiciously to highlight 
+critical actions or essential information. Overuse of icons can clutter 
+the interface and confuse users. 
+iv. Choose recognizable icons: Selected icons should be universally 
+recognized and intuitive. Ambiguous icons that may cause 
+confusion should be avoided, as illustrated in Figure 14.  
+                                    
+   
+Figure 14: Comparison between recognizable and ambiguous icon for document 
+ 
+ 
+ Digital Brand Identity Manual  
+17 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+TYPOGRAPHY
+ Digital Brand Identity Manual  
+18 
+ 
+  
+ 
+ 
+Digital Brand Identity Manual 
+ 19
+4. Typography 
+4.1. Types and Styles 
+Noto Sans must be selected as the main typeface for the digital 
+presence of the Government of India because it is an inclusive typeface 
+that excels in multilingual support, consistency, web-friendliness, and 
+versatility. It ensures readability and has clear & well-crafted 
+letterforms, along with balanced spacing contributing to a comfortable 
+reading experience.  
+4.1.1. Application/Usage  
+i. Alignment: Body text must be left-aligned. The Table must have 
+left-aligned text, right-aligned numbers, and center-aligned column 
+names. 
+ii. Type Case: All capital text must not be used for long sentences or 
+paragraphs to maintain readability. 
+iii. Weights:  The weights for all applications must be, as illustrated in 
+Figure 15.  
+ 
+Figure 15: Icon weight variations  
+Digital Brand Identity Manual 
+ 20
+4.2. Multilingual Support 
+For regional languages, government organizations must use Noto Sans 
+for all scripts. 
+Devanagri नोटो देवनागरी 
+Bengali ন োট ো বোাংলো 
+Gujarati નોટો ગુજરાતી 
+Gurmukhi ਨੋਟ ੋਗੁਰਮੁਖੀ 
+Kannada ನ ೋಟ ೋ ಕನ್ನಡ 
+Malayalam ന ോനടോ മലയോളം 
+Oriya ନ ୋନ ୋ ଓଡ଼ି ଆ 
+Tamil ந ோட்ந ோ தமிழ் 
+Telugu నోటో తెలుగు 
+Table 2: Multilingual support in Noto Sans family 
+4.3. Type Scale  
+Consistent application of the scale and hierarchy reinforces clarity and 
+professionalism. Illustrated here are the most common font sizes used. 
+To ensure accessibility of digital content, use text rather than images of 
+text for conveying information. Refer to (WCAG 2.1–1.4.5) (GIGW 3.0 
+5.2.16) 
+ 
+Digital Brand Identity Manual 
+ 21
+4.3.1. For Websites 
+The following sizes must be used for the desktop view of the website:  
+Scale Type Font Weight Font Size (px) 
+Heading 1 
+Bold 
+Semi Bold 
+Medium 
+36 
+Heading 2 
+Bold 
+Semi Bold 
+Medium 
+24 
+Heading 3/ 
+Subtitle 
+Bold 
+Semi Bold 
+Medium 
+20 
+Paragraph 1 Bold 
+Regular 
+16 
+Paragraph 2 
+Bold 
+Semi Bold 
+Regular 
+14 
+Small Text 1 
+Semi Bold 
+Regular 
+12 
+Table 3: Scale types defined for the desktop view  
+  
+Digital Brand Identity Manual 
+ 22
+4.3.2. For Mobile 
+The following sizes must be used for the mobile view:  
+Scale Type Font Weight Font Size (px) 
+Heading 1 
+Bold 
+Semi Bold 
+Medium 
+24 
+Heading 2 
+Bold 
+Semi Bold 
+Medium 
+20 
+Heading 3/ 
+Subtitle 
+Bold 
+Semi Bold 
+Medium 
+16 
+Paragraph 1 Bold 
+Regular 
+14 
+Paragraph 2 
+Bold 
+Semi Bold 
+Regular 
+12 
+Small Text 1 
+Semi Bold 
+Regular 
+10 
+Table 4: Scale types defined for the mobile view  
+  
+Digital Brand Identity Manual 
+ 23
+4.4. Type Colour Usage 
+Text colour must be chosen to provide an optimal contrast with the 
+background to ensure readability and conform to accessibility 
+guidelines (WCAG 2.1 - 1.4.3. and GIGW 3.0-5.2.14). Refer to Figure 16 
+and Figure 17 for correct font colour usage.  
+ 
+Figure 16: Do’s and Don'ts for using text colour over functional background colours 
+ 
+Figure 17: Best practices for incorporating primary palette with type 
+Digital Brand Identity Manual 
+ 24
+4.5. Other Considerations  
+i. Call-to-Action buttons are interactive elements on a website or 
+digital platform designed to prompt users to take a specific action. 
+Effective CTA buttons should be clear, concise, and compelling, often 
+using action-oriented text like "Download", View" or "Visit Website", 
+as illustrated in Figure 18. When designing call-to-action buttons,  
+• Button sizes must be consistent, with uniform padding used 
+throughout. 
+• Easily understandable single words or a maximum of 3 words 
+should be used to communicate action.  
+• Words that can be easily translated into other Indian languages 
+should be used. 
+• Distinct button styles must be incorporated to differentiate 
+between button states, such as enabled, hover, focus, and 
+disabled, as illustrated in Figure 19. 
+ 
+Figure 18: Illustrative CTA buttons depicting the consistency and uniform padding  
+ 
+Figure 19: Illustrative states of CTA buttons  
+ii. Navigation text (breadcrumb trails, menu items, and sub-menu 
+items) should be: 
+• easily understandable. 
+• words that can be easily translated to other languages. 
+iii. Line height should be 1.2 to 1.5 times the type size. 
+iv. Mouse hover must prompt a noticeable change in clickable items. 
+This visual feedback enhances user interaction and navigation 
+clarity. 
+Digital Brand Identity Manual 
+ 
+25 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+LOGO 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Digital Brand Identity Manual 
+ 26
+ 
+  
+ 
+ 
+Digital Brand Identity Manual 
+ 27
+5. Logo  
+5.1. Identity System  
+The State Emblem of India provides a unique identity to the 
+government, and its use should be consistent across all platforms. It 
+must be obtained from authorized sources and must maintain proper 
+ratio without any disproportionate scaling.   
+The emblem elements must never be separated or manipulated in any 
+way. The State Emblem of India consists of 2 main elements: 
+ 
+Figure 20: The State Emblem of India 
+ 
+5.2. Logo lockup Variation 
+Logo lockups have been defined keeping in mind the usage across 
+central government organizations. Detailed below are the different 
+styles of logo lockups defined for different types of government 
+organizations.  
+Style  Usage 
+Lockup 1 Government of India (Bharat Sarkar) 
+Lockup 2 Ministries, Departments 
+Lockup 3A - With the State 
+Emblem 
+Lockup 3B - Without the 
+State Emblem 
+Organizations 
+Authorities  
+PSUs 
+Banks 
+Companies 
+Institutes/Universities/Boards 
+Regulatory Bodies 
+Table 5: Lockup styles with their usage 
+1. Ashoka Stambh 
+2. “Satyameva Jayate”  
+ 
+Digital Brand Identity Manual 
+ 28
+All government organizations must refer to “The State Emblem of India 
+(Regulation Of Use) Rules, 2007” and subsequent guidelines, issued by 
+Ministry of Home Affairs, to determine their authorization to use the 
+State Emblem and accordingly select the appropriate lockup. 
+The principles of lockup are designed to ensure flexibility across 
+different digital platforms. They have been designed to keep sizing, 
+weight, and spacing consistent.  
+5.2.1. Lockup 1 
+Bilingual State Emblem Lockup: The State Emblem of India with 
+"Government of India" written in Hindi (भारत सरकार) and one other 
+official language (such as English). This emblem lockup may have 2 
+styles: 
+Style 1: Text is centrally aligned with the State Emblem, generally used 
+in document cover page. 
+ 
+Figure 21: Logo Lockup 1 - style 1 
+Style 2: Text is left aligned to the right of State Emblem, generally used 
+in website headers, apps & social media posts.  
+ 
+Figure 22: Logo Lockup 1 - style 2  
+Digital Brand Identity Manual 
+ 29
+5.2.2. Lockup 2 
+The State Emblem of India with “Government of India” and the 
+name of central Ministry/Department in a single language, as 
+illustrated in Figure 23, Figure 24 and Figure 25.  
+ 
+ 
+Figure 23: Logo Lockup 2 – Long Ministry name 
+ 
+Figure 24: Logo Lockup 2 – Short Ministry name 
+ 
+Figure 25: Logo Lockup 2 – Department name along with its Ministry name  
+5.2.3. Lockup 3A 
+The State Emblem of India with the government organization logo 
+and name in a single language. This lockup must be used by other 
+government organizations that are allowed to use the State Emblem in 
+their portals. Tagline may be placed below the entity name, as 
+illustrated in Figure 26.  
+ 
+ 
+ 
+ 
+ 
+ 
+Digital Brand Identity Manual 
+ 30
+ 
+ 
+ 
+ 
+ 
+ 
+Figure 26: The State Emblem with government organization’s logo and name. [NOTE: This 
+example of UIDAI is only illustrative and represents a government organization that is 
+allowed to use the State Emblem on its digital platform] 
+5.2.4. Lockup 3B 
+Government organization logo and name in a single language. This 
+lockup must be used by all government organizations that are not 
+allowed to use the State Emblem in their portals. Tagline may be placed 
+below the entity name. 
+ 
+ 
+ 
+Figure 27: Logo lockup 3B – government organization logo and name. [Note: This example 
+of Gas Authority of India Limited(GAIL) is only illustrative and represents a government 
+organization that is not allowed to use the state emblem on its digital platform] 
+5.3. Colour Variations  
+Logo lockup colours must be decided based on the background colour, 
+as illustrated in Figure 28. 
+• White background - When placing on a white background, the 
+State Emblem with black colour must be used.  
+Digital Brand Identity Manual 
+ 31
+• Dark background – When placing on a dark background, the State 
+Emblem with white colour must be used.  
+ 
+Figure 28: Logo lockup with white and dark Background 
+5.4. Generic Branding – Header  
+The header component is the first thing a user views on any digital 
+platform. A unified header creates a visual harmony across different 
+platforms. The header consists of 2 types of content: 
+i. Fixed 
+• Engagement bar (search). 
+• User Controls (skip to main content, language selection, and 
+accessibility controls). 
+• Global navigation menu. 
+ii. Dynamic 
+• Government organization name: Logo lockups as defined in 
+Section 5.2 must be used. Name in Hindi or other language should 
+appear on selection of the language. 
+• Co-branding section: Logos for flagship programs, events, etc., of 
+the government organization must be showcased here, with a 
+maximum of 2. Other logos may be displayed in a dedicated logo 
+section. 
+• Login/Register – relevant for entities that have a post-login 
+workflow. 
+Headers for each of the above lockups are detailed below: 
+Digital Brand Identity Manual 
+ 32
+ 
+5.4.1. Header 1 - Central Ministries and Departments 
+This header option must be used by all central Ministries and 
+departments on their websites/applications. It captures logo lockup 2 
+along with a search bar, space for a co-branding logo, user controls 
+(skip to main content, language selection, accessibility controls), and a 
+global navigation menu, as illustrated in Figure 29. 
+ 
+Figure 29: Website Header for Central Ministries and Departments 
+5.4.2. Header 2 - Government Organizations other than Ministries and 
+Departments (allowed to use the State Emblem) 
+This header option must be used by all other government organizations 
+that are allowed to use the State Emblem in their websites/applications. 
+It captures the Logo Lockup 3A along with a highlighted search bar, 
+space for logos on marquee events, initiatives, etc., user controls (skip 
+to main content, language selection, accessibility controls), a global 
+navigation menu, and a profile icon for login/register, as illustrated in 
+Figure 30. 
+Figure 30: Website Header for all other government organizations allowed to use the State 
+Emblem 
+ 
+ 
+Digital Brand Identity Manual 
+ 33
+5.4.3. Header 3 – All other Government Organizations (not allowed to use 
+the State Emblem) 
+This header option must be used by all government organizations that 
+are not allowed to use the State Emblem in their websites/applications. 
+It captures the Logo Lockup 3B along with a highlighted search bar, 
+space for centrally published logos on marquee events, initiatives, etc., 
+user controls (skip to main content, language selection, accessibility 
+controls), a global navigation menu, and a profile icon for 
+login/register, as illustrated in Figure 31. 
+ 
+Figure 31: Website Header for government organizations not allowed to use the State 
+Emblem 
+5.5. Logo Usage Guidelines 
+Mentioned below are the guidelines for correct usage of the logo: 
+i. Accurate logos must be used. 
+ii. Logos must not be scaled disproportionately, as illustrated in Figure 
+32. 
+ 
+ 
+ 
+ 
+ 
+Figure 32: Illustrative example of correct usage of logo 
+iii. All logos must be in JPEG/JPG, PNG, SVG, or WEBP format only. 
+iv. Logos must be less than 100 KB in size. 
+Digital Brand Identity Manual 
+ 34
+5.6. Footer 
+The footer component must contain the following key information 
+elements: 
+• Website Policies: Policies related to terms of use, privacy policy, 
+hyperlink policy, and copyright policy, etc.   
+• Sitemap: Hierarchical list of pages on a website/application. It must 
+have at least 2 levels to improve navigation and indexing.  
+• Related Links: Hyperlinks to additional websites/applications 
+related to the government organization.  
+• Help: Contain help resources like FAQs, screen reader access, 
+accessibility help, site certificates, etc.   
+• Feedback: Provision for users to share concerns or issues.  
+• Contact Us: Link to the Contact Us subsection of the Connect 
+section  
+• Last Updated On: Reflects the latest date of content updation of 
+the respective page  
+Additionally, the following information elements may also be included: 
+• Archives: Archived content of the website/application.  
+• Social Media Links: Links to various social media platforms.  
+The footer must be in the key colour (darkest shade) of the selected 
+colour group from the primary palette. Illustrated in Figure 33 is a 
+generic footer that all government organizations must follow for digital 
+platforms.  
+ 
+Figure 33: Illustrative footer for website 
+Digital Brand Identity Manual 
+ 35
+The footer must state the lineage in the following manner for the 
+different types of government organizations: 
+ 
+ 
+ 
+ 
+  
+i. Central Government Ministry - ‘The website belongs to 
+Ministry of Skill Development and Entrepreneurship, 
+Government of India’  
+ii. Central Government Department - ‘The website 
+belongs to Department of Drinking Water and Sanitation, 
+Ministry of Jal Shakti, Government of India’  
+iii. Public Sector Undertaking - ‘This is the official Website 
+of Gas Authority of India Limited (GAIL), a Public Sector 
+Undertaking of the Government of India under the 
+Ministry of Petroleum and Natural Gas’ 

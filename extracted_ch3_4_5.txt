@@ -1,0 +1,462 @@
+Digital Brand Identity Manual 
+ XV
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+  
+  
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Digital Brand Identity Manual 
+ XVI
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Digital Brand Identity Manual  
+I 
+Table of Contents 
+1. INTRODUCTION ................................................................................................... 1 
+1.1. OBJECTIVES OF THE DBIM ...................................................................................... 2 
+1.2. APPLICATION OF THE DBIM ................................................................................... 2 
+2. COLOURS .............................................................................................................. 5 
+2.1. PRIMARY PALETTE ................................................................................................. 5 
+2.2. FUNCTIONAL PALETTE ............................................................................................ 6 
+3. ICONS AND STYLES ............................................................................................ 11 
+3.1. FUNCTIONAL ICONS ............................................................................................. 11 
+3.2. CONTEXTUAL ICONS ............................................................................................ 11 
+3.3. ICON STYLES ....................................................................................................... 12 
+3.4. ICON SIZES .......................................................................................................... 12 
+3.5. ICON OPTIONS .................................................................................................... 13 
+3.6. CROWDSOURCING LIBRARY .................................................................................. 14 
+3.7. MANDATORY CHECKLIST ...................................................................................... 14 
+3.8. BEST PRACTICES & RECOMMENDATIONS ................................................................ 15 
+4. TYPOGRAPHY ..................................................................................................... 19 
+4.1. TYPES AND STYLES ............................................................................................... 19 
+4.2. MULTILINGUAL SUPPORT ..................................................................................... 20 
+4.3. TYPE SCALE ......................................................................................................... 20 
+4.4. TYPE COLOUR USAGE............................................................................................ 23 
+4.5. OTHER CONSIDERATIONS ..................................................................................... 24 
+5. LOGO ................................................................................................................... 27 
+5.1. IDENTITY SYSTEM ................................................................................................ 27 
+5.2. LOGO LOCKUP VARIATION .................................................................................... 27 
+5.3. COLOUR VARIATIONS ........................................................................................... 30 
+5.4. GENERIC BRANDING – HEADER ............................................................................. 31 
+5.5. LOGO USAGE GUIDELINES .................................................................................... 33 
+5.6. FOOTER .............................................................................................................. 34 
+6. IMAGERY ............................................................................................................. 39 
+6.1. TECHNICAL CONSIDERATIONS .............................................................................. 39 
+6.2. BEST PRACTICES & RECOMMENDATIONS ................................................................ 41 
+7. CONTENT ............................................................................................................ 47 
+7.1. CONTENT STRATEGY ............................................................................................. 47 
+7.2. CONTENT OPTIMIZATION AND RESPONSIVENESS .................................................... 52 
+7.3. CONTENT LIFECYCLE MANAGEMENT ...................................................................... 53 
+7.4. CENTRAL CONTENT PUBLISHING SYSTEM (CCPS) .................................................. 53 
+Digital Brand Identity Manual 
+ II
+7.5. IMPROVING MULTILINGUAL VISIBILITY .................................................................. 56 
+7.6. PERSONALIZATION AND COOKIE MANAGEMENT .................................................... 61 
+8. ADHERENCE TO ACCESSIBILITY ........................................................................ 67 
+8.1. PERCEIVABLE ....................................................................................................... 68 
+8.2. OPERABLE ........................................................................................................... 68 
+8.3. UNDERSTANDABLE .............................................................................................. 68 
+8.4. ROBUST .............................................................................................................. 68 
+9. SEARCH ............................................................................................................... 71 
+10. PERFORMANCE ENHANCEMENT .................................................................... 75 
+10.1. PAGE PERFORMANCE ENHANCEMENT .................................................................. 75 
+10.2. USER INTERACTION RESPONSIVENESS ................................................................. 76 
+10.3. VISUAL STABILITY AND OPTIMIZATION ............................................................... 76 
+10.4. RESOURCE MANAGEMENT AND MONITORING ...................................................... 77 
+10.5. ANALYTICS ........................................................................................................ 77 
+10.6. KEY POINTERS ................................................................................................... 78 
+ANNEXURE 
+A. MINISTRY/DEPARTMENT WEBSITE .................................................................. 81 
+B. FORMS ...............................................................................................................109 
+C. SOCIAL MEDIA ..................................................................................................113 
+D. MOBILE APPLICATIONS ...................................................................................133 
+E. ROLES & RESPONSIBILITIES OF THE CIO ........................................................139 
+F. COMPLIANCE MATRIX ......................................................................................143 
+G. ABBREVIATIONS ...............................................................................................153 
+ Digital Brand Identity Manual  
+1 
+1. Introduction 
+India is setting an example for the world with its digital growth story by 
+demonstrating a rapid increase in digital infrastructure and adoption. 
+The Government of India’s active work on expanding its digital 
+presence aims to enhance governance, service delivery, and 
+communication with citizens.  
+With the Government of India’s digital platforms emerging as the first 
+point of contact and a preferred medium for citizens, a cohesive and 
+compelling brand presence is essential to engage with the national and 
+global audiences effectively. The Digital Brand Identity Manual (DBIM) 
+emerges as a comprehensive guide tailored to meet the unique needs 
+of the Government of India in establishing a harmonious visual identity 
+across its digital platforms. The aim is to ensure that the digital 
+harmonization will invoke higher trust and create better recall value for 
+the citizens and facilitate simplified citizen interactions by enabling easy 
+discovery of content and services.  
+This manual serves as a blueprint for aligning the different digital 
+platforms of the Indian government, consisting of websites, web apps, 
+mobile apps, and social media, under a unified brand language. It must 
+be implemented in conjunction with the latest version of GIGW, 
+including but not limited to the aspects of quality, accessibility, security, 
+and lifecycle management.  
+  
+Digital Brand Identity Manual 
+ 2
+1.1. Objectives of the DBIM 
+The primary objective of the DBIM is to define the key elements that will 
+contribute to a unified and consistent visual identity for the 
+Government of India in its digital platforms. The DBIM aims to achieve 
+two overarching goals: 
+• To Guide: The DBIM acts as a comprehensive style guide and 
+outlines the visual, textual, and experiential elements necessary to 
+bring harmonization to the digital platforms of the Government of 
+India. This includes colour palette, typography, iconography, and 
+more. 
+• To Preserve: It aims to maintain the integrity of the government's 
+digital brand to portray a cohesive and compelling brand presence 
+to both national and global audiences.  
+1.2. Application of the DBIM 
+Elements detailed in the DBIM are applicable across all the Government 
+of India’s digital platforms. Additionally, to ensure a unified user 
+experience, their application is defined for different categories of digital 
+platforms in the respective Annexures. This ensures that besides 
+providing a uniform brand experience, DBIM also adapts to the unique 
+requirements and contexts of varying digital interfaces, from official 
+websites to mobile apps and social media channels. 
+  
+ Digital Brand Identity Manual  
+3 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+COLOURS  
+ 
+ 
+ 
+ 
+ 
+ 
+  
+ Digital Brand Identity Manual  
+4 
+ 
+  
+ 
+ 
+Digital Brand Identity Manual 
+ 5
+2. Colours 
+This section defines the colour palettes to be used by the government 
+organizations in their digital platforms.  
+2.1. Primary Palette 
+Each government organization must choose one colour group from the 
+primary palette illustrated in Figure 1. The following points should be 
+considered while selecting the colour group:  
+i. Only one colour group must be selected from the primary palette.  
+ii. The selected colour group should best represent the organization’s 
+primary functions and objectives. 
+iii. If the entity has an established brand colour, the colour group 
+should be used to complement and enhance its brand presence. 
+iv. Colour usage should ensure the accessibility of digital platform. 
+v. The selected colour group is mandated for digital platforms only. 
+vi. Government organizations may use gradients of any two variants 
+from the selected colour group, as illustrated in Figure 2. 
+Digital Brand Identity Manual 
+ 6
+ 
+Figure 1: Primary colour group palette. 
+ 
+ 
+Figure 2: Exemplar usage of gradients in ‘Green’ colour group. 
+2.2. Functional Palette 
+The functional palette is for application across functional elements of 
+the digital platforms, such as text, background, etc., and should be 
+used, as illustrated in Table 1.  
+  
+Digital Brand Identity Manual 
+ 7
+2.2.1. Suggested Usage 
+Linen 
+#EBEAEA 
+• Background colour to highlight images. 
+• Background colour for quotes or text 
+elements that need special attention. 
+• Outlines to boxes, components. 
+Inclusive 
+#FFFFFF 
+• Primary background colour of the page. 
+• Background colour for the headshots.  
+• Colour of text over dark background. 
+• Colour of icon on dark background. 
+• Colour of the State Emblem on a dark 
+background. 
+• Background colour for the cookie 
+consent banner. 
+Deep Earthy Brown 
+#150202 
+• Text colour over a light background such 
+as inclusive white, linen, etc. For details 
+on text colour, refer to Section 4.4. 
+Black 
+#000000 
+• Colour of the State Emblem of India on 
+light background. 
+Deep Blue 
+#1DOA69 
+• The colour used for the Gov.In websites 
+to give a distinct identity to the root 
+website. 
+Liberty Green 
+#198754 
+• Status colour for success. 
+ 
+Mustard Yellow 
+#FFC107 • Status colour for warning. 
+Digital Brand Identity Manual 
+ 8
+Coral Red 
+#DC3545 • Status colour for error. 
+Blue 
+#0D6EFD 
+• Status colour for information. 
+• Colour for hyperlink in addition to key 
+colour of selected colour group. 
+Grey 01 
+#C6C6C6 
+• Functional grey colour 1. 
+Grey 02 
+#8E8E8E • Functional grey colour 2. 
+Grey 03 
+#606060 • Functional grey colour 3. 
+Table 1: Functional colour palette 
+ 
+ Digital Brand Identity Manual  
+9 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ICONOGRAPHY 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Digital Brand Identity Manual  
+10 
+ 
+  
+ 
+ 
+Digital Brand Identity Manual 
+ 11
+3. Icons and Styles 
+An extensive icon bank has been curated in the DBIM Toolkit website 
+(https://dbimtoolkit.digifootprint.gov.in), comprising functional and 
+contextual icons as described below.  
+3.1. Functional Icons 
+These icons have been curated based on globally recognized symbols 
+that maintain consistent meanings across different platforms, as 
+illustrated in Figure 3. 
+                                                                       
+ 
+Figure 3: Functional icons 
+3.2. Contextual Icons  
+These icons are contextual to the various functions performed by 
+government organizations and their scheme, program, or service 
+offerings, as illustrated in Figure 4. These icons may change depending 
+on the context and content; however, the icon style must remain 
+consistent with the general style established for the functional icons.  
+   
+ 
+ 
+Figure 4: Contextual icons 
+  
+Schemes Competitions Parliament Policies 
+Voice E-mail Search Camera 
+Digital Brand Identity Manual 
+ 12
+3.3. Icon Styles 
+Two distinct icon styles are established that can be used by the 
+government organizations. It must be ensured that only one icon style 
+is used across the digital platform to maintain consistency, as illustrated 
+in Figure 5 and 6.  
+Style 1: Line icons  
+                                                                 
+ 
+Figure 5: Line icons 
+Style 2:  Filled icons  
+                                                                                            
+ 
+Figure 6: Filled icons 
+ 
+Figure 7: Icon Style- do’s and don’ts 
+3.4. Icon Sizes 
+Using multiple icon sizes ensures adaptability to different contexts and 
+screen sizes. A bank of functional and contextual icons is available in 
+the DBIM Toolkit website under the section of “Visual Components 
+Library”. Each icon is available in PNG, WEBP, and SVG formats in the 4 
+sizes illustrated in Figures 8 and 9. 
+Voice E-mail Play Camera 
+Voice E-mail Play Camera 
+Digital Brand Identity Manual 
+ 13
+ 
+Figure 8: Indicative icon frame with padding  
+ 
+Note: Icon sizes given above are in px and include the 2px padding surrounding the icon 
+Figure 9: Icon size variation 
+3.5. Icon Options 
+Government organizations must use the icons provided in the Visual 
+Components Library of the DBIM Toolkit website 
+(dbimtoolkit.digifootprint.gov.in). If the desired icon is not available in 
+the kit, a custom icon may be created, matching the icon style 
+established in Section 3.3. Alternatively, an icon may be requested after 
+logging into the DBIM Toolkit website.  
+  
+Digital Brand Identity Manual 
+ 14
+3.6. Crowdsourcing Library 
+In the instance where a government organization has created an icon 
+bank that aligns with the icon style and mandates of this chapter, the 
+organization may submit it on the DBIM Toolkit website. After checking 
+for DBIM compliance, the icons shall be published in the visual library of 
+the kit. 
+3.7. Mandatory Checklist 
+i. Icon size must be as per Section 3.4. 
+ii. All icons must be in PNG, WEBP or SVG format only. 
+iii. All icons must either be in the key colour (darkest shade) of the 
+selected colour group or inclusive white. 
+iv. The correct proportion of icons must be retained in all cases. Icons 
+must not be disproportionately scaled or compressed or stretched, 
+as illustrated in Figure 10. 
+ 
+Figure 10: Icon proportions – Do’s and Don'ts  
+v. When placing an icon on an image or a banner, sufficient contrast 
+must be maintained with its background to enhance visibility and to 
+ensure accessibility. For example, while placing an icon on an 
+image, one may add a black overlay with 80% transparency over the 
+image or part of it and then place an inclusive white icon over it, as 
+illustrated in Figure 11.  
+  
+Digital Brand Identity Manual 
+ 15
+ 
+ 
+Figure 11: Icon on an image – Do’s and Don'ts 
+3.8. Best Practices & Recommendations 
+i. Tooltip or hover-over text should be included for icons to provide 
+additional context, as illustrated in Figure 12. Tooltip helps users 
+understand the purpose of an icon if its meaning is not clear. 
+ 
+ 
+ 
+Figure 12: Tooltip in exemplar website 
+ii. Icon with text label: For significant actions or functions, both the 
+icon and its text label should be used, as illustrated in Figure 13. 
+This dual approach ensures clarity and accessibility for a wider 
+range of users. 
+Digital Brand Identity Manual 
+ 16
+Recognizable  Ambiguous  
+ 
+Figure 13: Icon with text label should be used for significant actions or functions 
+iii. Use icons sparingly: Icons should be used judiciously to highlight 
+critical actions or essential information. Overuse of icons can clutter 
+the interface and confuse users. 
+iv. Choose recognizable icons: Selected icons should be universally 
+recognized and intuitive. Ambiguous icons that may cause 
+confusion should be avoided, as illustrated in Figure 14.  
+                                    
+   
+Figure 14: Comparison between recognizable and ambiguous icon for document 
+ 
+ 
+ Digital Brand Identity Manual  
+17 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+TYPOGRAPHY
+ Digital Brand Identity Manual  
+18 
+ 
+  
+ 
+ 

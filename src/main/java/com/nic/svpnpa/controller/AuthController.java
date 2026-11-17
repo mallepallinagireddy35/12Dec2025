@@ -55,9 +55,14 @@ import com.nic.svpnpa.security.services.UserDetailsServiceImpl;
 import com.nic.svpnpa.util.CaptchaValidationFilter;
 
 import jakarta.servlet.ServletException;
+import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
+import java.util.Locale;
+import org.springframework.web.servlet.LocaleResolver;
+import org.springframework.web.servlet.i18n.SessionLocaleResolver;
+import org.springframework.web.servlet.support.RequestContextUtils;
 import jakarta.validation.Valid;
 
 
@@ -330,6 +335,24 @@ public class AuthController {
 			UserDetailsImpl userDetails = (UserDetailsImpl) authentication.getPrincipal();
 			List<String> roles = userDetails.getAuthorities().stream().map(item -> item.getAuthority())
 					.collect(Collectors.toList());
+
+			// Logged-in session preference: English
+			session.setAttribute("lang", "E");
+			session.setAttribute("username", userDetails.getUsername());
+			session.setAttribute(SessionLocaleResolver.LOCALE_SESSION_ATTRIBUTE_NAME, Locale.ENGLISH);
+			try {
+				LocaleResolver localeResolver = RequestContextUtils.getLocaleResolver(request);
+				if (localeResolver != null) {
+					localeResolver.setLocale(request, response, Locale.ENGLISH);
+				}
+			} catch (Exception ignored) {}
+			try {
+				Cookie langCookie = new Cookie("lang", "E");
+				langCookie.setPath("/");
+				langCookie.setMaxAge(365 * 24 * 60 * 60);
+				response.addCookie(langCookie);
+			} catch (Exception ignored) {}
+
 			modelAndView.setViewName("redirect:/");
 			modelAndView.addObject("token", jwt);
 			response.setHeader("Authorization", "Bearer " + jwt);
@@ -433,6 +456,12 @@ System.out.println("user==="+(user != null));
 		}
 
 		session.invalidate();
+		try {
+			Cookie langCookie = new Cookie("lang", "H");
+			langCookie.setPath("/");
+			langCookie.setMaxAge(365 * 24 * 60 * 60);
+			response.addCookie(langCookie);
+		} catch (Exception ignored) {}
 		// Perform logout logic...
 		}catch(Exception e) {
 		logger.error("Exception in AuthController::logout::" + e.getMessage());

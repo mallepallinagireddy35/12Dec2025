@@ -7,14 +7,17 @@
 <meta name="_csrf_header" th:content="${_csrf.headerName}" />
 <title>Custom HTML</title>
 <!-- Import CSS -->
-<link href="static/assets/bootstrap_5.3/css/bootstrap.css" rel="stylesheet">
-<link href="static/assets/custom/css/style.css" rel="stylesheet">
-<link rel="icon" href="static/assets/img/academy_logo_lg.png">
-<link href="static/assets/fontawesome_6.4/css/all.min.css" rel="stylesheet">
+<link href="/static/assets/bootstrap_5.3/css/bootstrap.css" rel="stylesheet">
+<link href="/static/assets/custom/css/style.css" rel="stylesheet">
+	<link href="/static/assets/fonts/noto/noto-sans.css" rel="stylesheet">
+	<link href="/static/assets/custom/css/theme-tokens.css?v=20261017_4" rel="stylesheet">
+	<link href="/static/assets/custom/css/portal.css?v=20261017_7" rel="stylesheet">
+<link rel="icon" href="/static/assets/img/academy_logo_lg.png">
+<link href="/static/assets/fontawesome_6.4/css/all.min.css" rel="stylesheet">
 <!-- Import JS -->
-<script src="static/assets/jQuery_3.6/jquery.min.js"></script>
-<script src="static/assets/bootstrap_5.3/js/bootstrap.bundle.min.js"></script>
-<script src="static/assets/fontawesome_6.4/js/all.min.js"></script>
+<script src="/static/assets/jQuery_3.6/jquery.min.js"></script>
+<script src="/static/assets/bootstrap_5.3/js/bootstrap.bundle.min.js"></script>
+<script src="/static/assets/fontawesome_6.4/js/all.min.js"></script>
 <script>
 	$(function() {
 		$("#includeFooter").load("footer.html");
@@ -333,7 +336,7 @@
 			<script>
 	function preview_html(id) {
 		let newWindow = window.open("", "_blank");
-		newWindow.document.write("<html><head><title>Preview</title><link href='static/assets/bootstrap_5.3/css/bootstrap.css' rel='stylesheet'><link href='static/assets/custom/css/style.css' rel='stylesheet'><link rel='icon' href='static/assets/img/academy_logo_lg.png'><link href='static/assets/fontawesome_6.4/css/all.min.css' rel='stylesheet'></head><body>");
+		newWindow.document.write("<html><head><title>Preview</title><link href='/static/assets/bootstrap_5.3/css/bootstrap.css' rel='stylesheet'><link href='/static/assets/custom/css/style.css' rel='stylesheet'><link rel='icon' href='/static/assets/img/academy_logo_lg.png'><link href='/static/assets/fontawesome_6.4/css/all.min.css' rel='stylesheet'></head><body>");
 		newWindow.document.write(document.getElementById(id).value);
 		newWindow.document.write("</body></html>");
 		newWindow.document.close();
@@ -342,7 +345,7 @@
 	<script>
 	function preview_html_hi(id) {
 		let newWindow = window.open("", "_blank");
-		newWindow.document.write("<html><head><title>Preview</title><link href='static/assets/bootstrap_5.3/css/bootstrap.css' rel='stylesheet'><link href='static/assets/custom/css/style.css' rel='stylesheet'><link rel='icon' href='static/assets/img/academy_logo_lg.png'><link href='static/assets/fontawesome_6.4/css/all.min.css' rel='stylesheet'></head><body>");
+		newWindow.document.write("<html><head><title>Preview</title><link href='/static/assets/bootstrap_5.3/css/bootstrap.css' rel='stylesheet'><link href='/static/assets/custom/css/style.css' rel='stylesheet'><link rel='icon' href='/static/assets/img/academy_logo_lg.png'><link href='/static/assets/fontawesome_6.4/css/all.min.css' rel='stylesheet'></head><body>");
 		newWindow.document.write(document.getElementById(id).value);
 		newWindow.document.write("</body></html>");
 		newWindow.document.close();
