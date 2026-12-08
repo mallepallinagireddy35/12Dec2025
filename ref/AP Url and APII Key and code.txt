@@ -1,0 +1,14 @@
+Request Body
+
+{"url":"https://dbimtoolkit.digifootprint.gov.in/backend/api/ccps","method":"POST","headers":{"Apikey":"<apikey>","Content-Type":"application/json"},"body":{"host_url":"<URL>"}}
+
+
+Response Data
+
+{"apikey":"R1n9wPP4TKHxgA5OOtXPOkhmxmAE7yncUytV1nTAuw0=","ministry_type":["popup","ministry","top banner"],"application_ccms_api":"/api/ccps","response":[{"popup_banner":[]},{"ministry_layout_type":"2-1","ministry_data_2-1a":[{"layout":"image_field","image_src":{"url":"https://ccps.digifootprint.gov.in/static//uploads/2024/06/3cc03ffde41eabfe7fe6734969ac1b49.jpeg","alt":"make-in-india"}}],"ministry_data_2-1b":[{"layout":"video","video_link":"https://playhls.media.nic.in/igot_vod/MyGov/Sept30/video/fromruletakerto.mp4","image_src":{"url":"https://ccps.digifootprint.gov.in/static//uploads/2024/06/8af0906c91dc0a1941cb96d6a0eb63f7.jpg","alt":"","link":"https://originccmsmaster.digifootprint.gov.in/in-spotlight/26-06-24/8af0906c91dc0a1941cb96d6a0eb63f7/"}}]},{"image_1":{"image_src":{"image_url":"https://ccps.digifootprint.gov.in/static//uploads/2026/02/6c9d0a0db4e72f154983294f771a299e.jpg","alt":"Inviting Ideas for Mann Ki Baat by Prime Minister Narendra Modi on 29th November 2026","onclick_url":"https://www.mygov.in/group-issue/inviting-ideas-mann-ki-baat-prime-minister-narendra-modi-29th-november-2026?target=inapp&type=group_issue&nid=5978"}}}]}
+
+API
+https://dbimtoolkit.digifootprint.gov.in/backend/api/ccps
+
+API Key
+R1n9wPP4TKHxgA5OOtXPOkhmxmAE7yncUytV1nTAuw0=

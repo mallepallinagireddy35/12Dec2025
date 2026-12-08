@@ -95,11 +95,11 @@ public class SVPNPAController {
 
 	@Value("${galleryAbsolutePath:}")
 	String galleryAbsolutePath;
+
+	@Value("${app.home.page.id:385}")
+	private int homePageId;
+
 	String role;
-	private StringBuilder viewObject;
-	private String page_title;
-	private String page_description;
-	private String page_keywords;
 
 	@Autowired
 	private SVPNPAService service;
@@ -118,17 +118,67 @@ public class SVPNPAController {
         this.hitsService = hitsService;
     }
 
+	@GetMapping({"/footer", "/footer.html", "/admin/footer.html"})
+	public String footerFragment() {
+		return "fragments/footer :: footer";
+	}
+
 	@GetMapping("/error")
 	public String error(Model model) {
 		model.addAttribute("errorMessage", "Request Resource is not available.");
 		return "custom_error";
 	}
 	
+	private String resolveCurrentUserLang(HttpServletRequest request, HttpSession session) {
+		String username = "";
+		try {
+			UserDetails userDetails = loginController.getUserDetails();
+			if (userDetails != null) {
+				username = userDetails.getUsername();
+			}
+		} catch (Exception ignored) {}
+		boolean isLoggedIn = (username != null && !username.trim().isEmpty()
+				&& !"anonymousUser".equalsIgnoreCase(username) && !"null".equalsIgnoreCase(username));
+		return resolveRequestLang(request, session, isLoggedIn);
+	}
+
+	private String resolveRequestLang(HttpServletRequest request, HttpSession session, boolean isLoggedIn) {
+		String reqLang = request.getParameter("lang");
+		String resolvedLang;
+		if (reqLang != null && !reqLang.trim().isEmpty()) {
+			resolvedLang = ("H".equalsIgnoreCase(reqLang.trim()) || "hi".equalsIgnoreCase(reqLang.trim())) ? "H" : "E";
+			session.setAttribute("lang", resolvedLang);
+		} else if (session.getAttribute("lang") != null && !((String) session.getAttribute("lang")).trim().isEmpty()) {
+			String sLang = ((String) session.getAttribute("lang")).trim();
+			resolvedLang = ("H".equalsIgnoreCase(sLang) || "hi".equalsIgnoreCase(sLang)) ? "H" : "E";
+		} else if (isLoggedIn) {
+			resolvedLang = "E";
+			session.setAttribute("lang", resolvedLang);
+		} else {
+			String cookieLang = null;
+			if (request.getCookies() != null) {
+				for (Cookie c : request.getCookies()) {
+					if ("lang".equalsIgnoreCase(c.getName()) && c.getValue() != null && !c.getValue().trim().isEmpty()) {
+						cookieLang = c.getValue().trim();
+						break;
+					}
+				}
+			}
+			if (cookieLang != null) {
+				resolvedLang = ("H".equalsIgnoreCase(cookieLang) || "hi".equalsIgnoreCase(cookieLang)) ? "H" : "E";
+			} else {
+				resolvedLang = "H";
+			}
+			session.setAttribute("lang", resolvedLang);
+		}
+		return resolvedLang;
+	}
+
 	@GetMapping("/")
 	public String index(Model model,HttpSession session,HttpServletRequest request, HttpServletResponse response) {
 //		return "redirect:/Preview?page_id=195";		
 		clearTempDirectory();
-		int page_id=385; //195
+		int page_id = homePageId;
 		String username = "";	
 		try {
 			UserDetails userDetails = loginController.getUserDetails();
@@ -137,37 +187,8 @@ public class SVPNPAController {
 			}catch(Exception ex) {}
 			boolean isLoggedIn = (username != null && !username.trim().isEmpty() && !"anonymousUser".equalsIgnoreCase(username) && !"null".equalsIgnoreCase(username));
 			logger.error("SVPNPAController::index::session===" + session);
-			if (isLoggedIn) {
-				this.lang = "E";
-				session.setAttribute("lang", "E");
-			} else {
-				String reqLang = request.getParameter("lang");
-				if (reqLang != null && !reqLang.trim().isEmpty()) {
-					this.lang = ("H".equalsIgnoreCase(reqLang.trim()) || "hi".equalsIgnoreCase(reqLang.trim())) ? "H" : "E";
-					session.setAttribute("lang", this.lang);
-				} else if (session.getAttribute("lang") != null && !((String) session.getAttribute("lang")).isEmpty()) {
-					String sLang = ((String) session.getAttribute("lang")).trim();
-					this.lang = ("H".equalsIgnoreCase(sLang) || "hi".equalsIgnoreCase(sLang)) ? "H" : "E";
-				} else {
-					String cookieLang = null;
-					if (request.getCookies() != null) {
-						for (Cookie c : request.getCookies()) {
-							if ("lang".equalsIgnoreCase(c.getName()) && c.getValue() != null && !c.getValue().trim().isEmpty()) {
-								cookieLang = c.getValue().trim();
-								break;
-							}
-						}
-					}
-					if (cookieLang != null) {
-						this.lang = ("H".equalsIgnoreCase(cookieLang) || "hi".equalsIgnoreCase(cookieLang)) ? "H" : "E";
-					} else {
-						this.lang = "H";
-					}
-					session.setAttribute("lang", this.lang);
-				}
-			}
-			service.lang = this.lang;
-			Locale locale = "H".equalsIgnoreCase(this.lang) ? Locale.forLanguageTag("hi") : Locale.ENGLISH;
+			String currentLang = resolveRequestLang(request, session, isLoggedIn);
+			Locale locale = "H".equalsIgnoreCase(currentLang) ? Locale.forLanguageTag("hi") : Locale.ENGLISH;
 			session.setAttribute(SessionLocaleResolver.LOCALE_SESSION_ATTRIBUTE_NAME, locale);
 			try {
 				LocaleResolver localeResolver = RequestContextUtils.getLocaleResolver(request);
@@ -175,15 +196,17 @@ public class SVPNPAController {
 					localeResolver.setLocale(request, response, locale);
 				}
 			} catch (Exception ignored) {}
-			try {
-				Cookie langCookie = new Cookie("lang", this.lang);
-				langCookie.setPath("/");
-				langCookie.setMaxAge(365 * 24 * 60 * 60);
-				response.addCookie(langCookie);
-			} catch (Exception ignored) {}
-			logger.error("SVPNPAController::index::lang===" + this.lang);
+			if (!isLoggedIn) {
+				try {
+					Cookie langCookie = new Cookie("lang", currentLang);
+					langCookie.setPath("/");
+					langCookie.setMaxAge(365 * 24 * 60 * 60);
+					response.addCookie(langCookie);
+				} catch (Exception ignored) {}
+			}
+			logger.error("SVPNPAController::index::lang===" + currentLang);
 			
-		List<WebMenuBean> list = loginDaoImpl.getDynamicMenuList(username, this.lang);
+		List<WebMenuBean> list = loginDaoImpl.getDynamicMenuList(username, currentLang);
 		logger.error("SVPNPAController::index::list==size===" + list.size());
 		session.setAttribute("menulist", list);
 		if (!username.equalsIgnoreCase("") && !username.equalsIgnoreCase("null")) {
@@ -191,18 +214,19 @@ public class SVPNPAController {
 		} else {
 			session.setAttribute("username", "");
 		}
-		session.setAttribute("lang", this.lang.trim());
+		session.setAttribute("lang", currentLang.trim());
 		this.role=service.getRole(username);
 		session.setAttribute("role", service.getRole(username));
-		service.PreviewPage(page_id, model);
+		service.PreviewPage(page_id, model, currentLang);
 		service.role=role;		
-		viewObject = (StringBuilder) model.getAttribute("viewObject");		
-		this.page_title=(String) model.getAttribute("page_title");
-		model.addAttribute("viewObject", viewObject.toString());
-		model.addAttribute("page_title",this.page_title);
-		viewObject = null;
+		StringBuilder localViewObject = (StringBuilder) model.getAttribute("viewObject");
+		String localPageTitle = (String) model.getAttribute("page_title");
+		model.addAttribute("viewObject", localViewObject != null ? localViewObject.toString() : "");
+		model.addAttribute("page_title", localPageTitle);
 //--------------------------------------Newly-Added----------------------		
 		session.setAttribute("page_id", page_id);
+		model.addAttribute("page_id", page_id);
+		model.addAttribute("homePageId", homePageId);
 //----------------------------------------------------------------------
 				
 		String ipAddress = request.getRemoteAddr();
@@ -229,37 +253,8 @@ public class SVPNPAController {
 			}catch(Exception ex) {}
 			boolean isLoggedIn = (username != null && !username.trim().isEmpty() && !"anonymousUser".equalsIgnoreCase(username) && !"null".equalsIgnoreCase(username));
 			logger.error("SVPNPAController::PreviewPage::session===" + session);
-			if (isLoggedIn) {
-				this.lang = "E";
-				session.setAttribute("lang", "E");
-			} else {
-				String reqLang = request.getParameter("lang");
-				if (reqLang != null && !reqLang.trim().isEmpty()) {
-					this.lang = ("H".equalsIgnoreCase(reqLang.trim()) || "hi".equalsIgnoreCase(reqLang.trim())) ? "H" : "E";
-					session.setAttribute("lang", this.lang);
-				} else if (session.getAttribute("lang") != null && !((String) session.getAttribute("lang")).isEmpty()) {
-					String sLang = ((String) session.getAttribute("lang")).trim();
-					this.lang = ("H".equalsIgnoreCase(sLang) || "hi".equalsIgnoreCase(sLang)) ? "H" : "E";
-				} else {
-					String cookieLang = null;
-					if (request.getCookies() != null) {
-						for (Cookie c : request.getCookies()) {
-							if ("lang".equalsIgnoreCase(c.getName()) && c.getValue() != null && !c.getValue().trim().isEmpty()) {
-								cookieLang = c.getValue().trim();
-								break;
-							}
-						}
-					}
-					if (cookieLang != null) {
-						this.lang = ("H".equalsIgnoreCase(cookieLang) || "hi".equalsIgnoreCase(cookieLang)) ? "H" : "E";
-					} else {
-						this.lang = "H";
-					}
-					session.setAttribute("lang", this.lang);
-				}
-			}
-			service.lang = this.lang;
-			Locale locale = "H".equalsIgnoreCase(this.lang) ? Locale.forLanguageTag("hi") : Locale.ENGLISH;
+			String currentLang = resolveRequestLang(request, session, isLoggedIn);
+			Locale locale = "H".equalsIgnoreCase(currentLang) ? Locale.forLanguageTag("hi") : Locale.ENGLISH;
 			session.setAttribute(SessionLocaleResolver.LOCALE_SESSION_ATTRIBUTE_NAME, locale);
 			try {
 				LocaleResolver localeResolver = RequestContextUtils.getLocaleResolver(request);
@@ -267,14 +262,16 @@ public class SVPNPAController {
 					localeResolver.setLocale(request, response, locale);
 				}
 			} catch (Exception ignored) {}
-			try {
-				Cookie langCookie = new Cookie("lang", this.lang);
-				langCookie.setPath("/");
-				langCookie.setMaxAge(365 * 24 * 60 * 60);
-				response.addCookie(langCookie);
-			} catch (Exception ignored) {}
-			logger.error("SVPNPAController::PreviewPage::lang===" + this.lang);
-		List<WebMenuBean> list = loginDaoImpl.getDynamicMenuList(username, this.lang);
+			if (!isLoggedIn) {
+				try {
+					Cookie langCookie = new Cookie("lang", currentLang);
+					langCookie.setPath("/");
+					langCookie.setMaxAge(365 * 24 * 60 * 60);
+					response.addCookie(langCookie);
+				} catch (Exception ignored) {}
+			}
+			logger.error("SVPNPAController::PreviewPage::lang===" + currentLang);
+		List<WebMenuBean> list = loginDaoImpl.getDynamicMenuList(username, currentLang);
 		System.out.println("list==="+list.size());
 		logger.error("SVPNPAController::PreviewPage::list==size===" + list.size());
 		session.setAttribute("menulist", list);
@@ -283,15 +280,11 @@ public class SVPNPAController {
 		} else {
 			session.setAttribute("username", "");
 		}
-		session.setAttribute("lang", this.lang);
+		session.setAttribute("lang", currentLang);
 		this.role=service.getRole(username);
 		session.setAttribute("role", service.getRole(username));
-		service.PreviewPage(page_id, model);
-		service.role=role;		
-		viewObject = (StringBuilder) model.getAttribute("viewObject");		
-		this.page_title=(String) model.getAttribute("page_title");
-		this.page_description=(String) model.getAttribute("page_description");
-		this.page_keywords=(String) model.getAttribute("page_keywords");
+		service.PreviewPage(page_id, model, currentLang);
+		service.role=role;
 		
 //--------------------------------------Newly-Added----------------------
         // Store page_id in session for JavaScript access
@@ -299,6 +292,7 @@ public class SVPNPAController {
         
         // Also store in model for immediate access
         model.addAttribute("page_id", page_id);
+        model.addAttribute("homePageId", homePageId);
         
         // Store the original request URL for navigation tracking
         session.setAttribute("original_url", "/Preview?page_id=" + page_id);
@@ -320,39 +314,7 @@ public class SVPNPAController {
 	
 	@GetMapping("/home")
 	public String home(Model model, HttpSession session,HttpServletRequest request) {
-		try {
-			if (viewObject == null) {
-				return "redirect:/Preview?page_id=385"; //195
-			}
-			
-			model.addAttribute("viewObject", viewObject.toString());
-			model.addAttribute("page_title",this.page_title);
-			model.addAttribute("page_description",this.page_description);
-			model.addAttribute("page_keywords",this.page_keywords);
-			// Pass page_id to the view
-            Object pageId = session.getAttribute("page_id");
-            if (pageId != null) {
-                model.addAttribute("page_id", pageId);
-            }
-            
-            // Pass original URL to the view
-            Object originalUrl = session.getAttribute("original_url");
-            if (originalUrl != null) {
-                model.addAttribute("original_url", originalUrl);
-            }
-			viewObject = null;
-			
-			
-			String ipAddress = request.getRemoteAddr();
-			hitsService.recordHit(ipAddress, lang);
-			WebsiteHits hits = hitsService.getHits();
-			session.setAttribute("EnglishhitCount", hits.getEnglishHits());
-		} catch (Exception e) {			
-			logger.error("Exception in SVPNPAController::home::" + e.getMessage());
-            logger.error("Exception in SVPNPAController::home::" + e.getCause());
-            logger.error("Exception in SVPNPAController::home::" + e.getClass() + "::" + e.getLocalizedMessage());
-		}
-		return "Preview";
+		return "redirect:/Preview?page_id=" + homePageId;
 	}
 	
 	@GetMapping("/api/navigation-history")
@@ -410,17 +372,11 @@ public class SVPNPAController {
 			}catch(Exception ex) {}
 			boolean isLoggedIn = (username != null && !username.trim().isEmpty() && !"anonymousUser".equalsIgnoreCase(username) && !"null".equalsIgnoreCase(username));
 			
-		if (isLoggedIn) {
-			langSelected = "E";
-		} else {
-			if (langSelected == null || langSelected.trim().isEmpty()) {
-				langSelected = (lang != null && !lang.trim().isEmpty()) ? lang : "H";
-			}
-			langSelected = ("H".equalsIgnoreCase(langSelected.trim()) || "hi".equalsIgnoreCase(langSelected.trim())) ? "H" : "E";
+		if (langSelected == null || langSelected.trim().isEmpty()) {
+			langSelected = isLoggedIn ? "E" : ((lang != null && !lang.trim().isEmpty()) ? lang : "H");
 		}
+		langSelected = ("H".equalsIgnoreCase(langSelected.trim()) || "hi".equalsIgnoreCase(langSelected.trim())) ? "H" : "E";
 		session.setAttribute("lang", langSelected);
-		this.lang = langSelected;
-		service.lang = langSelected;
 		Locale locale = "H".equalsIgnoreCase(langSelected) ? Locale.forLanguageTag("hi") : Locale.ENGLISH;
 		session.setAttribute(SessionLocaleResolver.LOCALE_SESSION_ATTRIBUTE_NAME, locale);
 		try {
@@ -543,9 +499,9 @@ public class SVPNPAController {
 	}
 	
 	@GetMapping("/view")
-	public String view(Model model) {
+	public String view(Model model, HttpServletRequest request, HttpSession session) {
 		try {
-		service.view(model);
+		service.view(model, resolveCurrentUserLang(request, session));
 		} catch (Exception e) {
 			logger.error("Exception in SVPNPAController::view::" + e.getMessage());
             logger.error("Exception in SVPNPAController::view::" + e.getCause());
@@ -555,9 +511,9 @@ public class SVPNPAController {
 	}
 	
 	@GetMapping("/View_NewPages")
-	public String View_NewPages(Model model) {
+	public String View_NewPages(Model model, HttpServletRequest request, HttpSession session) {
 		try {
-		service.View_NewPages(model);
+		service.View_NewPages(model, resolveCurrentUserLang(request, session));
 		} catch (Exception e) {
 			logger.error("Exception in SVPNPAController::View_NewPages::" + e.getMessage());
             logger.error("Exception in SVPNPAController::View_NewPages::" + e.getCause());
@@ -567,9 +523,9 @@ public class SVPNPAController {
 	}
 	
 	@GetMapping("/View_ArchivedPages")
-	public String View_ArchivedPages(Model model) {
+	public String View_ArchivedPages(Model model, HttpServletRequest request, HttpSession session) {
 		try {
-		service.View_ArchivedPages(model);
+		service.View_ArchivedPages(model, resolveCurrentUserLang(request, session));
 		} catch (Exception e) {
 			logger.error("Exception in SVPNPAController::View_NewPages::" + e.getMessage());
             logger.error("Exception in SVPNPAController::View_NewPages::" + e.getCause());
@@ -594,9 +550,10 @@ public class SVPNPAController {
 	@GetMapping("/designPage")
 	public String page(Model model, @RequestParam(name = "page_name", required = false) String page_name,
 			@RequestParam(name = "template_id", required = false) String template_id,
-			@RequestParam(name = "page_id", required = false) String page_id) {
+			@RequestParam(name = "page_id", required = false) String page_id,
+			HttpServletRequest request, HttpSession session) {
 		try {
-		service.page(model, page_name, template_id, page_id);
+		service.page(model, page_name, template_id, page_id, resolveCurrentUserLang(request, session));
 		} catch (Exception e) {
 			logger.error("Exception in SVPNPAController::page::" + e.getMessage());
             logger.error("Exception in SVPNPAController::page::" + e.getCause());
@@ -692,10 +649,10 @@ public class SVPNPAController {
 
 	@GetMapping("/viewPage")
 	public String viewObject(@RequestParam int page_id, @RequestParam(name = "admin", required = false) String admin,
-			Model model) {
+			Model model, HttpServletRequest request, HttpSession session) {
 		try {
-		this.viewObject = new StringBuilder(service.viewPageContents(page_id));
-		model.addAttribute("viewObject", viewObject);
+		StringBuilder localViewObject = new StringBuilder(service.viewPageContents(page_id, resolveCurrentUserLang(request, session)));
+		model.addAttribute("viewObject", localViewObject);
 		model.addAttribute("page_id", page_id);
 		} catch (Exception e) {
 			logger.error("Exception in SVPNPAController::viewObject::" + e.getMessage());
@@ -723,10 +680,10 @@ public class SVPNPAController {
 	@PostMapping("/getObjectsTypeWise")
 	@ResponseBody
 	public ArrayList<HashMap<String, Object>> getObjectTypeWise(@RequestBody Map<String, Object> typeMap,@RequestHeader(name = "X-XSRF-TOKEN") String csrfToken,
-	          @RequestHeader(name = "X-XSRF-HEADER") String csrfHeader) {		
+	          @RequestHeader(name = "X-XSRF-HEADER") String csrfHeader, HttpServletRequest request, HttpSession session) {		
 		ArrayList<HashMap<String, Object>> items = null;
 		try {			
-		items = service.getObjectTypeWise(typeMap);
+		items = service.getObjectTypeWise(typeMap, resolveCurrentUserLang(request, session));
 		}catch(Exception e){
 			logger.error("Exception in SVPNPAController::getObjectTypeWise::" + e.getMessage());
 	        logger.error("Exception in SVPNPAController::getObjectTypeWise::" + e.getCause());
@@ -997,10 +954,10 @@ public class SVPNPAController {
 
 	@PostMapping("/getindividualobject")
 	@ResponseBody
-	public String[][] getindividualobject(@RequestBody Map<String, Object> typeMap) {
+	public String[][] getindividualobject(@RequestBody Map<String, Object> typeMap, HttpServletRequest request, HttpSession session) {
 		String[][] items = null;
 		try {
-		items = service.getindividualobject(typeMap);
+		items = service.getindividualobject(typeMap, resolveCurrentUserLang(request, session));
 		} catch (Exception e) {
 			logger.error("Exception in SVPNPAController::getindividualobject::" + e.getMessage());
             logger.error("Exception in SVPNPAController::getindividualobject::" + e.getCause());
@@ -1011,10 +968,10 @@ public class SVPNPAController {
 
 	@GetMapping("/getObjectAppearance")
 	@ResponseBody
-	public Map<String, Object> getObjectAppearance(@RequestParam int object_id) {
+	public Map<String, Object> getObjectAppearance(@RequestParam int object_id, HttpServletRequest request, HttpSession session) {
 		Map<String, Object> result = new HashMap<>();
 		try {
-			result = service.getObjectAppearance(object_id);
+			result = service.getObjectAppearance(object_id, resolveCurrentUserLang(request, session));
 		} catch (Exception e) {
 			logger.error("Exception in SVPNPAController::getObjectAppearance::" + e.getMessage(), e);
 			result.put("status", "error");

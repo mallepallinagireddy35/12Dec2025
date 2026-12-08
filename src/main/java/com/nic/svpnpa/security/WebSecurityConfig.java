@@ -162,7 +162,7 @@ public class WebSecurityConfig {
 				"/getsignin", "/Preview/**", "/customerror", "/getCaptcha","/userReport",
 				"/getCaptcha", "/captcha/**","/getDynamicForm/**","/getDynamicForm/**", "/captcha/**", "/universalSearch/","/universalSearch", "/static/assets/ckeditor_4.22.1/**",
 				"/checkGalleryFolderUsage", "/deleteGalleryFolder", "/galleryFolderManager" , "/lastUpdated", "/getDbimResources",
-				"/navtabs", "/getNavTabEligibleObjects", "/getChildObjectPreview"};
+				"/navtabs", "/getNavTabEligibleObjects", "/getChildObjectPreview", "/api/ccps/**", "/footer", "/footer.html"};
 
 		
 

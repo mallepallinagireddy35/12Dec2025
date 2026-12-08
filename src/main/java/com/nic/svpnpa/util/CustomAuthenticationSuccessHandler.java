@@ -29,14 +29,19 @@ import com.nic.svpnpa.model.UserLog;
 import com.nic.svpnpa.security.services.UserDetailsServiceImpl;
 
 import jakarta.servlet.ServletException;
+import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
+import org.springframework.web.servlet.LocaleResolver;
+import org.springframework.web.servlet.i18n.SessionLocaleResolver;
+import org.springframework.web.servlet.support.RequestContextUtils;
 
 import java.io.IOException;
 import java.time.LocalDateTime;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Locale;
 import java.util.Optional;
 
 @Component
@@ -167,6 +172,17 @@ public class CustomAuthenticationSuccessHandler implements AuthenticationSuccess
 	        loginLog.setTimestamp(LocalDateTime.now());
 	        userLogRepository.save(loginLog);
 	    }
+
+	    // Default logged-in language to English in session until user explicitly switches to Hindi
+	    HttpSession session = request.getSession(true);
+	    session.setAttribute("lang", "E");
+	    session.setAttribute(SessionLocaleResolver.LOCALE_SESSION_ATTRIBUTE_NAME, Locale.ENGLISH);
+	    try {
+	        LocaleResolver localeResolver = RequestContextUtils.getLocaleResolver(request);
+	        if (localeResolver != null) {
+	            localeResolver.setLocale(request, response, Locale.ENGLISH);
+	        }
+	    } catch (Exception ignored) {}
 
 	    response.sendRedirect("/home");
 	}

@@ -90,7 +90,11 @@
 		<input type="hidden" id="csrf_token" th:name="${_csrf.parameterName}"
 			th:value="${_csrf.token}" />
 		<main id="main" class="fadein" role="main" tabindex="-1">
+			<!-- CCPS Top Banner Placeholder (Home page only: page_id 385) -->
+			<div id="ccpsTopBannerPlaceholder" th:if="${page_id == homePageId}" style="display: none;"></div>
 			<div th:utext="${viewObject}"></div>
+			<!-- CCPS Central Posts Container (Home page only: DBIM 3.0 Section 7.4) -->
+			<div id="ccpsCentralPostsContainer" th:if="${page_id == homePageId}" class="container my-4" style="display: none;"></div>
 		</main>
 
 
@@ -100,6 +104,8 @@
 	<div th:replace="~{fragments/footer :: footer}"></div>
 
 
+	<!-- Central Content Publishing System (CCPS) Module (Home page only) -->
+	<script th:if="${page_id == homePageId}" src="/static/assets/js/ccps.js"></script>
 </body>
 
 

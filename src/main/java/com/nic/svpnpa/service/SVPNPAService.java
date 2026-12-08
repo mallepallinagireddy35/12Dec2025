@@ -152,6 +152,10 @@ public class SVPNPAService {
 	}
 
 	public String view(Model model) {
+		return view(model, "H");
+	}
+
+	public String view(Model model, String lang) {
 		try {
 			String condition = "";
 			String published = "";
@@ -176,7 +180,7 @@ public class SVPNPAService {
 					.getListMap("SELECT page_id,page_name,description,keywords" + published + " FROM pages_names "
 							+ condition + " order by page_id", null);
 			for (Map<String, Object> page : pages) {
-				page.put("page_data", viewPageContents((int) page.get("page_id")));
+				page.put("page_data", viewPageContents((int) page.get("page_id"), lang));
 			}					
 			model.addAttribute("optionsNew", pages);
 		} catch (Exception e) {
@@ -188,11 +192,15 @@ public class SVPNPAService {
 	}
 	
 	public String View_NewPages(Model model) {
+		return View_NewPages(model, "H");
+	}
+
+	public String View_NewPages(Model model, String lang) {
 		try {			
 			ArrayList<HashMap<String, Object>> pages = dbutils
 					.getListMap("SELECT page_id,page_name,description,keywords,verified,published FROM pages_names where (verified=false or published=false) and archive=false order by page_id", null);
 			for (Map<String, Object> page : pages) {
-				page.put("page_data", viewPageContents((int) page.get("page_id")));
+				page.put("page_data", viewPageContents((int) page.get("page_id"), lang));
 			}					
 			model.addAttribute("optionsNew", pages);
 		} catch (Exception e) {
@@ -204,11 +212,15 @@ public class SVPNPAService {
 	}
 	
 	public String View_ArchivedPages(Model model) {
+		return View_ArchivedPages(model, "H");
+	}
+
+	public String View_ArchivedPages(Model model, String lang) {
 		try {			
 			ArrayList<HashMap<String, Object>> pages = dbutils
 					.getListMap("SELECT page_id,page_name,description,keywords,verified,published FROM pages_names where  archive=true order by page_id", null);
 			for (Map<String, Object> page : pages) {
-				page.put("page_data", viewPageContents((int) page.get("page_id")));
+				page.put("page_data", viewPageContents((int) page.get("page_id"), lang));
 			}					
 			model.addAttribute("optionsNew", pages);
 		} catch (Exception e) {
@@ -234,6 +246,10 @@ public class SVPNPAService {
 	}
 
 	public String page(Model model, String page_name, String template_id, String page_id) {
+		return page(model, page_name, template_id, page_id, "H");
+	}
+
+	public String page(Model model, String page_name, String template_id, String page_id, String lang) {
 		String innerHTML = null;
 		try {
 			ArrayList<HashMap<String, Object>> templates = dbutils
@@ -251,7 +267,7 @@ public class SVPNPAService {
 			} else {
 				ArrayList<HashMap<String, Object>> pages_names = dbutils.getListMap(
 						"SELECT * FROM pages_names where page_id=?", new Object[] { Integer.parseInt(page_id) });
-				innerHTML = viewPageContentsEditable(Integer.parseInt(page_id));
+				innerHTML = viewPageContentsEditable(Integer.parseInt(page_id), lang);
 				model.addAttribute("page_name", pages_names.get(0).get("page_name"));
 				model.addAttribute("template_id", pages_names.get(0).get("template_id"));
 				model.addAttribute("page_id", page_id);
@@ -873,6 +889,11 @@ public class SVPNPAService {
 	}
 
 	public String viewPageContents(int page_id) {
+		return viewPageContents(page_id, "H");
+	}
+
+	public String viewPageContents(int page_id, String lang) {
+		lang = (lang != null && ("H".equalsIgnoreCase(lang.trim()) || "hi".equalsIgnoreCase(lang.trim()))) ? "H" : "E";
 		try {
 			Long countLong = (Long) dbutils.getDBValue("SELECT coalesce(count(page_id),0) FROM pages where page_id=?",
 					new Object[] { (page_id) });
@@ -966,9 +987,9 @@ public class SVPNPAService {
 					String[] userArray = gson.fromJson(data.substring(1, data.length() - 1), String[].class);
 					output[i] = parseDocs(userArray, i);
 				} else if (type.equals("11")) {
-					output[i] = parseCardsData(map);
+					output[i] = parseCardsData(map, lang);
 				} else if (type.equals("12")) {
-					output[i] = parseNavTabsData(map);
+					output[i] = parseNavTabsData(map, lang);
 				}
 				int index = viewObject.indexOf("@object");
 				viewObject = new StringBuilder(viewObject.substring(0, index) + output[i]
@@ -1082,6 +1103,11 @@ public class SVPNPAService {
 	}
 
 	public String viewPageContentsEditable(int page_id) {
+		return viewPageContentsEditable(page_id, "H");
+	}
+
+	public String viewPageContentsEditable(int page_id, String lang) {
+		lang = (lang != null && ("H".equalsIgnoreCase(lang.trim()) || "hi".equalsIgnoreCase(lang.trim()))) ? "H" : "E";
 		try {
 			int count = Integer.parseInt(String
 					.valueOf((long) dbutils.getDBValue("SELECT coalesce(count(page_id),0) FROM pages where page_id=?",
@@ -1175,9 +1201,9 @@ public class SVPNPAService {
 					String[] userArray = gson.fromJson(data.substring(1, data.length() - 1), String[].class);
 					output[i] = parseDocs(userArray, i);
 				} else if (type.equals("11")) {
-					output[i] = parseCardsData(map);
+					output[i] = parseCardsData(map, lang);
 				} else if (type.equals("12")) {
-					output[i] = parseNavTabsData(map);
+					output[i] = parseNavTabsData(map, lang);
 				}
 
 				int index = viewObject.indexOf("@object");
@@ -1235,6 +1261,11 @@ public class SVPNPAService {
 	}
 
 	public ArrayList<HashMap<String, Object>> getObjectTypeWise(Map<String, Object> typeMap) {
+		return getObjectTypeWise(typeMap, "H");
+	}
+
+	public ArrayList<HashMap<String, Object>> getObjectTypeWise(Map<String, Object> typeMap, String lang) {
+		lang = (lang != null && ("H".equalsIgnoreCase(lang.trim()) || "hi".equalsIgnoreCase(lang.trim()))) ? "H" : "E";
 		ArrayList<HashMap<String, Object>> items = null;
 		try {
 
@@ -1386,6 +1417,15 @@ public class SVPNPAService {
 	}
 
 	public String PreviewPage(int page_id, Model model) {
+		return PreviewPage(page_id, model, this.lang);
+	}
+
+	public String PreviewPage(int page_id, Model model, String lang) {
+		if (lang == null || lang.trim().isEmpty()) {
+			lang = "H";
+		} else {
+			lang = ("H".equalsIgnoreCase(lang.trim()) || "hi".equalsIgnoreCase(lang.trim())) ? "H" : "E";
+		}
 		StringBuilder viewObject = null,marquee = null;
 		try {
 			String ct = String.valueOf(dbutils.getDBValue("select count(*) from pages_names where page_id=? and published=true and verified=true and archive=false",new Object[] { (page_id) }));
@@ -1573,9 +1613,9 @@ System.out.println("objects===="+objects);
 				String[] userArray = gson.fromJson(data.substring(1, data.length() - 1), String[].class);
 				output[i] = parseDocs(userArray, i);
 			} else if (type.equals("11")) {
-				output[i] = parseCardsData(map);
+				output[i] = parseCardsData(map, lang);
 			} else if (type.equals("12")) {
-				output[i] = parseNavTabsData(map);
+				output[i] = parseNavTabsData(map, lang);
 			}
 			int index = viewObject.indexOf("@object");
 			viewObject = new StringBuilder(viewObject.substring(0, index) + output[i]
@@ -1869,6 +1909,10 @@ System.out.println("objects===="+objects);
 	}
 
 	public StringBuilder parseCardsData(Map map) {
+		return parseCardsData(map, this.lang);
+	}
+
+	public StringBuilder parseCardsData(Map map, String lang) {
 		StringBuilder temp = new StringBuilder();
 		try {
 			String objectTitle = map.get("object_title") != null ? String.valueOf(map.get("object_title")) : "";
@@ -1939,8 +1983,8 @@ System.out.println("objects===="+objects);
 					String currentLang = "H";
 					if (map != null && map.get("lang") != null && !String.valueOf(map.get("lang")).trim().isEmpty()) {
 						currentLang = String.valueOf(map.get("lang")).trim();
-					} else if (this.lang != null && !this.lang.trim().isEmpty()) {
-						currentLang = this.lang.trim();
+					} else if (lang != null && !lang.trim().isEmpty()) {
+						currentLang = lang.trim();
 					}
 					boolean isHindiContext = "H".equalsIgnoreCase(currentLang) || "hi".equalsIgnoreCase(currentLang);
 					boolean isCardHindi = isHindiContext || containsDevanagari(cardTitle) || containsDevanagari(cardDesc);
@@ -3274,6 +3318,11 @@ System.out.println("objects===="+objects);
 	}
 
 	public String[][] getindividualobject(Map<String, Object> typeMap) {
+		return getindividualobject(typeMap, "H");
+	}
+
+	public String[][] getindividualobject(Map<String, Object> typeMap, String lang) {
+		lang = (lang != null && ("H".equalsIgnoreCase(lang.trim()) || "hi".equalsIgnoreCase(lang.trim()))) ? "H" : "E";
 		String[][] items = null;
 		try {
 			Long countLong = (long) dbutils.getDBValue(
@@ -3363,9 +3412,9 @@ System.out.println("objects===="+objects);
 					String[] userArray = gson.fromJson(data.substring(1, data.length() - 1), String[].class);
 					output[i] = parseDocs(userArray, i);
 				} else if (type.equals("11")) {
-					output[i] = parseCardsData(map);
+					output[i] = parseCardsData(map, lang);
 				} else if (type.equals("12")) {
-					output[i] = parseNavTabsData(map);
+					output[i] = parseNavTabsData(map, lang);
 				}
 				items[i][1] = Integer.toString((int) map.get("object_id"));
 				items[i][0] = output[i].toString();
@@ -3380,6 +3429,11 @@ System.out.println("objects===="+objects);
 	}
 
 	public Map<String, Object> getObjectAppearance(int object_id) {
+		return getObjectAppearance(object_id, "H");
+	}
+
+	public Map<String, Object> getObjectAppearance(int object_id, String lang) {
+		lang = (lang != null && ("H".equalsIgnoreCase(lang.trim()) || "hi".equalsIgnoreCase(lang.trim()))) ? "H" : "E";
 		Map<String, Object> result = new HashMap<>();
 		try {
 			ArrayList<HashMap<String, Object>> rows = dbutils.getListMap(

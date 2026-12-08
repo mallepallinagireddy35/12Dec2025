@@ -1368,7 +1368,6 @@
 					<!-- Language Switcher Button (Bilingual toggle only outside login) -->
 					<button type="button"
 						id="headerLangSwitchBtn"
-						th:if="${session.username == null or session.username == ''}"
 						th:attr="data-curlang=${session.lang != null and session.lang != '' ? session.lang : 'H'},data-pageid=${session.page_id != null ? session.page_id : ''}"
 						onclick="handleLangSwitch(this)"
 						class="header-action-btn btn-lang-active"
